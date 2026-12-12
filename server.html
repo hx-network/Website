@@ -10,10 +10,12 @@
   <header class="navbar">
     <div class="container nav-inner">
       <a href="index.html" class="brand">
-        <span class="brand-badge">HX</span>
+        <span class="brand-mark">HX</span>
         <span>HX Network</span>
       </a>
-      <button class="mobile-toggle" id="mobile-toggle" aria-label="Menü öffnen">☰</button>
+      <button class="mobile-toggle" id="mobile-toggle" aria-label="Menü öffnen">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+      </button>
       <nav class="nav-links" id="nav-links">
         <a href="index.html">Startseite</a>
         <a href="server.html" class="active">Server &amp; Spiele</a>
@@ -25,36 +27,65 @@
   </header>
 
   <main>
-    <section class="page-header">
+    <section class="page-hero">
       <div class="container">
         <h1>Server &amp; Aktive Spiele</h1>
-        <p>
-          Hier findest du alle eigenen Server (Minecraft &amp; weitere Games) sowie Spiele,
-          die wir gemeinsam auf externen oder offiziellen Servern zocken.
-        </p>
+        <p>Übersicht aller eigenen Dedicated Server (Minecraft &amp; weitere Games) sowie unserer aktiven Community-Bereiche auf externen Servern.</p>
       </div>
     </section>
 
-    <section class="section">
+    <section class="section section-tight">
       <div class="container">
         <div class="filter-bar">
-          <button class="filter-btn active" data-filter="all">Alle</button>
-          <button class="filter-btn" data-filter="mc-plugin">Minecraft (Plugins)</button>
+          <button class="filter-btn active" data-filter="all">Alle anzeigen</button>
           <button class="filter-btn" data-filter="mc-modded">Minecraft (Modded)</button>
+          <button class="filter-btn" data-filter="mc-plugin">Minecraft (Plugins)</button>
           <button class="filter-btn" data-filter="other-server">Weitere Game-Server</button>
           <button class="filter-btn" data-filter="external">Externe Server / Squads</button>
         </div>
 
         <div class="grid-2">
+          <!-- ATM 10 -->
+          <article class="card" data-category="mc-modded">
+            <span class="badge badge-modded">Minecraft • Modded</span>
+            <h3>All the Mods 10 (ATM10)</h3>
+            <p>Großes Technik- &amp; Magie-Modpack mit Questbook, Endgame-Zielen und Team-Claims auf dedizierter Server-Hardware.</p>
+            <div class="spec-grid">
+              <div class="spec-item"><span>Launcher</span><strong>CurseForge</strong></div>
+              <div class="spec-item"><span>RAM-Empfehlung</span><strong>Min. 8 GB</strong></div>
+              <div class="spec-item"><span>Zugang</span><strong>Öffentlich / DC</strong></div>
+            </div>
+            <div class="server-footer">
+              <span class="server-ip">atm10.hxnetwork.de</span>
+              <button class="btn btn-primary btn-sm" data-copy-ip="atm10.hxnetwork.de">IP kopieren</button>
+            </div>
+          </article>
+
+          <!-- TTS -->
+          <article class="card" data-category="mc-modded">
+            <span class="badge badge-modded">Minecraft • Modded</span>
+            <h3>All the Mods: To The Sky (TTS)</h3>
+            <p>Skyblock-Modpack mit Automatisierung, Ressourcen-Generierung und entspanntem Fortschritt im Team oder Solo.</p>
+            <div class="spec-grid">
+              <div class="spec-item"><span>Launcher</span><strong>CurseForge</strong></div>
+              <div class="spec-item"><span>RAM-Empfehlung</span><strong>6–8 GB</strong></div>
+              <div class="spec-item"><span>Modus</span><strong>Skyblock</strong></div>
+            </div>
+            <div class="server-footer">
+              <span class="server-ip">tts.hxnetwork.de</span>
+              <button class="btn btn-primary btn-sm" data-copy-ip="tts.hxnetwork.de">IP kopieren</button>
+            </div>
+          </article>
+
           <!-- Minecraft Plugin Server -->
           <article class="card" data-category="mc-plugin">
             <span class="badge badge-plugin">Minecraft • Plugins</span>
             <h3>SMP Survival+</h3>
-            <p>Klassisches Survival mit Land-Claims, Spieler-Shops, Jobs und regelmäßigen Farmwelt-Resets. Kein Modpack nötig.</p>
-            <div class="server-meta">
-              <span>Version: 1.21.4</span>
-              <span>Whitelist: Nein / Discord</span>
-              <span>PvP: Optional</span>
+            <p>Klassisches Minecraft ohne Mod-Download – erweitert durch Land-Claims, Spieler-Shops, Jobs und Community-Events.</p>
+            <div class="spec-grid">
+              <div class="spec-item"><span>Version</span><strong>1.21.x Java</strong></div>
+              <div class="spec-item"><span>Downloads</span><strong>Keine nötig</strong></div>
+              <div class="spec-item"><span>PvP</span><strong>Optional</strong></div>
             </div>
             <div class="server-footer">
               <span class="server-ip">play.hxnetwork.de</span>
@@ -62,82 +93,50 @@
             </div>
           </article>
 
-          <!-- Minecraft Modded Server -->
-          <article class="card" data-category="mc-modded">
-            <span class="badge badge-modded">Minecraft • Modded</span>
-            <h3>All the Mods 10 (Beispiel)</h3>
-            <p>Umfangreiches Technik- &amp; Magie-Modpack mit Questbook und Team-Claims auf dedizierter Server-Hardware.</p>
-            <div class="server-meta">
-              <span>MC 1.21.1</span>
-              <span>CurseForge / Prism</span>
-              <span>Min. 8 GB RAM</span>
-            </div>
-            <div class="server-footer">
-              <span class="server-ip">modded.hxnetwork.de</span>
-              <button class="btn btn-primary btn-sm" data-copy-ip="modded.hxnetwork.de">IP kopieren</button>
-            </div>
-          </article>
-
-          <!-- Further Game Server 1 -->
+          <!-- Further Game Server -->
           <article class="card" data-category="other-server">
             <span class="badge badge-modded">Eigener Game-Server</span>
-            <h3>Palworld / Survival-Server</h3>
-            <p>Gemeinsame PVE-Welt für Basisbau, Bosse und Erkundung. Zugangsdaten und Server-Regeln stehen im Discord-Channel.</p>
-            <div class="server-meta">
-              <span>Dedicated Server</span>
-              <span>PvE / Coop</span>
-              <span>Passwort im Discord</span>
+            <h3>Coop &amp; Survival (Rotation)</h3>
+            <p>Zusätzliche Dedicated Server je nach Community-Abstimmung (z. B. Palworld, Satisfactory oder Valheim). Zugangsdaten im Discord.</p>
+            <div class="spec-grid">
+              <div class="spec-item"><span>Hosting</span><strong>24/7 Dedicated</strong></div>
+              <div class="spec-item"><span>Backups</span><strong>Automatisch</strong></div>
+              <div class="spec-item"><span>Passwort</span><strong>Im Discord</strong></div>
             </div>
             <div class="server-footer">
-              <span class="server-ip">pal.hxnetwork.de:8211</span>
-              <button class="btn btn-primary btn-sm" data-copy-ip="pal.hxnetwork.de:8211">IP kopieren</button>
-            </div>
-          </article>
-
-          <!-- Further Game Server 2 -->
-          <article class="card" data-category="other-server">
-            <span class="badge badge-modded">Eigener Game-Server</span>
-            <h3>Satisfactory / Valheim (Beispiel)</h3>
-            <p>Langzeit-Coop-Server für Fabriken oder Wikinger-Abenteuer – wir rotieren je nach Community-Wunsch weitere Games.</p>
-            <div class="server-meta">
-              <span>24/7 Online</span>
-              <span>Auto-Backups</span>
-              <span>Community-Projekt</span>
-            </div>
-            <div class="server-footer">
-              <span class="server-ip">coop.hxnetwork.de</span>
-              <button class="btn btn-primary btn-sm" data-copy-ip="coop.hxnetwork.de">IP kopieren</button>
-            </div>
-          </article>
-
-          <!-- External Server / Squad 1 -->
-          <article class="card" data-category="external">
-            <span class="badge badge-info">Externe Server / Squads</span>
-            <h3>Shooter &amp; Taktik-Runden</h3>
-            <p>Gemeinsame Runden auf offiziellen Servern oder im Matchmaking (z. B. Counter-Strike 2, Battlefield, Helldivers 2, Apex).</p>
-            <div class="server-meta">
-              <span>Discord-Voice</span>
-              <span>Casual &amp; Ranked</span>
-              <span>Offene Gruppen</span>
-            </div>
-            <div class="server-footer">
-              <span class="server-ip">Treffpunkt: Discord</span>
+              <span class="server-ip">Infos im Discord</span>
               <a href="https://discord.gg/dein-invite" target="_blank" rel="noopener" class="btn btn-discord btn-sm">Zum Discord</a>
             </div>
           </article>
 
-          <!-- External Server / Squad 2 -->
+          <!-- External Games 1 -->
           <article class="card" data-category="external">
-            <span class="badge badge-info">Externe Server / Gilde</span>
-            <h3>MMOs, Racing &amp; Party-Games</h3>
-            <p>Wir spielen zusammen auf bestehenden MMO-Realms oder in privaten Lobbys (z. B. Sea of Thieves, GTA Online, Among Us, Mario Kart).</p>
-            <div class="server-meta">
-              <span>Community-Abende</span>
-              <span>Rollen-Pings</span>
-              <span>Für alle offen</span>
+            <span class="badge badge-info">Externe Server / Squads</span>
+            <h3>Shooter &amp; Taktik-Runden</h3>
+            <p>Gemeinsame Runden im Matchmaking oder auf öffentlichen Servern (z. B. CS2, Helldivers 2, Battlefield, Apex Legends).</p>
+            <div class="spec-grid">
+              <div class="spec-item"><span>Treffpunkt</span><strong>Discord Voice</strong></div>
+              <div class="spec-item"><span>Fokus</span><strong>Teamplay / Fun</strong></div>
+              <div class="spec-item"><span>Einstieg</span><strong>Jederzeit</strong></div>
             </div>
             <div class="server-footer">
-              <span class="server-ip">Treffpunkt: Discord</span>
+              <span class="server-ip">Rolle im Discord wählen</span>
+              <a href="https://discord.gg/dein-invite" target="_blank" rel="noopener" class="btn btn-discord btn-sm">Zum Discord</a>
+            </div>
+          </article>
+
+          <!-- External Games 2 -->
+          <article class="card" data-category="external">
+            <span class="badge badge-info">Externe Server / Gilde</span>
+            <h3>MMOs, Coop &amp; Party-Games</h3>
+            <p>Gemeinsame Abende auf MMO-Realms oder in privaten Lobbys (z. B. Sea of Thieves, GTA Online, Racing &amp; Party-Games).</p>
+            <div class="spec-grid">
+              <div class="spec-item"><span>Events</span><strong>Freitags-Abend</strong></div>
+              <div class="spec-item"><span>Gruppen</span><strong>Offen für alle</strong></div>
+              <div class="spec-item"><span>Sprache</span><strong>Deutsch</strong></div>
+            </div>
+            <div class="server-footer">
+              <span class="server-ip">Rolle im Discord wählen</span>
               <a href="https://discord.gg/dein-invite" target="_blank" rel="noopener" class="btn btn-discord btn-sm">Zum Discord</a>
             </div>
           </article>
@@ -147,13 +146,35 @@
   </main>
 
   <footer>
-    <div class="container footer-inner">
-      <span>© 2026 HX Network Gaming Community</span>
-      <div class="footer-links">
-        <a href="server.html">Server &amp; Spiele</a>
-        <a href="guides.html">Guides</a>
-        <a href="regeln.html">Regeln</a>
-        <a href="regeln.html#impressum">Kontakt / Impressum</a>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <a href="index.html" class="brand" style="margin-bottom: 12px;">
+            <span class="brand-mark">HX</span>
+            <span>HX Network</span>
+          </a>
+          <p>Multi-Gaming Community für gemeinsame Abende, eigene Dedicated Game-Server und entspanntes Zusammenspielen.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Navigation</h4>
+          <ul>
+            <li><a href="index.html">Startseite</a></li>
+            <li><a href="server.html">Server &amp; Spiele</a></li>
+            <li><a href="guides.html">Guides &amp; Einstieg</a></li>
+            <li><a href="regeln.html">Regeln &amp; Team</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Community</h4>
+          <ul>
+            <li><a href="https://discord.gg/dein-invite" target="_blank" rel="noopener">Discord Server</a></li>
+            <li><a href="regeln.html#impressum">Kontakt &amp; Impressum</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 HX Network Gaming Community</span>
+        <span>Kein offizielles Minecraft- oder Mojang-Produkt</span>
       </div>
     </div>
   </footer>

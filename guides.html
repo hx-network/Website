@@ -10,10 +10,12 @@
   <header class="navbar">
     <div class="container nav-inner">
       <a href="index.html" class="brand">
-        <span class="brand-badge">HX</span>
+        <span class="brand-mark">HX</span>
         <span>HX Network</span>
       </a>
-      <button class="mobile-toggle" id="mobile-toggle" aria-label="Menü öffnen">☰</button>
+      <button class="mobile-toggle" id="mobile-toggle" aria-label="Menü öffnen">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+      </button>
       <nav class="nav-links" id="nav-links">
         <a href="index.html">Startseite</a>
         <a href="server.html">Server &amp; Spiele</a>
@@ -25,97 +27,103 @@
   </header>
 
   <main>
-    <section class="page-header">
+    <section class="page-hero">
       <div class="container">
         <h1>Guides &amp; Einstieg</h1>
-        <p>So findest du schnell Mitspieler in der Community, joinst unseren Game-Servern und richtest Minecraft-Modpacks ein.</p>
+        <p>Alles, was du für den schnellen Start in unserer Community, auf unseren Game-Servern und bei Minecraft-Modpacks brauchst.</p>
       </div>
     </section>
 
-    <section class="section">
+    <section class="section section-tight">
       <div class="container">
-        <div class="section-header">
-          <h2>In 3 Schritten mitspielen</h2>
-          <p>Egal ob eigenes Server-Projekt oder gemeinsame Runde auf externen Servern.</p>
+        <div class="section-head">
+          <div>
+            <h2>In 3 Schritten dabei</h2>
+            <p>Egal ob eigenes Server-Projekt oder gemeinsame Squad-Runde.</p>
+          </div>
         </div>
 
         <div class="grid-3">
           <article class="card">
-            <span class="badge badge-info">Schritt 1</span>
-            <h3>Discord beitreten</h3>
-            <p>Komm auf unseren Discord-Server und lies kurz die Regeln. Dort laufen alle Absprachen, Termine und Server-Ankündigungen.</p>
+            <span class="badge badge-info">01 • Discord</span>
+            <h3>Community beitreten</h3>
+            <p>Komm auf unseren Discord-Server. Dort findest du alle Ankündigungen, Server-Passwörter und den direkten Support.</p>
           </article>
           <article class="card">
-            <span class="badge badge-plugin">Schritt 2</span>
-            <h3>Spiele-Rollen wählen</h3>
-            <p>Wähle im Onboarding deine Spiele (z. B. Minecraft, Survival-Games, Shooter, Coop), um passende Kanäle und Mitspieler-Pings zu sehen.</p>
+            <span class="badge badge-plugin">02 • Rollen</span>
+            <h3>Spiele auswählen</h3>
+            <p>Wähle deine Lieblingsspiele als Rolle aus, um Mitspieler zu finden und keine Runden oder Server-Starts zu verpassen.</p>
+          </article>
+          <article class="card">
+            <span class="badge badge-modded">03 • Loslegen</span>
+            <h3>Server joinen</h3>
+            <p>Kopiere die IP unter <a href="server.html" style="color: #34d399;">Server &amp; Spiele</a> oder spring direkt in einen offenen Voice-Channel.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-tight">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>Minecraft Modpacks einrichten</h2>
+            <p>Für Server wie ATM10 oder To The Sky benötigst du einen Modpack-Launcher.</p>
+          </div>
+        </div>
+
+        <div class="grid-3">
+          <article class="card">
+            <span class="badge badge-modded">Schritt 1</span>
+            <h3>Launcher installieren</h3>
+            <p>Nutze die <strong>CurseForge App</strong>, <strong>Modrinth</strong> oder <strong>Prism Launcher</strong> und melde dich mit deinem Microsoft-Account an.</p>
+          </article>
+          <article class="card">
+            <span class="badge badge-modded">Schritt 2</span>
+            <h3>Modpack-Version prüfen</h3>
+            <p>Achte darauf, exakt die im Discord-Channel genannte Modpack-Version zu installieren, damit es keine Versionsfehler gibt.</p>
           </article>
           <article class="card">
             <span class="badge badge-modded">Schritt 3</span>
-            <h3>Server joinen oder Squad suchen</h3>
-            <p>Kopiere die Server-IP von <a href="server.html" style="color: var(--accent-emerald);">Server &amp; Spiele</a> oder frag im Voice/Chat nach einer offenen Gruppe.</p>
+            <h3>RAM zuweisen</h3>
+            <p>Weise in den Launcher-Einstellungen mindestens <strong>6–8 GB RAM</strong> zu und verbinde dich über <code>atm10.hxnetwork.de</code> oder <code>tts.hxnetwork.de</code>.</p>
           </article>
         </div>
       </div>
     </section>
 
-    <section class="section" style="padding-top: 10px;">
+    <section class="section section-tight">
       <div class="container">
-        <div class="section-header">
-          <h2>Minecraft Modpacks installieren</h2>
-          <p>Für unsere Modded-Minecraft-Server benötigst du einen passenden Launcher.</p>
+        <div class="section-head">
+          <div>
+            <h2>Wichtige Befehle (Plugin-Server)</h2>
+          </div>
         </div>
 
-        <div class="grid-3">
-          <article class="card">
-            <span class="badge badge-modded">Launcher</span>
-            <h3>CurseForge / Modrinth / Prism</h3>
-            <p>Lade einen der unterstützten Launcher herunter und melde dich mit deinem offiziellen Microsoft-/Minecraft-Konto an.</p>
-          </article>
-          <article class="card">
-            <span class="badge badge-modded">Version</span>
-            <h3>Richtiges Modpack wählen</h3>
-            <p>Installiere genau die Modpack-Version, die auf der <a href="server.html" style="color: var(--accent-emerald);">Server-Seite</a> oder im Discord-Channel angegeben ist.</p>
-          </article>
-          <article class="card">
-            <span class="badge badge-modded">Performance</span>
-            <h3>6–8 GB RAM zuweisen</h3>
-            <p>Stelle in den Launcher-Einstellungen ausreichend Arbeitsspeicher ein (meist 6–8 GB), damit das Spiel ruckelfrei startet.</p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section class="section" style="padding-top: 10px;">
-      <div class="container">
-        <div class="section-header">
-          <h2>Wichtige Befehle (Minecraft Plugin-Server)</h2>
-        </div>
-
-        <div class="card">
+        <div class="card" style="padding: 8px 20px;">
           <table class="cmd-table">
             <thead>
               <tr>
                 <th>Befehl</th>
-                <th>Funktion</th>
+                <th>Beschreibung</th>
               </tr>
             </thead>
             <tbody>
               <tr>
                 <td><code>/spawn</code></td>
-                <td>Teleportiert dich zurück zum zentralen Server-Spawn.</td>
+                <td>Bringt dich zurück zum zentralen Server-Spawn.</td>
               </tr>
               <tr>
-                <td><code>/sethome [Name]</code> &amp; <code>/home [Name]</code></td>
-                <td>Speichert deinen aktuellen Standort als Zuhause und bringt dich dorthin zurück.</td>
+                <td><code>/sethome [Name]</code> / <code>/home [Name]</code></td>
+                <td>Setzt einen Home-Punkt und teleportiert dich dorthin.</td>
               </tr>
               <tr>
                 <td><code>/tpa [Spieler]</code></td>
-                <td>Sendet einem anderen Spieler eine Teleport-Anfrage.</td>
+                <td>Sendet einem Mitspieler eine Teleport-Anfrage.</td>
               </tr>
               <tr>
                 <td><code>/claim</code></td>
-                <td>Sichert dein Gebiet gegen Griefing und unbefugtes Bauen.</td>
+                <td>Schützt dein Grundstück vor Griefing.</td>
               </tr>
             </tbody>
           </table>
@@ -123,30 +131,32 @@
       </div>
     </section>
 
-    <section class="section" style="padding-top: 10px;">
+    <section class="section section-tight">
       <div class="container">
-        <div class="section-header">
-          <h2>Häufige Fragen (FAQ)</h2>
-        </div>
-
-        <div class="faq-item">
-          <button class="faq-question">Kann ich einen neuen Game-Server für ein Spiel vorschlagen? <span>+</span></button>
-          <div class="faq-answer">
-            Ja! Im Discord gibt es einen Vorschlags-Channel. Wenn genug Leute aus der Community Interesse haben, prüfen wir, ob wir einen eigenen Dedicated Server dafür aufsetzen.
+        <div class="section-head">
+          <div>
+            <h2>Häufige Fragen (FAQ)</h2>
           </div>
         </div>
 
         <div class="faq-item">
-          <button class="faq-question">Muss ich bei jedem Spiel auf euren Servern spielen? <span>+</span></button>
+          <button class="faq-question">Kann man neue Game-Server für andere Spiele vorschlagen? <span>+</span></button>
           <div class="faq-answer">
-            Nein, überhaupt nicht. Viele Spiele zocken wir ganz normal zusammen über Matchmaking, private Lobbys oder auf offiziellen/externen Servern.
+            Ja! Im Discord kannst du jederzeit neue Spiele vorschlagen. Bei genug Interesse setzen wir einen Dedicated Server dafür auf.
           </div>
         </div>
 
         <div class="faq-item">
-          <button class="faq-question">Wo bekomme ich Hilfe bei technischen Problemen oder Server-Whitelists? <span>+</span></button>
+          <button class="faq-question">Muss man für alle Spiele auf euren Servern spielen? <span>+</span></button>
           <div class="faq-answer">
-            Erstelle einfach ein Ticket auf unserem Discord-Server – bei Modpack-Crashes am besten direkt mit deinem Log (`latest.log` / Crash-Report).
+            Nein – viele Spiele spielen wir gemeinsam auf offiziellen Servern, im Matchmaking oder in privaten Lobbys.
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question">Wie erhalte ich Hilfe bei Modpack-Crashes? <span>+</span></button>
+          <div class="faq-answer">
+            Erstelle ein Support-Ticket im Discord und hänge dein <code>latest.log</code> oder den Crash-Report an.
           </div>
         </div>
       </div>
@@ -154,13 +164,35 @@
   </main>
 
   <footer>
-    <div class="container footer-inner">
-      <span>© 2026 HX Network Gaming Community</span>
-      <div class="footer-links">
-        <a href="server.html">Server &amp; Spiele</a>
-        <a href="guides.html">Guides</a>
-        <a href="regeln.html">Regeln</a>
-        <a href="regeln.html#impressum">Kontakt / Impressum</a>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <a href="index.html" class="brand" style="margin-bottom: 12px;">
+            <span class="brand-mark">HX</span>
+            <span>HX Network</span>
+          </a>
+          <p>Multi-Gaming Community für gemeinsame Abende, eigene Dedicated Game-Server und entspanntes Zusammenspielen.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Navigation</h4>
+          <ul>
+            <li><a href="index.html">Startseite</a></li>
+            <li><a href="server.html">Server &amp; Spiele</a></li>
+            <li><a href="guides.html">Guides &amp; Einstieg</a></li>
+            <li><a href="regeln.html">Regeln &amp; Team</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Community</h4>
+          <ul>
+            <li><a href="https://discord.gg/dein-invite" target="_blank" rel="noopener">Discord Server</a></li>
+            <li><a href="regeln.html#impressum">Kontakt &amp; Impressum</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 HX Network Gaming Community</span>
+        <span>Kein offizielles Minecraft- oder Mojang-Produkt</span>
       </div>
     </div>
   </footer>
