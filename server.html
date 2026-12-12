@@ -3,21 +3,21 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Server-Übersicht — BlockWerk</title>
+  <title>Server &amp; Spiele — HX Network</title>
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
   <header class="navbar">
     <div class="container nav-inner">
       <a href="index.html" class="brand">
-        <span class="brand-badge">BW</span>
-        <span>BlockWerk</span>
+        <span class="brand-badge">HX</span>
+        <span>HX Network</span>
       </a>
       <button class="mobile-toggle" id="mobile-toggle" aria-label="Menü öffnen">☰</button>
       <nav class="nav-links" id="nav-links">
         <a href="index.html">Startseite</a>
-        <a href="server.html" class="active">Server</a>
-        <a href="guides.html">Modpacks &amp; Guides</a>
+        <a href="server.html" class="active">Server &amp; Spiele</a>
+        <a href="guides.html">Guides &amp; Einstieg</a>
         <a href="regeln.html">Regeln &amp; Team</a>
         <a href="https://discord.gg/dein-invite" target="_blank" rel="noopener" class="btn btn-discord btn-sm">Discord</a>
       </nav>
@@ -27,81 +27,118 @@
   <main>
     <section class="page-header">
       <div class="container">
-        <h1>Unsere Minecraft-Server</h1>
-        <p>Filtere zwischen unseren Plugin-Servern (kein Download nötig) und unseren Modded-Servern.</p>
+        <h1>Server &amp; Aktive Spiele</h1>
+        <p>
+          Hier findest du alle eigenen Server (Minecraft &amp; weitere Games) sowie Spiele,
+          die wir gemeinsam auf externen oder offiziellen Servern zocken.
+        </p>
       </div>
     </section>
 
     <section class="section">
       <div class="container">
         <div class="filter-bar">
-          <button class="filter-btn active" data-filter="all">Alle Server</button>
-          <button class="filter-btn" data-filter="plugin">Normal / Plugins</button>
-          <button class="filter-btn" data-filter="modded">Modded</button>
+          <button class="filter-btn active" data-filter="all">Alle</button>
+          <button class="filter-btn" data-filter="mc-plugin">Minecraft (Plugins)</button>
+          <button class="filter-btn" data-filter="mc-modded">Minecraft (Modded)</button>
+          <button class="filter-btn" data-filter="other-server">Weitere Game-Server</button>
+          <button class="filter-btn" data-filter="external">Externe Server / Squads</button>
         </div>
 
         <div class="grid-2">
-          <!-- Plugin Server 1 -->
-          <article class="card" data-category="plugin">
-            <span class="badge badge-plugin">Plugins • Kein Modpack</span>
+          <!-- Minecraft Plugin Server -->
+          <article class="card" data-category="mc-plugin">
+            <span class="badge badge-plugin">Minecraft • Plugins</span>
             <h3>SMP Survival+</h3>
-            <p>Entspanntes Langzeit-Survival mit Land-Claims, Spieler-Shops, Jobs, Custom Enchantments und wöchentlichen Events.</p>
+            <p>Klassisches Survival mit Land-Claims, Spieler-Shops, Jobs und regelmäßigen Farmwelt-Resets. Kein Modpack nötig.</p>
             <div class="server-meta">
               <span>Version: 1.21.4</span>
-              <span>Schwierigkeit: Schwer</span>
+              <span>Whitelist: Nein / Discord</span>
               <span>PvP: Optional</span>
             </div>
             <div class="server-footer">
-              <span class="server-ip">play.blockwerk.de</span>
-              <button class="btn btn-primary btn-sm" data-copy-ip="play.blockwerk.de">IP kopieren</button>
+              <span class="server-ip">play.deinedomain.de</span>
+              <button class="btn btn-primary btn-sm" data-copy-ip="play.deinedomain.de">IP kopieren</button>
             </div>
           </article>
 
-          <!-- Plugin Server 2 -->
-          <article class="card" data-category="plugin">
-            <span class="badge badge-plugin">Plugins • Kein Modpack</span>
-            <h3>Citybuild &amp; Wirtschaft</h3>
-            <p>Baue auf deinem eigenen Plot, gründe eine Stadt mit Freunden und handle auf dem zentralen Marktplatz.</p>
-            <div class="server-meta">
-              <span>Version: 1.21.4</span>
-              <span>Plot-System</span>
-              <span>Auktionshaus</span>
-            </div>
-            <div class="server-footer">
-              <span class="server-ip">cb.blockwerk.de</span>
-              <button class="btn btn-primary btn-sm" data-copy-ip="cb.blockwerk.de">IP kopieren</button>
-            </div>
-          </article>
-
-          <!-- Modded Server 1 -->
-          <article class="card" data-category="modded">
-            <span class="badge badge-modded">Modded • CurseForge</span>
-            <h3>All the Mods 10</h3>
-            <p>Das beliebte Kitchen-Sink-Modpack mit Technik, Magie, Questbook und Endgame-Zielen – optimiert für flüssiges Multiplayer.</p>
+          <!-- Minecraft Modded Server -->
+          <article class="card" data-category="mc-modded">
+            <span class="badge badge-modded">Minecraft • Modded</span>
+            <h3>All the Mods 10 (Beispiel)</h3>
+            <p>Umfangreiches Technik- &amp; Magie-Modpack mit Questbook und Team-Claims auf dedizierter Server-Hardware.</p>
             <div class="server-meta">
               <span>MC 1.21.1</span>
-              <span>Modpack v2.4</span>
+              <span>CurseForge / Prism</span>
               <span>Min. 8 GB RAM</span>
             </div>
             <div class="server-footer">
-              <span class="server-ip">atm10.blockwerk.de</span>
-              <button class="btn btn-primary btn-sm" data-copy-ip="atm10.blockwerk.de">IP kopieren</button>
+              <span class="server-ip">modded.deinedomain.de</span>
+              <button class="btn btn-primary btn-sm" data-copy-ip="modded.deinedomain.de">IP kopieren</button>
             </div>
           </article>
 
-          <!-- Modded Server 2 -->
-          <article class="card" data-category="modded">
-            <span class="badge badge-modded">Modded • Modrinth / CurseForge</span>
-            <h3>Create: Astral / Technik</h3>
-            <p>Fokus auf mechanische Fabriken, Züge, Logistik und Weltraum-Erkundung mit Create und passenden Addons.</p>
+          <!-- Further Game Server 1 -->
+          <article class="card" data-category="other-server">
+            <span class="badge badge-modded">Eigener Game-Server</span>
+            <h3>Palworld / Survival-Server</h3>
+            <p>Gemeinsame PVE-Welt für Basisbau, Bosse und Erkundung. Zugangsdaten und Server-Regeln stehen im Discord-Channel.</p>
             <div class="server-meta">
-              <span>MC 1.20.1</span>
-              <span>Modpack v1.8</span>
-              <span>Min. 6 GB RAM</span>
+              <span>Dedicated Server</span>
+              <span>PvE / Coop</span>
+              <span>Passwort im Discord</span>
             </div>
             <div class="server-footer">
-              <span class="server-ip">create.blockwerk.de</span>
-              <button class="btn btn-primary btn-sm" data-copy-ip="create.blockwerk.de">IP kopieren</button>
+              <span class="server-ip">pal.deinedomain.de:8211</span>
+              <button class="btn btn-primary btn-sm" data-copy-ip="pal.deinedomain.de:8211">IP kopieren</button>
+            </div>
+          </article>
+
+          <!-- Further Game Server 2 -->
+          <article class="card" data-category="other-server">
+            <span class="badge badge-modded">Eigener Game-Server</span>
+            <h3>Satisfactory / Valheim (Beispiel)</h3>
+            <p>Langzeit-Coop-Server für Fabriken oder Wikinger-Abenteuer – wir rotieren je nach Community-Wunsch weitere Games.</p>
+            <div class="server-meta">
+              <span>24/7 Online</span>
+              <span>Auto-Backups</span>
+              <span>Community-Projekt</span>
+            </div>
+            <div class="server-footer">
+              <span class="server-ip">coop.deinedomain.de</span>
+              <button class="btn btn-primary btn-sm" data-copy-ip="coop.deinedomain.de">IP kopieren</button>
+            </div>
+          </article>
+
+          <!-- External Server / Squad 1 -->
+          <article class="card" data-category="external">
+            <span class="badge badge-info">Externe Server / Squads</span>
+            <h3>Shooter &amp; Taktik-Runden</h3>
+            <p>Gemeinsame Runden auf offiziellen Servern oder im Matchmaking (z. B. Counter-Strike 2, Battlefield, Helldivers 2, Apex).</p>
+            <div class="server-meta">
+              <span>Discord-Voice</span>
+              <span>Casual &amp; Ranked</span>
+              <span>Offene Gruppen</span>
+            </div>
+            <div class="server-footer">
+              <span class="server-ip">Treffpunkt: Discord</span>
+              <a href="https://discord.gg/dein-invite" target="_blank" rel="noopener" class="btn btn-discord btn-sm">Zum Discord</a>
+            </div>
+          </article>
+
+          <!-- External Server / Squad 2 -->
+          <article class="card" data-category="external">
+            <span class="badge badge-info">Externe Server / Gilde</span>
+            <h3>MMOs, Racing &amp; Party-Games</h3>
+            <p>Wir spielen zusammen auf bestehenden MMO-Realms oder in privaten Lobbys (z. B. Sea of Thieves, GTA Online, Among Us, Mario Kart).</p>
+            <div class="server-meta">
+              <span>Community-Abende</span>
+              <span>Rollen-Pings</span>
+              <span>Für alle offen</span>
+            </div>
+            <div class="server-footer">
+              <span class="server-ip">Treffpunkt: Discord</span>
+              <a href="https://discord.gg/dein-invite" target="_blank" rel="noopener" class="btn btn-discord btn-sm">Zum Discord</a>
             </div>
           </article>
         </div>
@@ -111,10 +148,11 @@
 
   <footer>
     <div class="container footer-inner">
-      <span>© 2026 BlockWerk Gaming Community • Kein offizielles Minecraft-Produkt</span>
+      <span>© 2026 HX Network Gaming Community</span>
       <div class="footer-links">
+        <a href="server.html">Server &amp; Spiele</a>
+        <a href="guides.html">Guides</a>
         <a href="regeln.html">Regeln</a>
-        <a href="guides.html">Anleitungen</a>
         <a href="regeln.html#impressum">Kontakt / Impressum</a>
       </div>
     </div>
