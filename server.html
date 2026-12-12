@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Server-Übersicht — BlockWerk</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand">
+        <span class="brand-badge">BW</span>
+        <span>BlockWerk</span>
+      </a>
+      <button class="mobile-toggle" id="mobile-toggle" aria-label="Menü öffnen">☰</button>
+      <nav class="nav-links" id="nav-links">
+        <a href="index.html">Startseite</a>
+        <a href="server.html" class="active">Server</a>
+        <a href="guides.html">Modpacks &amp; Guides</a>
+        <a href="regeln.html">Regeln &amp; Team</a>
+        <a href="https://discord.gg/dein-invite" target="_blank" rel="noopener" class="btn btn-discord btn-sm">Discord</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-header">
+      <div class="container">
+        <h1>Unsere Minecraft-Server</h1>
+        <p>Filtere zwischen unseren Plugin-Servern (kein Download nötig) und unseren Modded-Servern.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="filter-bar">
+          <button class="filter-btn active" data-filter="all">Alle Server</button>
+          <button class="filter-btn" data-filter="plugin">Normal / Plugins</button>
+          <button class="filter-btn" data-filter="modded">Modded</button>
+        </div>
+
+        <div class="grid-2">
+          <!-- Plugin Server 1 -->
+          <article class="card" data-category="plugin">
+            <span class="badge badge-plugin">Plugins • Kein Modpack</span>
+            <h3>SMP Survival+</h3>
+            <p>Entspanntes Langzeit-Survival mit Land-Claims, Spieler-Shops, Jobs, Custom Enchantments und wöchentlichen Events.</p>
+            <div class="server-meta">
+              <span>Version: 1.21.4</span>
+              <span>Schwierigkeit: Schwer</span>
+              <span>PvP: Optional</span>
+            </div>
+            <div class="server-footer">
+              <span class="server-ip">play.blockwerk.de</span>
+              <button class="btn btn-primary btn-sm" data-copy-ip="play.blockwerk.de">IP kopieren</button>
+            </div>
+          </article>
+
+          <!-- Plugin Server 2 -->
+          <article class="card" data-category="plugin">
+            <span class="badge badge-plugin">Plugins • Kein Modpack</span>
+            <h3>Citybuild &amp; Wirtschaft</h3>
+            <p>Baue auf deinem eigenen Plot, gründe eine Stadt mit Freunden und handle auf dem zentralen Marktplatz.</p>
+            <div class="server-meta">
+              <span>Version: 1.21.4</span>
+              <span>Plot-System</span>
+              <span>Auktionshaus</span>
+            </div>
+            <div class="server-footer">
+              <span class="server-ip">cb.blockwerk.de</span>
+              <button class="btn btn-primary btn-sm" data-copy-ip="cb.blockwerk.de">IP kopieren</button>
+            </div>
+          </article>
+
+          <!-- Modded Server 1 -->
+          <article class="card" data-category="modded">
+            <span class="badge badge-modded">Modded • CurseForge</span>
+            <h3>All the Mods 10</h3>
+            <p>Das beliebte Kitchen-Sink-Modpack mit Technik, Magie, Questbook und Endgame-Zielen – optimiert für flüssiges Multiplayer.</p>
+            <div class="server-meta">
+              <span>MC 1.21.1</span>
+              <span>Modpack v2.4</span>
+              <span>Min. 8 GB RAM</span>
+            </div>
+            <div class="server-footer">
+              <span class="server-ip">atm10.blockwerk.de</span>
+              <button class="btn btn-primary btn-sm" data-copy-ip="atm10.blockwerk.de">IP kopieren</button>
+            </div>
+          </article>
+
+          <!-- Modded Server 2 -->
+          <article class="card" data-category="modded">
+            <span class="badge badge-modded">Modded • Modrinth / CurseForge</span>
+            <h3>Create: Astral / Technik</h3>
+            <p>Fokus auf mechanische Fabriken, Züge, Logistik und Weltraum-Erkundung mit Create und passenden Addons.</p>
+            <div class="server-meta">
+              <span>MC 1.20.1</span>
+              <span>Modpack v1.8</span>
+              <span>Min. 6 GB RAM</span>
+            </div>
+            <div class="server-footer">
+              <span class="server-ip">create.blockwerk.de</span>
+              <button class="btn btn-primary btn-sm" data-copy-ip="create.blockwerk.de">IP kopieren</button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <span>© 2026 BlockWerk Gaming Community • Kein offizielles Minecraft-Produkt</span>
+      <div class="footer-links">
+        <a href="regeln.html">Regeln</a>
+        <a href="guides.html">Anleitungen</a>
+        <a href="regeln.html#impressum">Kontakt / Impressum</a>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="script.js"></script>
+</body>
+</html>

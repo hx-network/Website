@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Modpacks &amp; Anleitungen — BlockWerk</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand">
+        <span class="brand-badge">BW</span>
+        <span>BlockWerk</span>
+      </a>
+      <button class="mobile-toggle" id="mobile-toggle" aria-label="Menü öffnen">☰</button>
+      <nav class="nav-links" id="nav-links">
+        <a href="index.html">Startseite</a>
+        <a href="server.html">Server</a>
+        <a href="guides.html" class="active">Modpacks &amp; Guides</a>
+        <a href="regeln.html">Regeln &amp; Team</a>
+        <a href="https://discord.gg/dein-invite" target="_blank" rel="noopener" class="btn btn-discord btn-sm">Discord</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-header">
+      <div class="container">
+        <h1>Modpacks &amp; Anleitungen</h1>
+        <p>Schritt-für-Schritt-Hilfe für Modded-Spieler und die wichtigsten Befehle für unsere Plugin-Server.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <h2>Modpack installieren (Modded-Server)</h2>
+          <p>So kommst du in unter 5 Minuten auf unsere Modded-Server.</p>
+        </div>
+
+        <div class="grid-3">
+          <article class="card">
+            <span class="badge badge-modded">Schritt 1</span>
+            <h3>Launcher herunterladen</h3>
+            <p>Nutze die <strong>CurseForge App</strong>, den <strong>Modrinth Launcher</strong> oder <strong>Prism Launcher</strong> und melde dich mit deinem Microsoft-Konto an.</p>
+          </article>
+          <article class="card">
+            <span class="badge badge-modded">Schritt 2</span>
+            <h3>Modpack &amp; Version wählen</h3>
+            <p>Suche das jeweilige Modpack (z. B. <em>All the Mods 10</em>) und achte darauf, exakt die auf der <a href="server.html" style="color: var(--accent-emerald);">Server-Seite</a> genannte Version zu installieren.</p>
+          </article>
+          <article class="card">
+            <span class="badge badge-modded">Schritt 3</span>
+            <h3>RAM zuweisen &amp; Joinen</h3>
+            <p>Weise in den Launcher-Einstellungen mindestens <strong>6–8 GB RAM</strong> zu, starte das Spiel und verbinde dich über die Server-IP.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top: 10px;">
+      <div class="container">
+        <div class="section-header">
+          <h2>Wichtige Befehle (Plugin-Server)</h2>
+          <p>Diese Kommandos helfen dir direkt beim Start auf Survival &amp; Citybuild.</p>
+        </div>
+
+        <div class="card">
+          <table class="cmd-table">
+            <thead>
+              <tr>
+                <th>Befehl</th>
+                <th>Funktion</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>/spawn</code></td>
+                <td>Teleportiert dich zurück zum zentralen Server-Spawn.</td>
+              </tr>
+              <tr>
+                <td><code>/sethome [Name]</code> &amp; <code>/home [Name]</code></td>
+                <td>Speichert deinen aktuellen Standort als Zuhause und bringt dich dorthin zurück.</td>
+              </tr>
+              <tr>
+                <td><code>/tpa [Spieler]</code></td>
+                <td>Sendet einem anderen Spieler eine Teleport-Anfrage.</td>
+              </tr>
+              <tr>
+                <td><code>/claim</code> / Goldene Schaufel</td>
+                <td>Sichert dein Gebiet gegen Griefing und unbefugtes Bauen.</td>
+              </tr>
+              <tr>
+                <td><code>/msg [Spieler] [Text]</code></td>
+                <td>Schreibt einem Spieler eine private Nachricht.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top: 10px;">
+      <div class="container">
+        <div class="section-header">
+          <h2>Häufige Fragen (FAQ)</h2>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question">Brauche ich einen gekauften Minecraft-Account? <span>+</span></button>
+          <div class="faq-answer">
+            Ja, alle unsere Server laufen im Online-Mode mit Microsoft-/Mojang-Authentifizierung (kein Cracked).
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question">Kann ich mit der Bedrock Edition (Konsole/Handy) mitspielen? <span>+</span></button>
+          <div class="faq-answer">
+            Auf unseren Plugin-Servern ist Crossplay über GeyserMC möglich (hier anpassen, falls aktiviert). Modded-Server funktionieren ausschließlich mit der Java Edition.
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question">Wo bekomme ich Hilfe bei Crash-Logs oder Problemen? <span>+</span></button>
+          <div class="faq-answer">
+            Erstelle einfach ein Support-Ticket auf unserem Discord-Server und hänge deinen Crash-Report bzw. dein <code>latest.log</code> an.
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <span>© 2026 BlockWerk Gaming Community • Kein offizielles Minecraft-Produkt</span>
+      <div class="footer-links">
+        <a href="regeln.html">Regeln</a>
+        <a href="guides.html">Anleitungen</a>
+        <a href="regeln.html#impressum">Kontakt / Impressum</a>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="script.js"></script>
+</body>
+</html>
