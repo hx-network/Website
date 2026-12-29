@@ -14,11 +14,19 @@
     { id: 'm8', name: 'MagicLogistik', role: 'Mitglied', level: 7, joined: '2026-12-22', taxRate: 2, status: 'Aktiv', capital: 215.65 }
   ];
 
+  const isAdmin = new URLSearchParams(window.location.search).get('admin') === '1';
+
   let members = loadMembers();
   let statusFilter = 'all';
   let searchQuery = '';
   let sortKey = 'capital';
   let sortDir = 'desc';
+
+  if (isAdmin) {
+    document.querySelectorAll('.admin-only').forEach((el) => {
+      el.hidden = false;
+    });
+  }
 
   const tbody = document.getElementById('plx-table-body');
   const searchInput = document.getElementById('plx-search');
@@ -28,6 +36,8 @@
   const modalBackdrop = document.getElementById('plx-modal-backdrop');
   const modalTitle = document.getElementById('plx-modal-title');
   const memberForm = document.getElementById('plx-member-form');
+  const depositBackdrop = document.getElementById('plx-deposit-backdrop');
+  const depositForm = document.getElementById('plx-deposit-form');
   const importInput = document.getElementById('plx-import-file');
 
   function loadMembers() {
@@ -161,7 +171,8 @@
 
     const rows = getFilteredAndSorted();
     if (rows.length === 0) {
-      tbody.innerHTML = '<tr><td colspan="9" class="plx-empty">Keine passenden Mitglieder gefunden.</td></tr>';
+      const cols = isAdmin ? 9 : 8;
+      tbody.innerHTML = `<tr><td colspan="${cols}" class="plx-empty">Keine passenden Mitglieder gefunden.</td></tr>`;
       document.getElementById('foot-share').textContent = '0 %';
       document.getElementById('foot-capital').textContent = '0 €';
       return;
@@ -178,6 +189,16 @@
       const barWidth = Math.max(0, Math.min(100, share));
       const statusCls = m.status === 'Aktiv' ? 'plx-status-active' : 'plx-status-inactive';
 
+      const actionsCell = isAdmin
+        ? `<td>
+            <div class="plx-actions-cell">
+              <button type="button" class="plx-icon-btn" data-deposit="${escapeHtml(m.id)}">+ Einzahlung</button>
+              <button type="button" class="plx-icon-btn" data-edit="${escapeHtml(m.id)}">Bearbeiten</button>
+              <button type="button" class="plx-icon-btn danger" data-delete="${escapeHtml(m.id)}">Entfernen</button>
+            </div>
+          </td>`
+        : '';
+
       return `
         <tr>
           <td class="plx-member-name">${escapeHtml(m.name)}</td>
@@ -193,12 +214,7 @@
             </div>
           </td>
           <td>${formatCurrency(capital)}</td>
-          <td>
-            <div class="plx-actions-cell">
-              <button type="button" class="plx-icon-btn" data-edit="${escapeHtml(m.id)}">Bearbeiten</button>
-              <button type="button" class="plx-icon-btn danger" data-delete="${escapeHtml(m.id)}">Entfernen</button>
-            </div>
-          </td>
+          ${actionsCell}
         </tr>
       `;
     }).join('');
@@ -264,9 +280,14 @@
   });
 
   tbody.addEventListener('click', (e) => {
+    if (!isAdmin) return;
+    const depositId = e.target.dataset.deposit;
     const editId = e.target.dataset.edit;
     const deleteId = e.target.dataset.delete;
-    if (editId) {
+    if (depositId) {
+      const found = members.find((m) => m.id === depositId);
+      if (found) openDepositModal(found);
+    } else if (editId) {
       const found = members.find((m) => m.id === editId);
       if (found) openModal(found);
     } else if (deleteId) {
@@ -277,6 +298,59 @@
         renderTable();
         notify('Mitglied entfernt');
       }
+    }
+  });
+
+  function openDepositModal(member) {
+    document.getElementById('deposit-member-id').value = member.id;
+    document.getElementById('deposit-member-name').textContent = member.name;
+    document.getElementById('deposit-current-capital').textContent = formatCurrency(member.capital);
+    document.getElementById('deposit-amount').value = '';
+    depositBackdrop.classList.add('open');
+    document.getElementById('deposit-amount').focus();
+  }
+
+  function closeDepositModal() {
+    depositBackdrop.classList.remove('open');
+  }
+
+  document.getElementById('btn-close-deposit').addEventListener('click', closeDepositModal);
+  document.getElementById('btn-cancel-deposit').addEventListener('click', closeDepositModal);
+  depositBackdrop.addEventListener('click', (e) => {
+    if (e.target === depositBackdrop) closeDepositModal();
+  });
+
+  depositForm.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const id = document.getElementById('deposit-member-id').value;
+    let raw = document.getElementById('deposit-amount').value.trim().replace(/\s+/g, '').replace('€', '');
+    if (raw.includes(',') && raw.includes('.')) {
+      raw = raw.replace(/\./g, '').replace(',', '.');
+    } else if (raw.includes(',')) {
+      raw = raw.replace(',', '.');
+    }
+    const amount = Number(raw);
+    if (!Number.isFinite(amount) || amount <= 0) {
+      alert('Bitte einen gültigen positiven Betrag eingeben.');
+      return;
+    }
+    members = members.map((m) => (m.id === id ? { ...m, capital: Math.round((Number(m.capital || 0) + amount) * 100) / 100 } : m));
+    saveMembers();
+    renderTable();
+    closeDepositModal();
+    notify(`+${formatCurrency(amount)} verbucht`);
+  });
+
+  document.getElementById('btn-copy-code').addEventListener('click', async () => {
+    const lines = members.map((m) =>
+      `    { id: '${m.id}', name: '${m.name.replace(/'/g, "\\'")}', role: '${m.role.replace(/'/g, "\\'")}', level: ${Number(m.level || 1)}, joined: '${m.joined}', taxRate: ${Number(m.taxRate || 0)}, status: '${m.status}', capital: ${Number(m.capital || 0).toFixed(2)} }`
+    );
+    const code = `  const DEFAULT_MEMBERS = [\n${lines.join(',\n')}\n  ];`;
+    try {
+      await navigator.clipboard.writeText(code);
+      notify('DEFAULT_MEMBERS kopiert!');
+    } catch {
+      prompt('Code kopieren:', code);
     }
   });
 

@@ -382,10 +382,11 @@
             </div>
           </div>
           <div class="plx-toolbar-right">
-            <button type="button" class="btn btn-primary btn-sm" id="btn-add-member">+ Mitglied hinzufügen</button>
             <button type="button" class="btn btn-secondary btn-sm" id="btn-export-json">JSON Export</button>
-            <button type="button" class="btn btn-secondary btn-sm" id="btn-import-json">JSON Import</button>
-            <button type="button" class="btn btn-secondary btn-sm" id="btn-reset-data" title="Beispieldaten wiederherstellen">Zurücksetzen</button>
+            <button type="button" class="btn btn-primary btn-sm admin-only" id="btn-add-member" hidden>+ Mitglied hinzufügen</button>
+            <button type="button" class="btn btn-secondary btn-sm admin-only" id="btn-copy-code" hidden title="DEFAULT_MEMBERS für polarlogix.js kopieren">Code kopieren</button>
+            <button type="button" class="btn btn-secondary btn-sm admin-only" id="btn-import-json" hidden>JSON Import</button>
+            <button type="button" class="btn btn-secondary btn-sm admin-only" id="btn-reset-data" hidden title="Beispieldaten wiederherstellen">Zurücksetzen</button>
             <input type="file" id="plx-import-file" accept=".json,application/json" hidden />
           </div>
         </div>
@@ -404,7 +405,7 @@
                   <th class="sortable" data-sort="status">Status <span class="plx-sort-ind"></span></th>
                   <th class="sortable" data-sort="share">Beteiligung (%) <span class="plx-sort-ind"></span></th>
                   <th class="sortable" data-sort="capital">Kassenbuch-Einlage <span class="plx-sort-ind"></span></th>
-                  <th>Aktionen</th>
+                  <th class="admin-only" hidden>Aktionen</th>
                 </tr>
               </thead>
               <tbody id="plx-table-body"></tbody>
@@ -413,7 +414,7 @@
                   <td colspan="6">Gesamt (gefilterte Ansicht)</td>
                   <td id="foot-share">0 %</td>
                   <td id="foot-capital">0 €</td>
-                  <td></td>
+                  <td class="admin-only" hidden></td>
                 </tr>
               </tfoot>
             </table>
@@ -480,6 +481,31 @@
         <div class="plx-modal-actions">
           <button type="button" class="btn btn-secondary btn-sm" id="btn-cancel-modal">Abbrechen</button>
           <button type="submit" class="btn btn-primary btn-sm">Speichern</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Deposit Modal (Admin) -->
+  <div class="plx-modal-backdrop" id="plx-deposit-backdrop" role="dialog" aria-modal="true" aria-labelledby="plx-deposit-title">
+    <div class="plx-modal" style="max-width: 420px;">
+      <div class="plx-modal-header">
+        <h3 id="plx-deposit-title">Neue Einzahlung buchen</h3>
+        <button type="button" class="plx-icon-btn" id="btn-close-deposit" aria-label="Schließen">✕</button>
+      </div>
+      <form id="plx-deposit-form" class="plx-form-grid">
+        <input type="hidden" id="deposit-member-id" />
+        <p style="color: var(--text-muted); font-size: 0.9rem;">
+          Firma: <strong id="deposit-member-name" style="color: var(--text);"></strong><br />
+          Aktuelle Einlage: <strong id="deposit-current-capital" style="color: var(--text);"></strong>
+        </p>
+        <div class="plx-field">
+          <label for="deposit-amount">Tages-Einzahlung vom Kassenbuch (€) *</label>
+          <input type="text" id="deposit-amount" inputmode="decimal" required placeholder="z. B. 4520,75" />
+        </div>
+        <div class="plx-modal-actions">
+          <button type="button" class="btn btn-secondary btn-sm" id="btn-cancel-deposit">Abbrechen</button>
+          <button type="submit" class="btn btn-primary btn-sm">+ Einzahlung addieren</button>
         </div>
       </form>
     </div>
