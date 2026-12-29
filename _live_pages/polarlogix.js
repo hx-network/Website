@@ -148,7 +148,7 @@
     }
   ];
 
-  const ADMIN_HASH = '4a7715081c159afb343d463baae5809067ad83fe157e140ee98a3015b7191ce4';
+  const ADMIN_HASH = 'e5d6a69472e1bfc3c9114a9bc67d9f58c1a88a44d61baf6b1005f2add9008dc0';
   const ADMIN_SESSION_KEY = 'hx_polarlogix_admin';
   let isAdmin = sessionStorage.getItem(ADMIN_SESSION_KEY) === '1';
 
@@ -162,6 +162,9 @@
   function applyAdminState() {
     document.querySelectorAll('.admin-only').forEach((el) => {
       el.hidden = !isAdmin;
+    });
+    document.querySelectorAll('.non-admin-only').forEach((el) => {
+      el.hidden = isAdmin;
     });
   }
 
@@ -528,6 +531,7 @@
     adminBackdrop.classList.remove('open');
   }
 
+  document.getElementById('btn-toolbar-admin').addEventListener('click', openAdminModal);
   document.getElementById('btn-open-admin-login').addEventListener('click', () => {
     if (isAdmin) {
       notify('Admin-Modus ist bereits aktiv');

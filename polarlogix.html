@@ -7,7 +7,8 @@
   <link rel="icon" type="image/png" href="assets/hx-logo.png" />
   <link rel="stylesheet" href="styles.css?v=6" />
   <style>
-    .admin-only[hidden] {
+    .admin-only[hidden],
+    .non-admin-only[hidden] {
       display: none !important;
     }
 
@@ -435,6 +436,7 @@
           </div>
           <div class="plx-toolbar-right">
             <button type="button" class="btn btn-secondary btn-sm" id="btn-export-json">JSON Export</button>
+            <button type="button" class="btn btn-secondary btn-sm non-admin-only" id="btn-toolbar-admin">Admin</button>
             <button type="button" class="btn btn-primary btn-sm admin-only" id="btn-add-member" hidden>+ Mitglied hinzufügen</button>
             <button type="button" class="btn btn-secondary btn-sm admin-only" id="btn-copy-code" hidden title="DEFAULT_MEMBERS für polarlogix.js kopieren">Code kopieren</button>
             <button type="button" class="btn btn-secondary btn-sm admin-only" id="btn-import-json" hidden>JSON Import</button>
