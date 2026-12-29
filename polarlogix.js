@@ -1,18 +1,151 @@
-// Polarlogix Unternehmens- & Beteiligungsverwaltung
+// Polarlogix Unternehmens-, Kassenbuch- & Beteiligungsverwaltung
 
 (() => {
-  const STORAGE_KEY = 'hx_polarlogix_members_v4';
+  const STORAGE_KEY = 'hx_polarlogix_members_v5';
   const INACTIVE_AFTER_DAYS = 2; // Inaktiv, wenn seit >= 2 Tagen keine neue Einzahlung/Erhöhung erfolgt ist
 
   const DEFAULT_MEMBERS = [
-    { id: 'm1', name: 'Wolfsblut Cargo', role: 'Gründer', level: 18, joined: '2026-12-13', lastDeposit: '2026-12-29', taxRate: 10, capital: 107637.92 },
-    { id: 'm2', name: 'DC Henker', role: 'Mitglied', level: 18, joined: '2026-12-19', lastDeposit: '2026-12-29', taxRate: 10, capital: 88682.40 },
-    { id: 'm3', name: 'Trans Industries', role: 'Mitglied', level: 13, joined: '2026-12-19', lastDeposit: '2026-12-29', taxRate: 10, capital: 21158.21 },
-    { id: 'm4', name: 'Dortmund eSports e. V.', role: 'Mitglied', level: 12, joined: '2026-12-25', lastDeposit: '2026-12-29', taxRate: 3, capital: 2704.74 },
-    { id: 'm5', name: 'HuRRiCaNe Solution', role: 'Mitglied', level: 8, joined: '2026-12-27', lastDeposit: '2026-12-29', taxRate: 5, capital: 362.68 },
-    { id: 'm6', name: 'Lennox transport GMBH', role: 'Mitglied', level: 11, joined: '2026-12-19', lastDeposit: '2026-12-27', taxRate: 3, capital: 343.94 },
-    { id: 'm7', name: 'Chaos Transporte', role: 'Mitglied', level: 10, joined: '2026-12-26', lastDeposit: '2026-12-29', taxRate: 1, capital: 292.14 },
-    { id: 'm8', name: 'MagicLogistik', role: 'Mitglied', level: 7, joined: '2026-12-22', lastDeposit: '2026-12-29', taxRate: 2, capital: 215.65 }
+    {
+      id: 'm1',
+      name: 'Wolfsblut Cargo',
+      role: 'Gründer',
+      level: 18,
+      joined: '2026-12-13',
+      lastDeposit: '2026-12-29',
+      taxRate: 10,
+      capital: 107637.92,
+      deposits: [
+        { date: '2026-12-29', note: '10 % vom Gewinn am 28.12.2026', amount: 15856.42 },
+        { date: '2026-12-28', note: '10 % vom Gewinn am 27.12.2026', amount: 9768.37 },
+        { date: '2026-12-27', note: '10 % vom Gewinn am 26.12.2026', amount: 15610.41 },
+        { date: '2026-12-26', note: '10 % vom Gewinn am 25.12.2026', amount: 14465.79 },
+        { date: '2026-12-25', note: '10 % vom Gewinn am 24.12.2026', amount: 7908.32 },
+        { date: '2026-12-24', note: '10 % vom Gewinn am 23.12.2026', amount: 7296.72 },
+        { date: '2026-12-23', note: '10 % vom Gewinn am 22.12.2026', amount: 6432.19 },
+        { date: '2026-12-22', note: '10 % vom Gewinn am 21.12.2026', amount: 3475.71 },
+        { date: '2026-12-21', note: '10 % vom Gewinn am 20.12.2026', amount: 3538.02 },
+        { date: '2026-12-20', note: '10 % vom Gewinn am 19.12.2026', amount: 7158.49 },
+        { date: '2026-12-19', note: '10 % vom Gewinn am 18.12.2026', amount: 5241.52 },
+        { date: '2026-12-18', note: '10 % vom Gewinn am 17.12.2026', amount: 6742.00 },
+        { date: '2026-12-17', note: '10 % vom Gewinn am 16.12.2026', amount: 4143.96 }
+      ]
+    },
+    {
+      id: 'm2',
+      name: 'DC Henker',
+      role: 'Mitglied',
+      level: 18,
+      joined: '2026-12-19',
+      lastDeposit: '2026-12-29',
+      taxRate: 10,
+      capital: 88682.40,
+      deposits: [
+        { date: '2026-12-29', note: '10 % vom Gewinn am 28.12.2026', amount: 20347.65 },
+        { date: '2026-12-28', note: '10 % vom Gewinn am 27.12.2026', amount: 13664.32 },
+        { date: '2026-12-27', note: '10 % vom Gewinn am 26.12.2026', amount: 7096.32 },
+        { date: '2026-12-26', note: '10 % vom Gewinn am 25.12.2026', amount: 12328.50 },
+        { date: '2026-12-25', note: '10 % vom Gewinn am 24.12.2026', amount: 11989.96 },
+        { date: '2026-12-24', note: '10 % vom Gewinn am 23.12.2026', amount: 7349.29 },
+        { date: '2026-12-23', note: '10 % vom Gewinn am 22.12.2026', amount: 6353.69 },
+        { date: '2026-12-22', note: '10 % vom Gewinn am 21.12.2026', amount: 5070.26 },
+        { date: '2026-12-21', note: '10 % vom Gewinn am 20.12.2026', amount: 4482.41 }
+      ]
+    },
+    {
+      id: 'm3',
+      name: 'Trans Industries',
+      role: 'Mitglied',
+      level: 13,
+      joined: '2026-12-19',
+      lastDeposit: '2026-12-29',
+      taxRate: 10,
+      capital: 21158.21,
+      deposits: [
+        { date: '2026-12-29', note: '10 % vom Gewinn am 28.12.2026', amount: 4478.07 },
+        { date: '2026-12-28', note: '10 % vom Gewinn am 27.12.2026', amount: 2201.40 },
+        { date: '2026-12-27', note: '10 % vom Gewinn am 26.12.2026', amount: 2455.66 },
+        { date: '2026-12-26', note: '10 % vom Gewinn am 25.12.2026', amount: 1402.17 },
+        { date: '2026-12-25', note: '10 % vom Gewinn am 24.12.2026', amount: 1867.73 },
+        { date: '2026-12-24', note: '10 % vom Gewinn am 23.12.2026', amount: 1929.78 },
+        { date: '2026-12-23', note: '10 % vom Gewinn am 22.12.2026', amount: 1815.49 },
+        { date: '2026-12-22', note: '10 % vom Gewinn am 21.12.2026', amount: 1754.23 },
+        { date: '2026-12-21', note: '10 % vom Gewinn am 20.12.2026', amount: 3253.68 }
+      ]
+    },
+    {
+      id: 'm4',
+      name: 'Dortmund eSports e. V.',
+      role: 'Mitglied',
+      level: 12,
+      joined: '2026-12-25',
+      lastDeposit: '2026-12-29',
+      taxRate: 3,
+      capital: 2704.74,
+      deposits: [
+        { date: '2026-12-29', note: '3 % vom Gewinn am 28.12.2026', amount: 540.56 },
+        { date: '2026-12-28', note: '3 % vom Gewinn am 27.12.2026', amount: 1068.05 },
+        { date: '2026-12-27', note: '3 % vom Gewinn am 26.12.2026', amount: 1096.13 }
+      ]
+    },
+    {
+      id: 'm5',
+      name: 'HuRRiCaNe Solution',
+      role: 'Mitglied',
+      level: 8,
+      joined: '2026-12-27',
+      lastDeposit: '2026-12-29',
+      taxRate: 5,
+      capital: 362.68,
+      deposits: [
+        { date: '2026-12-29', note: '5 % vom Gewinn am 28.12.2026', amount: 362.68 }
+      ]
+    },
+    {
+      id: 'm6',
+      name: 'Lennox transport GMBH',
+      role: 'Mitglied',
+      level: 11,
+      joined: '2026-12-19',
+      lastDeposit: '2026-12-27',
+      taxRate: 3,
+      capital: 343.94,
+      deposits: [
+        { date: '2026-12-27', note: '3 % vom Gewinn am 26.12.2026', amount: 31.73 },
+        { date: '2026-12-22', note: '3 % vom Gewinn am 21.12.2026', amount: 200.19 },
+        { date: '2026-12-21', note: '3 % vom Gewinn am 20.12.2026', amount: 112.02 }
+      ]
+    },
+    {
+      id: 'm7',
+      name: 'Chaos Transporte',
+      role: 'Mitglied',
+      level: 10,
+      joined: '2026-12-26',
+      lastDeposit: '2026-12-29',
+      taxRate: 1,
+      capital: 292.14,
+      deposits: [
+        { date: '2026-12-29', note: '1 % vom Gewinn am 28.12.2026', amount: 125.05 },
+        { date: '2026-12-28', note: '1 % vom Gewinn am 27.12.2026', amount: 167.09 }
+      ]
+    },
+    {
+      id: 'm8',
+      name: 'MagicLogistik',
+      role: 'Mitglied',
+      level: 7,
+      joined: '2026-12-22',
+      lastDeposit: '2026-12-29',
+      taxRate: 2,
+      capital: 215.65,
+      deposits: [
+        { date: '2026-12-29', note: '2 % vom Gewinn am 28.12.2026', amount: 18.69 },
+        { date: '2026-12-28', note: '2 % vom Gewinn am 27.12.2026', amount: 10.18 },
+        { date: '2026-12-26', note: '2 % vom Gewinn am 25.12.2026', amount: 116.40 },
+        { date: '2026-12-25', note: '2 % vom Gewinn am 24.12.2026', amount: 12.65 },
+        { date: '2026-12-24', note: '2 % vom Gewinn am 23.12.2026', amount: 57.73 }
+      ]
+    }
   ];
 
   const isAdmin = new URLSearchParams(window.location.search).get('admin') === '1';
@@ -22,6 +155,7 @@
   let searchQuery = '';
   let sortKey = 'capital';
   let sortDir = 'desc';
+  let kbFilterMemberId = 'all';
 
   if (isAdmin) {
     document.querySelectorAll('.admin-only').forEach((el) => {
@@ -30,6 +164,8 @@
   }
 
   const tbody = document.getElementById('plx-table-body');
+  const kbBody = document.getElementById('plx-kb-body');
+  const kbFilterSelect = document.getElementById('kb-member-filter');
   const searchInput = document.getElementById('plx-search');
   const filterBtns = document.querySelectorAll('[data-status-filter]');
   const sortHeaders = document.querySelectorAll('.plx-table th.sortable');
@@ -37,6 +173,7 @@
   const modalBackdrop = document.getElementById('plx-modal-backdrop');
   const modalTitle = document.getElementById('plx-modal-title');
   const memberForm = document.getElementById('plx-member-form');
+  const memberKbBackdrop = document.getElementById('plx-member-kb-backdrop');
   const depositBackdrop = document.getElementById('plx-deposit-backdrop');
   const depositForm = document.getElementById('plx-deposit-form');
   const importInput = document.getElementById('plx-import-file');
@@ -191,9 +328,49 @@
     });
   }
 
+  function renderKassenbuch() {
+    const prevVal = kbFilterSelect.value || 'all';
+    kbFilterSelect.innerHTML = '<option value="all">Alle Firmen anzeigen</option>' +
+      members.map((m) => `<option value="${escapeHtml(m.id)}">${escapeHtml(m.name)}</option>`).join('');
+    if ([...kbFilterSelect.options].some((o) => o.value === prevVal)) {
+      kbFilterSelect.value = prevVal;
+    } else {
+      kbFilterMemberId = 'all';
+    }
+
+    const entries = [];
+    members.forEach((m) => {
+      if (kbFilterMemberId !== 'all' && m.id !== kbFilterMemberId) return;
+      (m.deposits || []).forEach((d) => {
+        entries.push({ memberId: m.id, name: m.name, date: d.date, note: d.note, amount: Number(d.amount || 0) });
+      });
+    });
+
+    entries.sort((a, b) => (a.date < b.date ? 1 : a.date > b.date ? -1 : b.amount - a.amount));
+
+    const total = entries.reduce((sum, e) => sum + e.amount, 0);
+    document.getElementById('kb-count').textContent = String(entries.length);
+    document.getElementById('kb-total').textContent = formatCurrency(total);
+
+    if (entries.length === 0) {
+      kbBody.innerHTML = '<tr><td colspan="4" class="plx-empty">Keine Kassenbuch-Buchungen vorhanden.</td></tr>';
+      return;
+    }
+
+    kbBody.innerHTML = entries.map((e) => `
+      <tr>
+        <td>${formatDate(e.date)}</td>
+        <td class="plx-member-name">${escapeHtml(e.name)}</td>
+        <td style="color: var(--text-muted);">${escapeHtml(e.note || 'Kassenbuch-Einzahlung')}</td>
+        <td class="plx-amount-pos" style="text-align: right;">+${formatCurrency(e.amount)}</td>
+      </tr>
+    `).join('');
+  }
+
   function renderTable() {
     updateStats();
     updateSortIndicators();
+    renderKassenbuch();
 
     const rows = getFilteredAndSorted();
     if (rows.length === 0) {
@@ -229,8 +406,8 @@
         : '';
 
       return `
-        <tr>
-          <td class="plx-member-name">${escapeHtml(m.name)}</td>
+        <tr class="plx-row-clickable" data-open-kb="${escapeHtml(m.id)}" title="Klicken für Kassenbuch von ${escapeHtml(m.name)}">
+          <td class="plx-member-name"><span class="plx-member-link">${escapeHtml(m.name)}</span></td>
           <td>${escapeHtml(m.role)}</td>
           <td>${Number(m.level || 1)}</td>
           <td>${formatDate(m.joined)}</td>
@@ -250,6 +427,37 @@
 
     document.getElementById('foot-share').textContent = formatPercent(viewShare);
     document.getElementById('foot-capital').textContent = formatCurrency(viewCapital);
+  }
+
+  function openMemberKassenbuch(memberId) {
+    const member = getWithShares().find((m) => m.id === memberId);
+    if (!member) return;
+
+    document.getElementById('plx-member-kb-title').textContent = `Kassenbuch: ${member.name}`;
+    document.getElementById('plx-member-kb-sub').textContent =
+      `${member.role} • Stufe ${member.level} • Abgabe ${member.taxRate} % • Beteiligung ${formatPercent(member.share)} • Status: ${member.status}`;
+
+    const list = [...(member.deposits || [])].sort((a, b) => (a.date < b.date ? 1 : a.date > b.date ? -1 : 0));
+    const bodyEl = document.getElementById('plx-member-kb-body');
+
+    if (list.length === 0) {
+      bodyEl.innerHTML = '<tr><td colspan="3" class="plx-empty">Noch keine Einzahlungen eingetragen.</td></tr>';
+    } else {
+      bodyEl.innerHTML = list.map((d) => `
+        <tr>
+          <td>${formatDate(d.date)}</td>
+          <td style="color: var(--text-muted);">${escapeHtml(d.note || 'Kassenbuch-Einzahlung')}</td>
+          <td class="plx-amount-pos" style="text-align: right;">+${formatCurrency(d.amount)}</td>
+        </tr>
+      `).join('');
+    }
+
+    document.getElementById('plx-member-kb-total').textContent = formatCurrency(member.capital);
+    memberKbBackdrop.classList.add('open');
+  }
+
+  function closeMemberKassenbuch() {
+    memberKbBackdrop.classList.remove('open');
   }
 
   function openModal(member = null) {
@@ -280,10 +488,31 @@
     modalBackdrop.classList.remove('open');
   }
 
+  function openDepositModal(member) {
+    document.getElementById('deposit-member-id').value = member.id;
+    document.getElementById('deposit-member-name').textContent = member.name;
+    document.getElementById('deposit-current-capital').textContent = formatCurrency(member.capital);
+    document.getElementById('deposit-amount').value = '';
+    const today = todayIso();
+    document.getElementById('deposit-date').value = today;
+    document.getElementById('deposit-note').value = `${Number(member.taxRate || 0)} % vom Gewinn`;
+    depositBackdrop.classList.add('open');
+    document.getElementById('deposit-amount').focus();
+  }
+
+  function closeDepositModal() {
+    depositBackdrop.classList.remove('open');
+  }
+
   // Event Listeners
   searchInput.addEventListener('input', (e) => {
     searchQuery = e.target.value;
     renderTable();
+  });
+
+  kbFilterSelect.addEventListener('change', (e) => {
+    kbFilterMemberId = e.target.value;
+    renderKassenbuch();
   });
 
   filterBtns.forEach((btn) => {
@@ -309,17 +538,21 @@
   });
 
   tbody.addEventListener('click', (e) => {
-    if (!isAdmin) return;
     const depositId = e.target.dataset.deposit;
     const editId = e.target.dataset.edit;
     const deleteId = e.target.dataset.delete;
-    if (depositId) {
+
+    if (isAdmin && depositId) {
       const found = members.find((m) => m.id === depositId);
       if (found) openDepositModal(found);
-    } else if (editId) {
+      return;
+    }
+    if (isAdmin && editId) {
       const found = members.find((m) => m.id === editId);
       if (found) openModal(found);
-    } else if (deleteId) {
+      return;
+    }
+    if (isAdmin && deleteId) {
       const found = members.find((m) => m.id === deleteId);
       if (found && confirm(`Mitglied "${found.name}" wirklich entfernen?`)) {
         members = members.filter((m) => m.id !== deleteId);
@@ -327,21 +560,19 @@
         renderTable();
         notify('Mitglied entfernt');
       }
+      return;
+    }
+
+    const row = e.target.closest('tr[data-open-kb]');
+    if (row) {
+      openMemberKassenbuch(row.dataset.openKb);
     }
   });
 
-  function openDepositModal(member) {
-    document.getElementById('deposit-member-id').value = member.id;
-    document.getElementById('deposit-member-name').textContent = member.name;
-    document.getElementById('deposit-current-capital').textContent = formatCurrency(member.capital);
-    document.getElementById('deposit-amount').value = '';
-    depositBackdrop.classList.add('open');
-    document.getElementById('deposit-amount').focus();
-  }
-
-  function closeDepositModal() {
-    depositBackdrop.classList.remove('open');
-  }
+  document.getElementById('btn-close-member-kb').addEventListener('click', closeMemberKassenbuch);
+  memberKbBackdrop.addEventListener('click', (e) => {
+    if (e.target === memberKbBackdrop) closeMemberKassenbuch();
+  });
 
   document.getElementById('btn-close-deposit').addEventListener('click', closeDepositModal);
   document.getElementById('btn-cancel-deposit').addEventListener('click', closeDepositModal);
@@ -363,11 +594,21 @@
       alert('Bitte einen gültigen positiven Betrag eingeben.');
       return;
     }
-    members = members.map((m) => (m.id === id ? {
-      ...m,
-      lastDeposit: todayIso(),
-      capital: Math.round((Number(m.capital || 0) + amount) * 100) / 100
-    } : m));
+    const date = document.getElementById('deposit-date').value || todayIso();
+    const note = document.getElementById('deposit-note').value.trim() || 'Kassenbuch-Einzahlung';
+
+    members = members.map((m) => {
+      if (m.id !== id) return m;
+      const deposits = [{ date, note, amount: Math.round(amount * 100) / 100 }, ...(m.deposits || [])];
+      const latest = deposits.reduce((max, d) => (d.date > max ? d.date : max), date);
+      return {
+        ...m,
+        lastDeposit: latest,
+        capital: Math.round((Number(m.capital || 0) + amount) * 100) / 100,
+        deposits
+      };
+    });
+
     saveMembers();
     renderTable();
     closeDepositModal();
@@ -375,10 +616,7 @@
   });
 
   document.getElementById('btn-copy-code').addEventListener('click', async () => {
-    const lines = members.map((m) =>
-      `    { id: '${m.id}', name: '${m.name.replace(/'/g, "\\'")}', role: '${m.role.replace(/'/g, "\\'")}', level: ${Number(m.level || 1)}, joined: '${m.joined}', lastDeposit: '${m.lastDeposit || m.joined}', taxRate: ${Number(m.taxRate || 0)}, capital: ${Number(m.capital || 0).toFixed(2)} }`
-    );
-    const code = `  const DEFAULT_MEMBERS = [\n${lines.join(',\n')}\n  ];`;
+    const code = `  const DEFAULT_MEMBERS = ${JSON.stringify(members, null, 2)};`;
     try {
       await navigator.clipboard.writeText(code);
       notify('DEFAULT_MEMBERS kopiert!');
@@ -400,8 +638,14 @@
     const existing = id ? members.find((m) => m.id === id) : null;
     const newCapital = Number(document.getElementById('field-capital').value) || 0;
     let lastDeposit = document.getElementById('field-lastDeposit').value;
+    const deposits = existing ? [...(existing.deposits || [])] : [];
+
     if (existing && newCapital > Number(existing.capital || 0)) {
+      const diff = Math.round((newCapital - Number(existing.capital || 0)) * 100) / 100;
       lastDeposit = todayIso();
+      deposits.unshift({ date: lastDeposit, note: 'Manuelle Einlage-Anpassung', amount: diff });
+    } else if (!existing && newCapital > 0) {
+      deposits.push({ date: lastDeposit || todayIso(), note: 'Starteinlage', amount: newCapital });
     }
 
     const entry = {
@@ -412,7 +656,8 @@
       lastDeposit,
       taxRate: Number(document.getElementById('field-taxRate').value) || 0,
       capital: newCapital,
-      joined: document.getElementById('field-joined').value
+      joined: document.getElementById('field-joined').value,
+      deposits
     };
 
     if (id) {
@@ -457,7 +702,8 @@
           joined: String(item.joined || ''),
           lastDeposit: String(item.lastDeposit || item.joined || ''),
           taxRate: Number(item.taxRate || 0),
-          capital: Number(item.capital || 0)
+          capital: Number(item.capital || 0),
+          deposits: Array.isArray(item.deposits) ? item.deposits : []
         }));
         saveMembers();
         renderTable();
@@ -476,7 +722,7 @@
       members = structuredClone(DEFAULT_MEMBERS);
       saveMembers();
       renderTable();
-      notify('Beispieldaten wiederhergestellt');
+      notify('Daten zurückgesetzt');
     }
   });
 

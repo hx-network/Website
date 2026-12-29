@@ -122,6 +122,54 @@
       color: var(--text);
     }
 
+    .plx-row-clickable {
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+
+    .plx-row-clickable:hover {
+      background: rgba(255, 255, 255, 0.035);
+    }
+
+    .plx-member-link {
+      color: var(--text);
+      text-decoration: underline;
+      text-decoration-color: rgba(16, 185, 129, 0.45);
+      text-underline-offset: 4px;
+    }
+
+    .plx-section-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .plx-select {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-bright);
+      border-radius: var(--radius-sm);
+      color: var(--text);
+      padding: 8px 12px;
+      font-size: 0.88rem;
+      outline: none;
+    }
+
+    .plx-amount-pos {
+      color: #34d399;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .plx-kassenbuch-list {
+      max-height: 380px;
+      overflow-y: auto;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+    }
+
     .plx-status-badge {
       display: inline-flex;
       align-items: center;
@@ -424,6 +472,36 @@
             </table>
           </div>
         </div>
+
+        <!-- Speditions-Kassenbuch -->
+        <div class="card" style="margin-top: 28px;">
+          <div class="plx-section-head">
+            <div>
+              <h2 style="font-size: 1.35rem; margin-bottom: 4px;">Speditions-Kassenbuch</h2>
+              <p style="font-size: 0.88rem; color: var(--text-muted);">
+                Alle täglichen 0-Uhr-Einzahlungen der gesamten Spedition (<span id="kb-count">0</span> Buchungen • Summe: <strong id="kb-total" style="color: var(--text);">0,00 €</strong>).
+              </p>
+            </div>
+            <div>
+              <select id="kb-member-filter" class="plx-select" aria-label="Kassenbuch nach Firma filtern">
+                <option value="all">Alle Firmen anzeigen</option>
+              </select>
+            </div>
+          </div>
+          <div class="plx-table-wrap plx-kassenbuch-list">
+            <table class="cmd-table plx-table">
+              <thead>
+                <tr>
+                  <th>Gebucht am</th>
+                  <th>Firma</th>
+                  <th>Buchung / Beschreibung</th>
+                  <th style="text-align: right;">Betrag</th>
+                </tr>
+              </thead>
+              <tbody id="plx-kb-body"></tbody>
+            </table>
+          </div>
+        </div>
       </div>
     </section>
   </main>
@@ -487,6 +565,37 @@
     </div>
   </div>
 
+  <!-- Member Kassenbuch Modal -->
+  <div class="plx-modal-backdrop" id="plx-member-kb-backdrop" role="dialog" aria-modal="true" aria-labelledby="plx-member-kb-title">
+    <div class="plx-modal" style="max-width: 680px;">
+      <div class="plx-modal-header">
+        <div>
+          <h3 id="plx-member-kb-title">Kassenbuch</h3>
+          <p id="plx-member-kb-sub" style="font-size: 0.85rem; color: var(--text-muted); margin-top: 2px;"></p>
+        </div>
+        <button type="button" class="plx-icon-btn" id="btn-close-member-kb" aria-label="Schließen">✕</button>
+      </div>
+      <div class="plx-table-wrap plx-kassenbuch-list">
+        <table class="cmd-table plx-table">
+          <thead>
+            <tr>
+              <th>Gebucht am</th>
+              <th>Beschreibung</th>
+              <th style="text-align: right;">Betrag</th>
+            </tr>
+          </thead>
+          <tbody id="plx-member-kb-body"></tbody>
+          <tfoot>
+            <tr>
+              <td colspan="2">Gesamt-Einlage</td>
+              <td id="plx-member-kb-total" style="text-align: right;">0,00 €</td>
+            </tr>
+          </tfoot>
+        </table>
+      </div>
+    </div>
+  </div>
+
   <!-- Deposit Modal (Admin) -->
   <div class="plx-modal-backdrop" id="plx-deposit-backdrop" role="dialog" aria-modal="true" aria-labelledby="plx-deposit-title">
     <div class="plx-modal" style="max-width: 420px;">
@@ -503,6 +612,16 @@
         <div class="plx-field">
           <label for="deposit-amount">Tages-Einzahlung vom Kassenbuch (€) *</label>
           <input type="text" id="deposit-amount" inputmode="decimal" required placeholder="z. B. 4520,75" />
+        </div>
+        <div class="plx-form-row-2">
+          <div class="plx-field">
+            <label for="deposit-date">Gebucht am *</label>
+            <input type="date" id="deposit-date" required />
+          </div>
+          <div class="plx-field">
+            <label for="deposit-note">Beschreibung</label>
+            <input type="text" id="deposit-note" placeholder="z. B. 10 % vom Gewinn" />
+          </div>
         </div>
         <div class="plx-modal-actions">
           <button type="button" class="btn btn-secondary btn-sm" id="btn-cancel-deposit">Abbrechen</button>
@@ -549,6 +668,6 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
   <script src="script.js?v=2"></script>
-  <script src="polarlogix.js?v=1"></script>
+  <script src="polarlogix.js?v=2"></script>
 </body>
 </html>
