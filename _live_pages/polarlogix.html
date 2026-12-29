@@ -7,6 +7,10 @@
   <link rel="icon" type="image/png" href="assets/hx-logo.png" />
   <link rel="stylesheet" href="styles.css?v=6" />
   <style>
+    .plx-wide-container {
+      max-width: 1360px;
+    }
+
     .plx-stats-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
@@ -86,6 +90,12 @@
       overflow-x: auto;
     }
 
+    .plx-table th,
+    .plx-table td {
+      padding: 12px 12px;
+      white-space: nowrap;
+    }
+
     .plx-table th.sortable {
       cursor: pointer;
       user-select: none;
@@ -131,7 +141,7 @@
     }
 
     .plx-share-cell {
-      min-width: 140px;
+      min-width: 160px;
     }
 
     .plx-share-row {
@@ -140,13 +150,19 @@
       gap: 10px;
     }
 
+    .plx-share-row span {
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+      min-width: 58px;
+    }
+
     .plx-share-bar {
       flex: 1;
       height: 7px;
       background: rgba(255, 255, 255, 0.08);
       border-radius: 999px;
       overflow: hidden;
-      min-width: 60px;
+      min-width: 72px;
     }
 
     .plx-share-fill {
@@ -330,7 +346,7 @@
     </section>
 
     <section class="section section-tight">
-      <div class="container">
+      <div class="container plx-wide-container">
         <!-- KPI Summary -->
         <div class="plx-stats-grid">
           <div class="plx-stat-card">
