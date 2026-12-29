@@ -493,20 +493,23 @@
                 Alle täglichen 0-Uhr-Einzahlungen der gesamten Spedition (<span id="kb-count">0</span> Buchungen • Summe: <strong id="kb-total" style="color: var(--text);">0,00 €</strong>).
               </p>
             </div>
-            <div>
+            <div style="display: flex; flex-wrap: wrap; gap: 10px;">
+              <select id="kb-date-filter" class="plx-select" aria-label="Kassenbuch nach Tag filtern">
+                <option value="all">Alle Tage anzeigen</option>
+              </select>
               <select id="kb-member-filter" class="plx-select" aria-label="Kassenbuch nach Firma filtern">
                 <option value="all">Alle Firmen anzeigen</option>
               </select>
             </div>
           </div>
           <div class="plx-table-wrap plx-kassenbuch-list">
-            <table class="cmd-table plx-table">
+            <table class="cmd-table plx-table" id="plx-kb-table">
               <thead>
                 <tr>
-                  <th>Gebucht am</th>
-                  <th>Firma</th>
+                  <th class="sortable" data-kb-sort="date">Gebucht am <span class="plx-sort-ind"></span></th>
+                  <th class="sortable" data-kb-sort="name">Firma <span class="plx-sort-ind"></span></th>
                   <th>Buchung / Beschreibung</th>
-                  <th style="text-align: right;">Betrag</th>
+                  <th class="sortable" data-kb-sort="amount" style="text-align: right;">Betrag <span class="plx-sort-ind"></span></th>
                 </tr>
               </thead>
               <tbody id="plx-kb-body"></tbody>
@@ -585,6 +588,6 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
   <script src="script.js?v=2"></script>
-  <script src="polarlogix.js?v=5"></script>
+  <script src="polarlogix.js?v=6"></script>
 </body>
 </html>

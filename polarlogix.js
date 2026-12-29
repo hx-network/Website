@@ -153,13 +153,18 @@
   let sortKey = 'capital';
   let sortDir = 'desc';
   let kbFilterMemberId = 'all';
+  let kbFilterDate = 'all';
+  let kbSortKey = 'date';
+  let kbSortDir = 'desc';
 
   const tbody = document.getElementById('plx-table-body');
   const kbBody = document.getElementById('plx-kb-body');
   const kbFilterSelect = document.getElementById('kb-member-filter');
+  const kbDateSelect = document.getElementById('kb-date-filter');
+  const kbSortHeaders = document.querySelectorAll('#plx-kb-table th.sortable');
   const searchInput = document.getElementById('plx-search');
   const filterBtns = document.querySelectorAll('[data-status-filter]');
-  const sortHeaders = document.querySelectorAll('.plx-table th.sortable');
+  const sortHeaders = document.querySelectorAll('.plx-table th[data-sort]');
   const memberKbBackdrop = document.getElementById('plx-member-kb-backdrop');
 
   function notify(msg) {
@@ -290,24 +295,58 @@
   }
 
   function renderKassenbuch() {
-    const prevVal = kbFilterSelect.value || 'all';
+    const prevMember = kbFilterSelect.value || 'all';
     kbFilterSelect.innerHTML = '<option value="all">Alle Firmen anzeigen</option>' +
       MEMBERS.map((m) => `<option value="${escapeHtml(m.id)}">${escapeHtml(m.name)}</option>`).join('');
-    if ([...kbFilterSelect.options].some((o) => o.value === prevVal)) {
-      kbFilterSelect.value = prevVal;
+    if ([...kbFilterSelect.options].some((o) => o.value === prevMember)) {
+      kbFilterSelect.value = prevMember;
     } else {
       kbFilterMemberId = 'all';
     }
+
+    const allDates = Array.from(new Set(
+      MEMBERS.flatMap((m) => (m.deposits || []).map((d) => d.date))
+    )).sort((a, b) => (a < b ? 1 : a > b ? -1 : 0));
+
+    const prevDate = kbDateSelect.value || 'all';
+    kbDateSelect.innerHTML = '<option value="all">Alle Tage anzeigen</option>' +
+      allDates.map((d) => `<option value="${escapeHtml(d)}">${formatDate(d)}</option>`).join('');
+    if ([...kbDateSelect.options].some((o) => o.value === prevDate)) {
+      kbDateSelect.value = prevDate;
+    } else {
+      kbFilterDate = 'all';
+    }
+
+    kbSortHeaders.forEach((th) => {
+      const ind = th.querySelector('.plx-sort-ind');
+      if (!ind) return;
+      ind.textContent = th.dataset.kbSort === kbSortKey ? (kbSortDir === 'asc' ? '▲' : '▼') : '';
+    });
 
     const entries = [];
     MEMBERS.forEach((m) => {
       if (kbFilterMemberId !== 'all' && m.id !== kbFilterMemberId) return;
       (m.deposits || []).forEach((d) => {
+        if (kbFilterDate !== 'all' && d.date !== kbFilterDate) return;
         entries.push({ memberId: m.id, name: m.name, date: d.date, note: d.note, amount: Number(d.amount || 0) });
       });
     });
 
-    entries.sort((a, b) => (a.date < b.date ? 1 : a.date > b.date ? -1 : b.amount - a.amount));
+    entries.sort((a, b) => {
+      if (kbSortKey === 'amount') {
+        return kbSortDir === 'asc' ? a.amount - b.amount : b.amount - a.amount;
+      }
+      if (kbSortKey === 'name') {
+        const na = a.name.toLowerCase();
+        const nb = b.name.toLowerCase();
+        if (na < nb) return kbSortDir === 'asc' ? -1 : 1;
+        if (na > nb) return kbSortDir === 'asc' ? 1 : -1;
+        return b.amount - a.amount;
+      }
+      if (a.date < b.date) return kbSortDir === 'asc' ? -1 : 1;
+      if (a.date > b.date) return kbSortDir === 'asc' ? 1 : -1;
+      return b.amount - a.amount;
+    });
 
     const total = entries.reduce((sum, e) => sum + e.amount, 0);
     document.getElementById('kb-count').textContent = String(entries.length);
@@ -417,6 +456,24 @@
   kbFilterSelect.addEventListener('change', (e) => {
     kbFilterMemberId = e.target.value;
     renderKassenbuch();
+  });
+
+  kbDateSelect.addEventListener('change', (e) => {
+    kbFilterDate = e.target.value;
+    renderKassenbuch();
+  });
+
+  kbSortHeaders.forEach((th) => {
+    th.addEventListener('click', () => {
+      const key = th.dataset.kbSort;
+      if (kbSortKey === key) {
+        kbSortDir = kbSortDir === 'asc' ? 'desc' : 'asc';
+      } else {
+        kbSortKey = key;
+        kbSortDir = key === 'name' ? 'asc' : 'desc';
+      }
+      renderKassenbuch();
+    });
   });
 
   filterBtns.forEach((btn) => {
