@@ -149,8 +149,7 @@
   ];
 
   const ADMIN_HASH = 'e5d6a69472e1bfc3c9114a9bc67d9f58c1a88a44d61baf6b1005f2add9008dc0';
-  const ADMIN_SESSION_KEY = 'hx_polarlogix_admin';
-  let isAdmin = sessionStorage.getItem(ADMIN_SESSION_KEY) === '1';
+  let isAdmin = false;
 
   let members = loadMembers();
   let statusFilter = 'all';
@@ -552,7 +551,6 @@
     const hash = await sha256Hex(pw);
     if (hash === ADMIN_HASH) {
       isAdmin = true;
-      sessionStorage.setItem(ADMIN_SESSION_KEY, '1');
       applyAdminState();
       renderTable();
       closeAdminModal();
@@ -564,7 +562,6 @@
 
   document.getElementById('btn-admin-logout').addEventListener('click', () => {
     isAdmin = false;
-    sessionStorage.removeItem(ADMIN_SESSION_KEY);
     applyAdminState();
     renderTable();
     notify('Admin-Modus beendet');
