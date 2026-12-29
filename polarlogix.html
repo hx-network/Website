@@ -190,6 +190,11 @@
       border-radius: var(--radius-sm);
     }
 
+    .plx-kassenbuch-list.is-expanded {
+      max-height: none;
+      overflow-y: visible;
+    }
+
     .plx-status-badge {
       display: inline-flex;
       align-items: center;
@@ -508,7 +513,7 @@
               </select>
             </div>
           </div>
-          <div class="plx-table-wrap plx-kassenbuch-list">
+          <div class="plx-table-wrap plx-kassenbuch-list" id="plx-kb-wrap">
             <table class="cmd-table plx-table" id="plx-kb-table">
               <thead>
                 <tr>
@@ -594,6 +599,6 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
   <script src="script.js?v=2"></script>
-  <script src="polarlogix.js?v=7"></script>
+  <script src="polarlogix.js?v=8"></script>
 </body>
 </html>

@@ -176,6 +176,7 @@
 
   const tbody = document.getElementById('plx-table-body');
   const kbBody = document.getElementById('plx-kb-body');
+  const kbWrap = document.getElementById('plx-kb-wrap');
   const kbFilterSelect = document.getElementById('kb-member-filter');
   const kbDateSelect = document.getElementById('kb-date-filter');
   const kbSortHeaders = document.querySelectorAll('#plx-kb-table th.sortable');
@@ -318,6 +319,10 @@
   }
 
   function renderKassenbuch() {
+    if (kbWrap) {
+      kbWrap.classList.toggle('is-expanded', kbFilterDate !== 'all' || kbFilterMemberId !== 'all');
+    }
+
     const prevMember = kbFilterSelect.value || 'all';
     kbFilterSelect.innerHTML = '<option value="all">Alle Firmen anzeigen</option>' +
       MEMBERS.map((m) => `<option value="${escapeHtml(m.id)}">${escapeHtml(m.name)}</option>`).join('');
