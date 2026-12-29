@@ -1,24 +1,24 @@
 // Polarlogix Unternehmens- & Beteiligungsverwaltung
 
 (() => {
-  const STORAGE_KEY = 'hx_polarlogix_members_v2';
+  const STORAGE_KEY = 'hx_polarlogix_members_v3';
 
   const DEFAULT_MEMBERS = [
-    { id: 'm1', name: 'Wolfsblut Cargo', role: 'Gründer', level: 18, joined: '2026-12-13', status: 'Aktiv', share: 12.5, capital: 0 },
-    { id: 'm2', name: 'Lennox transport GMBH', role: 'Mitglied', level: 11, joined: '2026-12-19', status: 'Aktiv', share: 12.5, capital: 0 },
-    { id: 'm3', name: 'DC Henker', role: 'Mitglied', level: 18, joined: '2026-12-19', status: 'Aktiv', share: 12.5, capital: 0 },
-    { id: 'm4', name: 'Trans Industries', role: 'Mitglied', level: 13, joined: '2026-12-19', status: 'Aktiv', share: 12.5, capital: 0 },
-    { id: 'm5', name: 'MagicLogistik', role: 'Mitglied', level: 7, joined: '2026-12-22', status: 'Aktiv', share: 12.5, capital: 0 },
-    { id: 'm6', name: 'Dortmund eSports e. V.', role: 'Mitglied', level: 12, joined: '2026-12-25', status: 'Aktiv', share: 12.5, capital: 0 },
-    { id: 'm7', name: 'Chaos Transporte', role: 'Mitglied', level: 10, joined: '2026-12-26', status: 'Aktiv', share: 12.5, capital: 0 },
-    { id: 'm8', name: 'HuRRiCaNe Solution', role: 'Mitglied', level: 8, joined: '2026-12-27', status: 'Aktiv', share: 12.5, capital: 0 }
+    { id: 'm1', name: 'Wolfsblut Cargo', role: 'Gründer', level: 18, joined: '2026-12-13', taxRate: 10, status: 'Aktiv', capital: 107637.92 },
+    { id: 'm2', name: 'DC Henker', role: 'Mitglied', level: 18, joined: '2026-12-19', taxRate: 10, status: 'Aktiv', capital: 88682.40 },
+    { id: 'm3', name: 'Trans Industries', role: 'Mitglied', level: 13, joined: '2026-12-19', taxRate: 10, status: 'Aktiv', capital: 21158.21 },
+    { id: 'm4', name: 'Dortmund eSports e. V.', role: 'Mitglied', level: 12, joined: '2026-12-25', taxRate: 3, status: 'Aktiv', capital: 2704.74 },
+    { id: 'm5', name: 'HuRRiCaNe Solution', role: 'Mitglied', level: 8, joined: '2026-12-27', taxRate: 5, status: 'Aktiv', capital: 362.68 },
+    { id: 'm6', name: 'Lennox transport GMBH', role: 'Mitglied', level: 11, joined: '2026-12-19', taxRate: 3, status: 'Aktiv', capital: 343.94 },
+    { id: 'm7', name: 'Chaos Transporte', role: 'Mitglied', level: 10, joined: '2026-12-26', taxRate: 1, status: 'Aktiv', capital: 292.14 },
+    { id: 'm8', name: 'MagicLogistik', role: 'Mitglied', level: 7, joined: '2026-12-22', taxRate: 2, status: 'Aktiv', capital: 215.65 }
   ];
 
   let members = loadMembers();
   let statusFilter = 'all';
   let searchQuery = '';
-  let sortKey = 'joined';
-  let sortDir = 'asc';
+  let sortKey = 'capital';
+  let sortDir = 'desc';
 
   const tbody = document.getElementById('plx-table-body');
   const searchInput = document.getElementById('plx-search');
@@ -67,11 +67,11 @@
   }
 
   function formatPercent(val) {
-    return Number(val).toLocaleString('de-DE', { minimumFractionDigits: 0, maximumFractionDigits: 2 }) + ' %';
+    return Number(val).toLocaleString('de-DE', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' %';
   }
 
   function formatCurrency(val) {
-    return Number(val).toLocaleString('de-DE', { maximumFractionDigits: 0 }) + ' €';
+    return Number(val).toLocaleString('de-DE', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' €';
   }
 
   function formatDate(iso) {
@@ -80,14 +80,23 @@
     return y && m && d ? `${d}.${m}.${y}` : iso;
   }
 
-  function updateStats() {
-    const activeCount = members.filter((m) => m.status === 'Aktiv').length;
-    const inactiveCount = members.length - activeCount;
-    const totalShare = members.reduce((sum, m) => sum + Number(m.share || 0), 0);
+  function getWithShares() {
     const totalCapital = members.reduce((sum, m) => sum + Number(m.capital || 0), 0);
-    const topMember = members.reduce((best, m) => (!best || Number(m.share) > Number(best.share) ? m : best), null);
+    return members.map((m) => ({
+      ...m,
+      share: totalCapital > 0 ? (Number(m.capital || 0) / totalCapital) * 100 : 0
+    }));
+  }
 
-    document.getElementById('stat-members').textContent = String(members.length);
+  function updateStats() {
+    const list = getWithShares();
+    const activeCount = list.filter((m) => m.status === 'Aktiv').length;
+    const inactiveCount = list.length - activeCount;
+    const totalShare = list.reduce((sum, m) => sum + Number(m.share || 0), 0);
+    const totalCapital = list.reduce((sum, m) => sum + Number(m.capital || 0), 0);
+    const topMember = list.reduce((best, m) => (!best || Number(m.share) > Number(best.share) ? m : best), null);
+
+    document.getElementById('stat-members').textContent = String(list.length);
     document.getElementById('stat-members-sub').textContent = `${activeCount} Aktiv • ${inactiveCount} Inaktiv`;
     document.getElementById('stat-share').textContent = formatPercent(totalShare);
     document.getElementById('stat-capital').textContent = formatCurrency(totalCapital);
@@ -96,14 +105,11 @@
     shareSub.classList.remove('is-ok', 'is-warn', 'is-err');
     const rounded = Math.round(totalShare * 100) / 100;
     if (rounded === 100) {
-      shareSub.textContent = 'Vollständig verteilt (100 %)';
+      shareSub.textContent = 'Automatisch aus Einlagen (100 %)';
       shareSub.classList.add('is-ok');
-    } else if (rounded < 100) {
-      shareSub.textContent = `Noch ${formatPercent(100 - rounded)} frei`;
-      shareSub.classList.add('is-warn');
     } else {
-      shareSub.textContent = `Überzeichnet (+${formatPercent(rounded - 100)})`;
-      shareSub.classList.add('is-err');
+      shareSub.textContent = 'Noch keine Einlagen vorhanden';
+      shareSub.classList.add('is-warn');
     }
 
     if (topMember) {
@@ -117,7 +123,7 @@
 
   function getFilteredAndSorted() {
     const q = searchQuery.trim().toLowerCase();
-    const list = members.filter((m) => {
+    const list = getWithShares().filter((m) => {
       if (statusFilter !== 'all' && m.status !== statusFilter) return false;
       if (!q) return true;
       return m.name.toLowerCase().includes(q) || m.role.toLowerCase().includes(q);
@@ -126,7 +132,7 @@
     list.sort((a, b) => {
       let va = a[sortKey];
       let vb = b[sortKey];
-      if (sortKey === 'share' || sortKey === 'capital' || sortKey === 'level') {
+      if (sortKey === 'share' || sortKey === 'capital' || sortKey === 'level' || sortKey === 'taxRate') {
         va = Number(va || 0);
         vb = Number(vb || 0);
         return sortDir === 'asc' ? va - vb : vb - va;
@@ -155,7 +161,7 @@
 
     const rows = getFilteredAndSorted();
     if (rows.length === 0) {
-      tbody.innerHTML = '<tr><td colspan="8" class="plx-empty">Keine passenden Mitglieder gefunden.</td></tr>';
+      tbody.innerHTML = '<tr><td colspan="9" class="plx-empty">Keine passenden Mitglieder gefunden.</td></tr>';
       document.getElementById('foot-share').textContent = '0 %';
       document.getElementById('foot-capital').textContent = '0 €';
       return;
@@ -178,6 +184,7 @@
           <td>${escapeHtml(m.role)}</td>
           <td>${Number(m.level || 1)}</td>
           <td>${formatDate(m.joined)}</td>
+          <td><code>${Number(m.taxRate || 0)} %</code></td>
           <td><span class="plx-status-badge ${statusCls}">${escapeHtml(m.status)}</span></td>
           <td class="plx-share-cell">
             <div class="plx-share-row">
@@ -208,7 +215,7 @@
       document.getElementById('field-role').value = member.role;
       document.getElementById('field-level').value = member.level || 1;
       document.getElementById('field-status').value = member.status;
-      document.getElementById('field-share').value = member.share;
+      document.getElementById('field-taxRate').value = member.taxRate ?? 10;
       document.getElementById('field-capital').value = member.capital;
       document.getElementById('field-joined').value = member.joined;
     } else {
@@ -216,6 +223,7 @@
       memberForm.reset();
       document.getElementById('field-id').value = '';
       document.getElementById('field-level').value = 1;
+      document.getElementById('field-taxRate').value = 5;
       document.getElementById('field-status').value = 'Aktiv';
       document.getElementById('field-joined').value = new Date().toISOString().slice(0, 10);
     }
@@ -249,7 +257,7 @@
         sortDir = sortDir === 'asc' ? 'desc' : 'asc';
       } else {
         sortKey = key;
-        sortDir = key === 'share' || key === 'capital' || key === 'level' ? 'desc' : 'asc';
+        sortDir = key === 'share' || key === 'capital' || key === 'level' || key === 'taxRate' ? 'desc' : 'asc';
       }
       renderTable();
     });
@@ -288,7 +296,7 @@
       role: document.getElementById('field-role').value.trim(),
       level: Number(document.getElementById('field-level').value) || 1,
       status: document.getElementById('field-status').value,
-      share: Number(document.getElementById('field-share').value) || 0,
+      taxRate: Number(document.getElementById('field-taxRate').value) || 0,
       capital: Number(document.getElementById('field-capital').value) || 0,
       joined: document.getElementById('field-joined').value
     };
@@ -334,7 +342,7 @@
           level: Number(item.level || 1),
           joined: String(item.joined || ''),
           status: item.status === 'Inaktiv' ? 'Inaktiv' : 'Aktiv',
-          share: Number(item.share || 0),
+          taxRate: Number(item.taxRate || 0),
           capital: Number(item.capital || 0)
         }));
         saveMembers();

@@ -384,16 +384,17 @@
                   <th class="sortable" data-sort="role">Rang <span class="plx-sort-ind"></span></th>
                   <th class="sortable" data-sort="level">Stufe <span class="plx-sort-ind"></span></th>
                   <th class="sortable" data-sort="joined">Dabei seit <span class="plx-sort-ind"></span></th>
+                  <th class="sortable" data-sort="taxRate">Abgabe <span class="plx-sort-ind"></span></th>
                   <th class="sortable" data-sort="status">Status <span class="plx-sort-ind"></span></th>
                   <th class="sortable" data-sort="share">Beteiligung (%) <span class="plx-sort-ind"></span></th>
-                  <th class="sortable" data-sort="capital">Kapitalanteil / Einlage <span class="plx-sort-ind"></span></th>
+                  <th class="sortable" data-sort="capital">Kassenbuch-Einlage <span class="plx-sort-ind"></span></th>
                   <th>Aktionen</th>
                 </tr>
               </thead>
               <tbody id="plx-table-body"></tbody>
               <tfoot>
                 <tr>
-                  <td colspan="5">Gesamt (gefilterte Ansicht)</td>
+                  <td colspan="6">Gesamt (gefilterte Ansicht)</td>
                   <td id="foot-share">0 %</td>
                   <td id="foot-capital">0 €</td>
                   <td></td>
@@ -452,12 +453,12 @@
         </div>
         <div class="plx-form-row-2">
           <div class="plx-field">
-            <label for="field-share">Beteiligung (%) *</label>
-            <input type="number" id="field-share" step="0.1" min="0" max="100" required placeholder="12.5" />
+            <label for="field-taxRate">Abgabe (% vom Gewinn) *</label>
+            <input type="number" id="field-taxRate" step="0.5" min="0" max="100" required placeholder="10" />
           </div>
           <div class="plx-field">
-            <label for="field-capital">Kapitalanteil / Einlage (€) *</label>
-            <input type="number" id="field-capital" step="100" min="0" required placeholder="0" />
+            <label for="field-capital">Kassenbuch-Einlage (€) *</label>
+            <input type="number" id="field-capital" step="0.01" min="0" required placeholder="0.00" />
           </div>
         </div>
         <div class="plx-modal-actions">
