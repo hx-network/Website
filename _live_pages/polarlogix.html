@@ -177,6 +177,12 @@
       font-variant-numeric: tabular-nums;
     }
 
+    .plx-amount-neg {
+      color: #f87171;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+    }
+
     .plx-kassenbuch-list {
       max-height: 380px;
       overflow-y: auto;
@@ -430,9 +436,9 @@
             <div class="plx-stat-sub" id="stat-share-sub">Zielwert: 100 %</div>
           </div>
           <div class="plx-stat-card">
-            <div class="plx-stat-label">Gesamtkapital / Einlage</div>
+            <div class="plx-stat-label">Kassenstand aktuell</div>
             <div class="plx-stat-value" id="stat-capital">0 €</div>
-            <div class="plx-stat-sub">Summe aller Einlagen</div>
+            <div class="plx-stat-sub" id="stat-capital-sub">Einlagen &amp; Ausgaben</div>
           </div>
           <div class="plx-stat-card">
             <div class="plx-stat-label">Größter Anteil</div>
@@ -588,6 +594,6 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
   <script src="script.js?v=2"></script>
-  <script src="polarlogix.js?v=6"></script>
+  <script src="polarlogix.js?v=7"></script>
 </body>
 </html>

@@ -1,8 +1,18 @@
 // Polarlogix Unternehmens-, Kassenbuch- & Beteiligungsübersicht
 
 (() => {
-  const LAST_UPDATED = '29.12.2026, 23:33 Uhr';
+  const LAST_UPDATED = '30.12.2026, 00:06 Uhr';
   const INACTIVE_AFTER_DAYS = 2; // Inaktiv, wenn seit >= 2 Tagen keine neue Einzahlung/Erhöhung erfolgt ist
+
+  const EXPENSES = [
+    {
+      date: '2026-12-30',
+      memberId: 'm1',
+      name: 'Wolfsblut Cargo',
+      note: 'Gebäude für Fertigteilwerk 1. Das Baumaterial bezahlt die Kasse mit jeder Lieferung.',
+      amount: -189000.00
+    }
+  ];
 
   const MEMBERS = [
     {
@@ -11,10 +21,11 @@
       role: 'Gründer',
       level: 18,
       joined: '2026-12-13',
-      lastDeposit: '2026-12-29',
+      lastDeposit: '2026-12-30',
       taxRate: 10,
-      capital: 107637.92,
+      capital: 124029.96,
       deposits: [
+        { date: '2026-12-30', note: '10 % vom Gewinn am 29.12.2026', amount: 16392.04 },
         { date: '2026-12-29', note: '10 % vom Gewinn am 28.12.2026', amount: 15856.42 },
         { date: '2026-12-28', note: '10 % vom Gewinn am 27.12.2026', amount: 9768.37 },
         { date: '2026-12-27', note: '10 % vom Gewinn am 26.12.2026', amount: 15610.41 },
@@ -36,10 +47,11 @@
       role: 'Mitglied',
       level: 18,
       joined: '2026-12-19',
-      lastDeposit: '2026-12-29',
+      lastDeposit: '2026-12-30',
       taxRate: 10,
-      capital: 88682.40,
+      capital: 112544.86,
       deposits: [
+        { date: '2026-12-30', note: '10 % vom Gewinn am 29.12.2026', amount: 23862.46 },
         { date: '2026-12-29', note: '10 % vom Gewinn am 28.12.2026', amount: 20347.65 },
         { date: '2026-12-28', note: '10 % vom Gewinn am 27.12.2026', amount: 13664.32 },
         { date: '2026-12-27', note: '10 % vom Gewinn am 26.12.2026', amount: 7096.32 },
@@ -57,10 +69,11 @@
       role: 'Mitglied',
       level: 13,
       joined: '2026-12-19',
-      lastDeposit: '2026-12-29',
+      lastDeposit: '2026-12-30',
       taxRate: 10,
-      capital: 21158.21,
+      capital: 23793.46,
       deposits: [
+        { date: '2026-12-30', note: '10 % vom Gewinn am 29.12.2026', amount: 2635.25 },
         { date: '2026-12-29', note: '10 % vom Gewinn am 28.12.2026', amount: 4478.07 },
         { date: '2026-12-28', note: '10 % vom Gewinn am 27.12.2026', amount: 2201.40 },
         { date: '2026-12-27', note: '10 % vom Gewinn am 26.12.2026', amount: 2455.66 },
@@ -78,10 +91,11 @@
       role: 'Mitglied',
       level: 12,
       joined: '2026-12-25',
-      lastDeposit: '2026-12-29',
+      lastDeposit: '2026-12-30',
       taxRate: 3,
-      capital: 2704.74,
+      capital: 3556.49,
       deposits: [
+        { date: '2026-12-30', note: '3 % vom Gewinn am 29.12.2026', amount: 851.75 },
         { date: '2026-12-29', note: '3 % vom Gewinn am 28.12.2026', amount: 540.56 },
         { date: '2026-12-28', note: '3 % vom Gewinn am 27.12.2026', amount: 1068.05 },
         { date: '2026-12-27', note: '3 % vom Gewinn am 26.12.2026', amount: 1096.13 }
@@ -93,10 +107,11 @@
       role: 'Mitglied',
       level: 8,
       joined: '2026-12-27',
-      lastDeposit: '2026-12-29',
+      lastDeposit: '2026-12-30',
       taxRate: 5,
-      capital: 362.68,
+      capital: 868.08,
       deposits: [
+        { date: '2026-12-30', note: '5 % vom Gewinn am 29.12.2026', amount: 505.40 },
         { date: '2026-12-29', note: '5 % vom Gewinn am 28.12.2026', amount: 362.68 }
       ]
     },
@@ -121,10 +136,11 @@
       role: 'Mitglied',
       level: 10,
       joined: '2026-12-26',
-      lastDeposit: '2026-12-29',
+      lastDeposit: '2026-12-30',
       taxRate: 1,
-      capital: 292.14,
+      capital: 379.16,
       deposits: [
+        { date: '2026-12-30', note: '1 % vom Gewinn am 29.12.2026', amount: 87.02 },
         { date: '2026-12-29', note: '1 % vom Gewinn am 28.12.2026', amount: 125.05 },
         { date: '2026-12-28', note: '1 % vom Gewinn am 27.12.2026', amount: 167.09 }
       ]
@@ -135,10 +151,11 @@
       role: 'Mitglied',
       level: 7,
       joined: '2026-12-22',
-      lastDeposit: '2026-12-29',
+      lastDeposit: '2026-12-30',
       taxRate: 2,
-      capital: 215.65,
+      capital: 249.95,
       deposits: [
+        { date: '2026-12-30', note: '2 % vom Gewinn am 29.12.2026', amount: 34.30 },
         { date: '2026-12-29', note: '2 % vom Gewinn am 28.12.2026', amount: 18.69 },
         { date: '2026-12-28', note: '2 % vom Gewinn am 27.12.2026', amount: 10.18 },
         { date: '2026-12-26', note: '2 % vom Gewinn am 25.12.2026', amount: 116.40 },
@@ -233,12 +250,18 @@
     const inactiveCount = list.length - activeCount;
     const totalShare = list.reduce((sum, m) => sum + Number(m.share || 0), 0);
     const totalCapital = list.reduce((sum, m) => sum + Number(m.capital || 0), 0);
+    const totalExpenses = EXPENSES.reduce((sum, e) => sum + Number(e.amount || 0), 0);
+    const balance = totalCapital + totalExpenses;
     const topMember = list.reduce((best, m) => (!best || Number(m.share) > Number(best.share) ? m : best), null);
 
     document.getElementById('stat-members').textContent = String(list.length);
     document.getElementById('stat-members-sub').textContent = `${activeCount} Aktiv • ${inactiveCount} Inaktiv`;
     document.getElementById('stat-share').textContent = formatPercent(totalShare);
-    document.getElementById('stat-capital').textContent = formatCurrency(totalCapital);
+    document.getElementById('stat-capital').textContent = formatCurrency(balance);
+    const capSub = document.getElementById('stat-capital-sub');
+    if (capSub) {
+      capSub.textContent = `Einlagen: ${formatCurrency(totalCapital)} • Ausgaben: ${formatCurrency(totalExpenses)}`;
+    }
 
     const shareSub = document.getElementById('stat-share-sub');
     shareSub.classList.remove('is-ok', 'is-warn', 'is-err');
@@ -304,9 +327,10 @@
       kbFilterMemberId = 'all';
     }
 
-    const allDates = Array.from(new Set(
-      MEMBERS.flatMap((m) => (m.deposits || []).map((d) => d.date))
-    )).sort((a, b) => (a < b ? 1 : a > b ? -1 : 0));
+    const allDates = Array.from(new Set([
+      ...MEMBERS.flatMap((m) => (m.deposits || []).map((d) => d.date)),
+      ...EXPENSES.map((e) => e.date)
+    ])).sort((a, b) => (a < b ? 1 : a > b ? -1 : 0));
 
     const prevDate = kbDateSelect.value || 'all';
     kbDateSelect.innerHTML = '<option value="all">Alle Tage anzeigen</option>' +
@@ -330,6 +354,11 @@
         if (kbFilterDate !== 'all' && d.date !== kbFilterDate) return;
         entries.push({ memberId: m.id, name: m.name, date: d.date, note: d.note, amount: Number(d.amount || 0) });
       });
+    });
+    EXPENSES.forEach((ex) => {
+      if (kbFilterMemberId !== 'all' && ex.memberId !== kbFilterMemberId) return;
+      if (kbFilterDate !== 'all' && ex.date !== kbFilterDate) return;
+      entries.push({ memberId: ex.memberId, name: ex.name, date: ex.date, note: ex.note, amount: Number(ex.amount || 0) });
     });
 
     entries.sort((a, b) => {
@@ -357,14 +386,18 @@
       return;
     }
 
-    kbBody.innerHTML = entries.map((e) => `
-      <tr>
-        <td>${formatDate(e.date)}</td>
-        <td class="plx-member-name">${escapeHtml(e.name)}</td>
-        <td style="color: var(--text-muted);">${escapeHtml(e.note || 'Kassenbuch-Einzahlung')}</td>
-        <td class="plx-amount-pos" style="text-align: right;">+${formatCurrency(e.amount)}</td>
-      </tr>
-    `).join('');
+    kbBody.innerHTML = entries.map((e) => {
+      const cls = e.amount < 0 ? 'plx-amount-neg' : 'plx-amount-pos';
+      const prefix = e.amount >= 0 ? '+' : '';
+      return `
+        <tr>
+          <td>${formatDate(e.date)}</td>
+          <td class="plx-member-name">${escapeHtml(e.name)}</td>
+          <td style="color: var(--text-muted);">${escapeHtml(e.note || 'Kassenbuch-Einzahlung')}</td>
+          <td class="${cls}" style="text-align: right;">${prefix}${formatCurrency(e.amount)}</td>
+        </tr>
+      `;
+    }).join('');
   }
 
   function renderTable() {
