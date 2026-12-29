@@ -1,17 +1,18 @@
 // Polarlogix Unternehmens- & Beteiligungsverwaltung
 
 (() => {
-  const STORAGE_KEY = 'hx_polarlogix_members_v3';
+  const STORAGE_KEY = 'hx_polarlogix_members_v4';
+  const INACTIVE_AFTER_DAYS = 2; // Inaktiv, wenn seit >= 2 Tagen keine neue Einzahlung/Erhöhung erfolgt ist
 
   const DEFAULT_MEMBERS = [
-    { id: 'm1', name: 'Wolfsblut Cargo', role: 'Gründer', level: 18, joined: '2026-12-13', taxRate: 10, status: 'Aktiv', capital: 107637.92 },
-    { id: 'm2', name: 'DC Henker', role: 'Mitglied', level: 18, joined: '2026-12-19', taxRate: 10, status: 'Aktiv', capital: 88682.40 },
-    { id: 'm3', name: 'Trans Industries', role: 'Mitglied', level: 13, joined: '2026-12-19', taxRate: 10, status: 'Aktiv', capital: 21158.21 },
-    { id: 'm4', name: 'Dortmund eSports e. V.', role: 'Mitglied', level: 12, joined: '2026-12-25', taxRate: 3, status: 'Aktiv', capital: 2704.74 },
-    { id: 'm5', name: 'HuRRiCaNe Solution', role: 'Mitglied', level: 8, joined: '2026-12-27', taxRate: 5, status: 'Aktiv', capital: 362.68 },
-    { id: 'm6', name: 'Lennox transport GMBH', role: 'Mitglied', level: 11, joined: '2026-12-19', taxRate: 3, status: 'Aktiv', capital: 343.94 },
-    { id: 'm7', name: 'Chaos Transporte', role: 'Mitglied', level: 10, joined: '2026-12-26', taxRate: 1, status: 'Aktiv', capital: 292.14 },
-    { id: 'm8', name: 'MagicLogistik', role: 'Mitglied', level: 7, joined: '2026-12-22', taxRate: 2, status: 'Aktiv', capital: 215.65 }
+    { id: 'm1', name: 'Wolfsblut Cargo', role: 'Gründer', level: 18, joined: '2026-12-13', lastDeposit: '2026-12-29', taxRate: 10, capital: 107637.92 },
+    { id: 'm2', name: 'DC Henker', role: 'Mitglied', level: 18, joined: '2026-12-19', lastDeposit: '2026-12-29', taxRate: 10, capital: 88682.40 },
+    { id: 'm3', name: 'Trans Industries', role: 'Mitglied', level: 13, joined: '2026-12-19', lastDeposit: '2026-12-29', taxRate: 10, capital: 21158.21 },
+    { id: 'm4', name: 'Dortmund eSports e. V.', role: 'Mitglied', level: 12, joined: '2026-12-25', lastDeposit: '2026-12-29', taxRate: 3, capital: 2704.74 },
+    { id: 'm5', name: 'HuRRiCaNe Solution', role: 'Mitglied', level: 8, joined: '2026-12-27', lastDeposit: '2026-12-29', taxRate: 5, capital: 362.68 },
+    { id: 'm6', name: 'Lennox transport GMBH', role: 'Mitglied', level: 11, joined: '2026-12-19', lastDeposit: '2026-12-27', taxRate: 3, capital: 343.94 },
+    { id: 'm7', name: 'Chaos Transporte', role: 'Mitglied', level: 10, joined: '2026-12-26', lastDeposit: '2026-12-29', taxRate: 1, capital: 292.14 },
+    { id: 'm8', name: 'MagicLogistik', role: 'Mitglied', level: 7, joined: '2026-12-22', lastDeposit: '2026-12-29', taxRate: 2, capital: 215.65 }
   ];
 
   const isAdmin = new URLSearchParams(window.location.search).get('admin') === '1';
@@ -90,10 +91,35 @@
     return y && m && d ? `${d}.${m}.${y}` : iso;
   }
 
+  function todayIso() {
+    const now = new Date();
+    const y = now.getFullYear();
+    const m = String(now.getMonth() + 1).padStart(2, '0');
+    const d = String(now.getDate()).padStart(2, '0');
+    return `${y}-${m}-${d}`;
+  }
+
+  function daysSince(iso) {
+    if (!iso) return 999;
+    const [y, m, d] = iso.split('-').map(Number);
+    if (!y || !m || !d) return 999;
+    const then = new Date(y, m - 1, d);
+    const now = new Date();
+    const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    return Math.floor((today - then) / 86400000);
+  }
+
+  function computeStatus(member) {
+    if (Number(member.capital || 0) <= 0) return 'Inaktiv';
+    const diff = daysSince(member.lastDeposit || member.joined);
+    return diff >= INACTIVE_AFTER_DAYS ? 'Inaktiv' : 'Aktiv';
+  }
+
   function getWithShares() {
     const totalCapital = members.reduce((sum, m) => sum + Number(m.capital || 0), 0);
     return members.map((m) => ({
       ...m,
+      status: computeStatus(m),
       share: totalCapital > 0 ? (Number(m.capital || 0) / totalCapital) * 100 : 0
     }));
   }
@@ -188,6 +214,9 @@
       viewCapital += capital;
       const barWidth = Math.max(0, Math.min(100, share));
       const statusCls = m.status === 'Aktiv' ? 'plx-status-active' : 'plx-status-inactive';
+      const statusTitle = m.lastDeposit
+        ? `Letzte Einzahlung: ${formatDate(m.lastDeposit)}`
+        : 'Noch keine Einzahlung';
 
       const actionsCell = isAdmin
         ? `<td>
@@ -206,7 +235,7 @@
           <td>${Number(m.level || 1)}</td>
           <td>${formatDate(m.joined)}</td>
           <td><code>${Number(m.taxRate || 0)} %</code></td>
-          <td><span class="plx-status-badge ${statusCls}">${escapeHtml(m.status)}</span></td>
+          <td><span class="plx-status-badge ${statusCls}" title="${escapeHtml(statusTitle)}">${escapeHtml(m.status)}</span></td>
           <td class="plx-share-cell">
             <div class="plx-share-row">
               <span>${formatPercent(share)}</span>
@@ -230,7 +259,7 @@
       document.getElementById('field-name').value = member.name;
       document.getElementById('field-role').value = member.role;
       document.getElementById('field-level').value = member.level || 1;
-      document.getElementById('field-status').value = member.status;
+      document.getElementById('field-lastDeposit').value = member.lastDeposit || member.joined || todayIso();
       document.getElementById('field-taxRate').value = member.taxRate ?? 10;
       document.getElementById('field-capital').value = member.capital;
       document.getElementById('field-joined').value = member.joined;
@@ -240,8 +269,8 @@
       document.getElementById('field-id').value = '';
       document.getElementById('field-level').value = 1;
       document.getElementById('field-taxRate').value = 5;
-      document.getElementById('field-status').value = 'Aktiv';
-      document.getElementById('field-joined').value = new Date().toISOString().slice(0, 10);
+      document.getElementById('field-lastDeposit').value = todayIso();
+      document.getElementById('field-joined').value = todayIso();
     }
     modalBackdrop.classList.add('open');
     document.getElementById('field-name').focus();
@@ -334,7 +363,11 @@
       alert('Bitte einen gültigen positiven Betrag eingeben.');
       return;
     }
-    members = members.map((m) => (m.id === id ? { ...m, capital: Math.round((Number(m.capital || 0) + amount) * 100) / 100 } : m));
+    members = members.map((m) => (m.id === id ? {
+      ...m,
+      lastDeposit: todayIso(),
+      capital: Math.round((Number(m.capital || 0) + amount) * 100) / 100
+    } : m));
     saveMembers();
     renderTable();
     closeDepositModal();
@@ -343,7 +376,7 @@
 
   document.getElementById('btn-copy-code').addEventListener('click', async () => {
     const lines = members.map((m) =>
-      `    { id: '${m.id}', name: '${m.name.replace(/'/g, "\\'")}', role: '${m.role.replace(/'/g, "\\'")}', level: ${Number(m.level || 1)}, joined: '${m.joined}', taxRate: ${Number(m.taxRate || 0)}, status: '${m.status}', capital: ${Number(m.capital || 0).toFixed(2)} }`
+      `    { id: '${m.id}', name: '${m.name.replace(/'/g, "\\'")}', role: '${m.role.replace(/'/g, "\\'")}', level: ${Number(m.level || 1)}, joined: '${m.joined}', lastDeposit: '${m.lastDeposit || m.joined}', taxRate: ${Number(m.taxRate || 0)}, capital: ${Number(m.capital || 0).toFixed(2)} }`
     );
     const code = `  const DEFAULT_MEMBERS = [\n${lines.join(',\n')}\n  ];`;
     try {
@@ -364,14 +397,21 @@
   memberForm.addEventListener('submit', (e) => {
     e.preventDefault();
     const id = document.getElementById('field-id').value;
+    const existing = id ? members.find((m) => m.id === id) : null;
+    const newCapital = Number(document.getElementById('field-capital').value) || 0;
+    let lastDeposit = document.getElementById('field-lastDeposit').value;
+    if (existing && newCapital > Number(existing.capital || 0)) {
+      lastDeposit = todayIso();
+    }
+
     const entry = {
       id: id || 'm_' + Date.now(),
       name: document.getElementById('field-name').value.trim(),
       role: document.getElementById('field-role').value.trim(),
       level: Number(document.getElementById('field-level').value) || 1,
-      status: document.getElementById('field-status').value,
+      lastDeposit,
       taxRate: Number(document.getElementById('field-taxRate').value) || 0,
-      capital: Number(document.getElementById('field-capital').value) || 0,
+      capital: newCapital,
       joined: document.getElementById('field-joined').value
     };
 
@@ -415,7 +455,7 @@
           role: String(item.role || 'Mitglied'),
           level: Number(item.level || 1),
           joined: String(item.joined || ''),
-          status: item.status === 'Inaktiv' ? 'Inaktiv' : 'Aktiv',
+          lastDeposit: String(item.lastDeposit || item.joined || ''),
           taxRate: Number(item.taxRate || 0),
           capital: Number(item.capital || 0)
         }));
