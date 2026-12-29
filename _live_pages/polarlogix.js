@@ -148,7 +148,9 @@
     }
   ];
 
-  const isAdmin = new URLSearchParams(window.location.search).get('admin') === '1';
+  const ADMIN_HASH = '4a7715081c159afb343d463baae5809067ad83fe157e140ee98a3015b7191ce4';
+  const ADMIN_SESSION_KEY = 'hx_polarlogix_admin';
+  let isAdmin = sessionStorage.getItem(ADMIN_SESSION_KEY) === '1';
 
   let members = loadMembers();
   let statusFilter = 'all';
@@ -157,11 +159,13 @@
   let sortDir = 'desc';
   let kbFilterMemberId = 'all';
 
-  if (isAdmin) {
+  function applyAdminState() {
     document.querySelectorAll('.admin-only').forEach((el) => {
-      el.hidden = false;
+      el.hidden = !isAdmin;
     });
   }
+
+  applyAdminState();
 
   const tbody = document.getElementById('plx-table-body');
   const kbBody = document.getElementById('plx-kb-body');
@@ -176,6 +180,9 @@
   const memberKbBackdrop = document.getElementById('plx-member-kb-backdrop');
   const depositBackdrop = document.getElementById('plx-deposit-backdrop');
   const depositForm = document.getElementById('plx-deposit-form');
+  const adminBackdrop = document.getElementById('plx-admin-backdrop');
+  const adminForm = document.getElementById('plx-admin-form');
+  const adminError = document.getElementById('admin-login-error');
   const importInput = document.getElementById('plx-import-file');
 
   function loadMembers() {
@@ -502,6 +509,65 @@
 
   function closeDepositModal() {
     depositBackdrop.classList.remove('open');
+  }
+
+  async function sha256Hex(text) {
+    const data = new TextEncoder().encode(text);
+    const buf = await crypto.subtle.digest('SHA-256', data);
+    return Array.from(new Uint8Array(buf)).map((b) => b.toString(16).padStart(2, '0')).join('');
+  }
+
+  function openAdminModal() {
+    adminError.style.display = 'none';
+    document.getElementById('admin-password').value = '';
+    adminBackdrop.classList.add('open');
+    document.getElementById('admin-password').focus();
+  }
+
+  function closeAdminModal() {
+    adminBackdrop.classList.remove('open');
+  }
+
+  document.getElementById('btn-open-admin-login').addEventListener('click', () => {
+    if (isAdmin) {
+      notify('Admin-Modus ist bereits aktiv');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      return;
+    }
+    openAdminModal();
+  });
+  document.getElementById('btn-close-admin').addEventListener('click', closeAdminModal);
+  document.getElementById('btn-cancel-admin').addEventListener('click', closeAdminModal);
+  adminBackdrop.addEventListener('click', (e) => {
+    if (e.target === adminBackdrop) closeAdminModal();
+  });
+
+  adminForm.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const pw = document.getElementById('admin-password').value;
+    const hash = await sha256Hex(pw);
+    if (hash === ADMIN_HASH) {
+      isAdmin = true;
+      sessionStorage.setItem(ADMIN_SESSION_KEY, '1');
+      applyAdminState();
+      renderTable();
+      closeAdminModal();
+      notify('Admin-Modus freigeschaltet');
+    } else {
+      adminError.style.display = 'block';
+    }
+  });
+
+  document.getElementById('btn-admin-logout').addEventListener('click', () => {
+    isAdmin = false;
+    sessionStorage.removeItem(ADMIN_SESSION_KEY);
+    applyAdminState();
+    renderTable();
+    notify('Admin-Modus beendet');
+  });
+
+  if (new URLSearchParams(window.location.search).get('admin') === '1' && !isAdmin) {
+    openAdminModal();
   }
 
   // Event Listeners

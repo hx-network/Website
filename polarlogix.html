@@ -439,6 +439,7 @@
             <button type="button" class="btn btn-secondary btn-sm admin-only" id="btn-copy-code" hidden title="DEFAULT_MEMBERS für polarlogix.js kopieren">Code kopieren</button>
             <button type="button" class="btn btn-secondary btn-sm admin-only" id="btn-import-json" hidden>JSON Import</button>
             <button type="button" class="btn btn-secondary btn-sm admin-only" id="btn-reset-data" hidden title="Beispieldaten wiederherstellen">Zurücksetzen</button>
+            <button type="button" class="btn btn-secondary btn-sm admin-only" id="btn-admin-logout" hidden>Abmelden</button>
             <input type="file" id="plx-import-file" accept=".json,application/json" hidden />
           </div>
         </div>
@@ -631,6 +632,27 @@
     </div>
   </div>
 
+  <!-- Admin Login Modal -->
+  <div class="plx-modal-backdrop" id="plx-admin-backdrop" role="dialog" aria-modal="true" aria-labelledby="plx-admin-title">
+    <div class="plx-modal" style="max-width: 400px;">
+      <div class="plx-modal-header">
+        <h3 id="plx-admin-title">Admin-Anmeldung</h3>
+        <button type="button" class="plx-icon-btn" id="btn-close-admin" aria-label="Schließen">✕</button>
+      </div>
+      <form id="plx-admin-form" class="plx-form-grid">
+        <div class="plx-field">
+          <label for="admin-password">Admin-Passwort</label>
+          <input type="password" id="admin-password" required autocomplete="current-password" placeholder="Passwort eingeben…" />
+        </div>
+        <p id="admin-login-error" style="color: #f87171; font-size: 0.85rem; display: none;">Falsches Passwort.</p>
+        <div class="plx-modal-actions">
+          <button type="button" class="btn btn-secondary btn-sm" id="btn-cancel-admin">Abbrechen</button>
+          <button type="submit" class="btn btn-primary btn-sm">Freischalten</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
   <footer>
     <div class="container">
       <div class="footer-grid">
@@ -661,13 +683,16 @@
       </div>
       <div class="footer-bottom">
         <span>© 2026 HX Network Gaming Community</span>
-        <span>Polarlogix Unternehmensverwaltung</span>
+        <span>
+          Polarlogix Unternehmensverwaltung •
+          <button type="button" id="btn-open-admin-login" style="background: none; border: none; color: var(--text-dim); cursor: pointer; font: inherit; text-decoration: underline;">Admin</button>
+        </span>
       </div>
     </div>
   </footer>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
   <script src="script.js?v=2"></script>
-  <script src="polarlogix.js?v=2"></script>
+  <script src="polarlogix.js?v=3"></script>
 </body>
 </html>
