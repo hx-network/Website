@@ -380,9 +380,10 @@
             <table class="cmd-table plx-table">
               <thead>
                 <tr>
-                  <th class="sortable" data-sort="name">Mitglied / Ingame-Name <span class="plx-sort-ind"></span></th>
-                  <th class="sortable" data-sort="role">Rolle <span class="plx-sort-ind"></span></th>
-                  <th class="sortable" data-sort="joined">Beitrittsdatum <span class="plx-sort-ind"></span></th>
+                  <th class="sortable" data-sort="name">Firma / Mitglied <span class="plx-sort-ind"></span></th>
+                  <th class="sortable" data-sort="role">Rang <span class="plx-sort-ind"></span></th>
+                  <th class="sortable" data-sort="level">Stufe <span class="plx-sort-ind"></span></th>
+                  <th class="sortable" data-sort="joined">Dabei seit <span class="plx-sort-ind"></span></th>
                   <th class="sortable" data-sort="status">Status <span class="plx-sort-ind"></span></th>
                   <th class="sortable" data-sort="share">Beteiligung (%) <span class="plx-sort-ind"></span></th>
                   <th class="sortable" data-sort="capital">Kapitalanteil / Einlage <span class="plx-sort-ind"></span></th>
@@ -392,7 +393,7 @@
               <tbody id="plx-table-body"></tbody>
               <tfoot>
                 <tr>
-                  <td colspan="4">Gesamt (gefilterte Ansicht)</td>
+                  <td colspan="5">Gesamt (gefilterte Ansicht)</td>
                   <td id="foot-share">0 %</td>
                   <td id="foot-capital">0 €</td>
                   <td></td>
@@ -415,23 +416,28 @@
       <form id="plx-member-form" class="plx-form-grid">
         <input type="hidden" id="field-id" />
         <div class="plx-field">
-          <label for="field-name">Name / Ingame-Name *</label>
-          <input type="text" id="field-name" required placeholder="z. B. WolfsblutHX" />
+          <label for="field-name">Firma / Mitglied *</label>
+          <input type="text" id="field-name" required placeholder="z. B. Wolfsblut Cargo" />
         </div>
         <div class="plx-form-row-2">
           <div class="plx-field">
-            <label for="field-role">Rolle *</label>
-            <input type="text" id="field-role" list="role-suggestions" required placeholder="z. B. CEO, Fahrer" />
+            <label for="field-role">Rang *</label>
+            <input type="text" id="field-role" list="role-suggestions" required placeholder="z. B. Gründer, Mitglied" />
             <datalist id="role-suggestions">
-              <option value="CEO"></option>
+              <option value="Gründer"></option>
               <option value="Co-CEO"></option>
+              <option value="Mitglied"></option>
               <option value="Disposition"></option>
               <option value="Logistik"></option>
               <option value="Fahrer"></option>
-              <option value="Buchhaltung"></option>
-              <option value="Gesellschafter"></option>
             </datalist>
           </div>
+          <div class="plx-field">
+            <label for="field-level">Stufe *</label>
+            <input type="number" id="field-level" step="1" min="1" required placeholder="18" />
+          </div>
+        </div>
+        <div class="plx-form-row-2">
           <div class="plx-field">
             <label for="field-status">Status *</label>
             <select id="field-status">
@@ -439,20 +445,20 @@
               <option value="Inaktiv">Inaktiv</option>
             </select>
           </div>
+          <div class="plx-field">
+            <label for="field-joined">Dabei seit *</label>
+            <input type="date" id="field-joined" required />
+          </div>
         </div>
         <div class="plx-form-row-2">
           <div class="plx-field">
             <label for="field-share">Beteiligung (%) *</label>
-            <input type="number" id="field-share" step="0.1" min="0" max="100" required placeholder="25" />
+            <input type="number" id="field-share" step="0.1" min="0" max="100" required placeholder="12.5" />
           </div>
           <div class="plx-field">
             <label for="field-capital">Kapitalanteil / Einlage (€) *</label>
-            <input type="number" id="field-capital" step="100" min="0" required placeholder="15000" />
+            <input type="number" id="field-capital" step="100" min="0" required placeholder="0" />
           </div>
-        </div>
-        <div class="plx-field">
-          <label for="field-joined">Beitrittsdatum *</label>
-          <input type="date" id="field-joined" required />
         </div>
         <div class="plx-modal-actions">
           <button type="button" class="btn btn-secondary btn-sm" id="btn-cancel-modal">Abbrechen</button>

@@ -1,21 +1,24 @@
 // Polarlogix Unternehmens- & Beteiligungsverwaltung
 
 (() => {
-  const STORAGE_KEY = 'hx_polarlogix_members_v1';
+  const STORAGE_KEY = 'hx_polarlogix_members_v2';
 
   const DEFAULT_MEMBERS = [
-    { id: 'm1', name: 'WolfsblutHX', role: 'CEO', joined: '2026-10-01', status: 'Aktiv', share: 40, capital: 40000 },
-    { id: 'm2', name: 'NordicDriver', role: 'Co-CEO & Disposition', joined: '2026-10-05', status: 'Aktiv', share: 25, capital: 25000 },
-    { id: 'm3', name: 'FrostLine', role: 'Logistik', joined: '2026-10-18', status: 'Aktiv', share: 20, capital: 20000 },
-    { id: 'm4', name: 'IceCargo', role: 'Fahrer', joined: '2026-11-02', status: 'Aktiv', share: 10, capital: 10000 },
-    { id: 'm5', name: 'SnowRunner99', role: 'Fahrer', joined: '2026-11-15', status: 'Inaktiv', share: 5, capital: 5000 }
+    { id: 'm1', name: 'Wolfsblut Cargo', role: 'Gründer', level: 18, joined: '2026-12-13', status: 'Aktiv', share: 12.5, capital: 0 },
+    { id: 'm2', name: 'Lennox transport GMBH', role: 'Mitglied', level: 11, joined: '2026-12-19', status: 'Aktiv', share: 12.5, capital: 0 },
+    { id: 'm3', name: 'DC Henker', role: 'Mitglied', level: 18, joined: '2026-12-19', status: 'Aktiv', share: 12.5, capital: 0 },
+    { id: 'm4', name: 'Trans Industries', role: 'Mitglied', level: 13, joined: '2026-12-19', status: 'Aktiv', share: 12.5, capital: 0 },
+    { id: 'm5', name: 'MagicLogistik', role: 'Mitglied', level: 7, joined: '2026-12-22', status: 'Aktiv', share: 12.5, capital: 0 },
+    { id: 'm6', name: 'Dortmund eSports e. V.', role: 'Mitglied', level: 12, joined: '2026-12-25', status: 'Aktiv', share: 12.5, capital: 0 },
+    { id: 'm7', name: 'Chaos Transporte', role: 'Mitglied', level: 10, joined: '2026-12-26', status: 'Aktiv', share: 12.5, capital: 0 },
+    { id: 'm8', name: 'HuRRiCaNe Solution', role: 'Mitglied', level: 8, joined: '2026-12-27', status: 'Aktiv', share: 12.5, capital: 0 }
   ];
 
   let members = loadMembers();
   let statusFilter = 'all';
   let searchQuery = '';
-  let sortKey = 'share';
-  let sortDir = 'desc';
+  let sortKey = 'joined';
+  let sortDir = 'asc';
 
   const tbody = document.getElementById('plx-table-body');
   const searchInput = document.getElementById('plx-search');
@@ -123,7 +126,7 @@
     list.sort((a, b) => {
       let va = a[sortKey];
       let vb = b[sortKey];
-      if (sortKey === 'share' || sortKey === 'capital') {
+      if (sortKey === 'share' || sortKey === 'capital' || sortKey === 'level') {
         va = Number(va || 0);
         vb = Number(vb || 0);
         return sortDir === 'asc' ? va - vb : vb - va;
@@ -152,7 +155,7 @@
 
     const rows = getFilteredAndSorted();
     if (rows.length === 0) {
-      tbody.innerHTML = '<tr><td colspan="7" class="plx-empty">Keine passenden Mitglieder gefunden.</td></tr>';
+      tbody.innerHTML = '<tr><td colspan="8" class="plx-empty">Keine passenden Mitglieder gefunden.</td></tr>';
       document.getElementById('foot-share').textContent = '0 %';
       document.getElementById('foot-capital').textContent = '0 €';
       return;
@@ -173,6 +176,7 @@
         <tr>
           <td class="plx-member-name">${escapeHtml(m.name)}</td>
           <td>${escapeHtml(m.role)}</td>
+          <td>${Number(m.level || 1)}</td>
           <td>${formatDate(m.joined)}</td>
           <td><span class="plx-status-badge ${statusCls}">${escapeHtml(m.status)}</span></td>
           <td class="plx-share-cell">
@@ -202,6 +206,7 @@
       document.getElementById('field-id').value = member.id;
       document.getElementById('field-name').value = member.name;
       document.getElementById('field-role').value = member.role;
+      document.getElementById('field-level').value = member.level || 1;
       document.getElementById('field-status').value = member.status;
       document.getElementById('field-share').value = member.share;
       document.getElementById('field-capital').value = member.capital;
@@ -210,6 +215,7 @@
       modalTitle.textContent = 'Mitglied hinzufügen';
       memberForm.reset();
       document.getElementById('field-id').value = '';
+      document.getElementById('field-level').value = 1;
       document.getElementById('field-status').value = 'Aktiv';
       document.getElementById('field-joined').value = new Date().toISOString().slice(0, 10);
     }
@@ -243,7 +249,7 @@
         sortDir = sortDir === 'asc' ? 'desc' : 'asc';
       } else {
         sortKey = key;
-        sortDir = key === 'share' || key === 'capital' ? 'desc' : 'asc';
+        sortDir = key === 'share' || key === 'capital' || key === 'level' ? 'desc' : 'asc';
       }
       renderTable();
     });
@@ -280,6 +286,7 @@
       id: id || 'm_' + Date.now(),
       name: document.getElementById('field-name').value.trim(),
       role: document.getElementById('field-role').value.trim(),
+      level: Number(document.getElementById('field-level').value) || 1,
       status: document.getElementById('field-status').value,
       share: Number(document.getElementById('field-share').value) || 0,
       capital: Number(document.getElementById('field-capital').value) || 0,
@@ -324,6 +331,7 @@
           id: item.id || `imp_${Date.now()}_${idx}`,
           name: String(item.name || 'Unbekannt'),
           role: String(item.role || 'Mitglied'),
+          level: Number(item.level || 1),
           joined: String(item.joined || ''),
           status: item.status === 'Inaktiv' ? 'Inaktiv' : 'Aktiv',
           share: Number(item.share || 0),
