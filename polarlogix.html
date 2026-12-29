@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Polarlogix Unternehmen — HX Network</title>
+  <link rel="icon" type="image/png" href="assets/hx-logo.png" />
+  <link rel="stylesheet" href="styles.css?v=6" />
+  <style>
+    .admin-only[hidden] {
+      display: none !important;
+    }
+
+    .plx-wide-container {
+      max-width: 1360px;
+    }
+
+    .plx-stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 16px;
+      margin-bottom: 28px;
+    }
+
+    .plx-stat-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px 22px;
+      backdrop-filter: blur(10px);
+    }
+
+    .plx-stat-label {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-dim);
+      margin-bottom: 6px;
+      font-weight: 600;
+    }
+
+    .plx-stat-value {
+      font-family: 'Space Grotesk', system-ui, sans-serif;
+      font-size: 1.75rem;
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1.2;
+    }
+
+    .plx-stat-sub {
+      margin-top: 6px;
+      font-size: 0.84rem;
+      color: var(--text-muted);
+    }
+
+    .plx-stat-sub.is-ok { color: #34d399; }
+    .plx-stat-sub.is-warn { color: #fbbf24; }
+    .plx-stat-sub.is-err { color: #f87171; }
+
+    .plx-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+
+    .plx-toolbar-left,
+    .plx-toolbar-right {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .plx-search {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-bright);
+      border-radius: var(--radius-sm);
+      color: var(--text);
+      padding: 9px 14px;
+      font-size: 0.9rem;
+      min-width: 230px;
+      outline: none;
+      transition: border-color 0.2s ease;
+    }
+
+    .plx-search:focus {
+      border-color: var(--accent);
+    }
+
+    .plx-table-wrap {
+      overflow-x: auto;
+    }
+
+    .plx-table th,
+    .plx-table td {
+      padding: 12px 12px;
+      white-space: nowrap;
+    }
+
+    .plx-table th.sortable {
+      cursor: pointer;
+      user-select: none;
+      white-space: nowrap;
+    }
+
+    .plx-table th.sortable:hover {
+      color: var(--text);
+    }
+
+    .plx-sort-ind {
+      display: inline-block;
+      margin-left: 4px;
+      font-size: 0.75rem;
+      opacity: 0.7;
+    }
+
+    .plx-member-name {
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .plx-status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+    }
+
+    .plx-status-active {
+      background: rgba(16, 185, 129, 0.14);
+      color: #34d399;
+      border: 1px solid rgba(16, 185, 129, 0.28);
+    }
+
+    .plx-status-inactive {
+      background: rgba(245, 158, 11, 0.12);
+      color: #fbbf24;
+      border: 1px solid rgba(245, 158, 11, 0.25);
+    }
+
+    .plx-share-cell {
+      min-width: 160px;
+    }
+
+    .plx-share-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .plx-share-row span {
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+      min-width: 58px;
+    }
+
+    .plx-share-bar {
+      flex: 1;
+      height: 7px;
+      background: rgba(255, 255, 255, 0.08);
+      border-radius: 999px;
+      overflow: hidden;
+      min-width: 72px;
+    }
+
+    .plx-share-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      border-radius: 999px;
+    }
+
+    .plx-actions-cell {
+      display: flex;
+      gap: 6px;
+      white-space: nowrap;
+    }
+
+    .plx-icon-btn {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-size: 0.8rem;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .plx-icon-btn:hover {
+      background: var(--surface-hover);
+      color: var(--text);
+      border-color: var(--border-bright);
+    }
+
+    .plx-icon-btn.danger:hover {
+      background: rgba(239, 68, 68, 0.14);
+      color: #f87171;
+      border-color: rgba(239, 68, 68, 0.35);
+    }
+
+    .plx-table tfoot td {
+      font-weight: 700;
+      color: var(--text);
+      border-bottom: none;
+      border-top: 1px solid var(--border-bright);
+      background: rgba(255, 255, 255, 0.02);
+    }
+
+    .plx-empty {
+      text-align: center;
+      padding: 32px 16px;
+      color: var(--text-muted);
+    }
+
+    /* Modal */
+    .plx-modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(5, 8, 14, 0.78);
+      backdrop-filter: blur(6px);
+      display: none;
+      place-items: center;
+      padding: 20px;
+      z-index: 1000;
+    }
+
+    .plx-modal-backdrop.open {
+      display: grid;
+    }
+
+    .plx-modal {
+      width: 100%;
+      max-width: 500px;
+      background: var(--surface-solid);
+      border: 1px solid var(--border-bright);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      box-shadow: var(--shadow-lg);
+    }
+
+    .plx-modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 20px;
+    }
+
+    .plx-form-grid {
+      display: grid;
+      gap: 14px;
+    }
+
+    .plx-form-row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .plx-field label {
+      display: block;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+      font-weight: 500;
+    }
+
+    .plx-field input,
+    .plx-field select {
+      width: 100%;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-bright);
+      border-radius: var(--radius-sm);
+      color: var(--text);
+      padding: 10px 12px;
+      font-size: 0.92rem;
+      outline: none;
+    }
+
+    .plx-field input:focus,
+    .plx-field select:focus {
+      border-color: var(--accent);
+    }
+
+    .plx-modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+      margin-top: 22px;
+    }
+
+    @media (max-width: 600px) {
+      .plx-form-row-2 {
+        grid-template-columns: 1fr;
+      }
+      .plx-search {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="wip-banner" role="note">
+    <div class="container wip-banner-inner">
+      <span class="wip-tag">Testseite • Im Aufbau</span>
+      <span>Diese Website befindet sich aktuell noch voll im Aufbau. Fehlende Informationen und noch nicht funktionierende Links sind normal.</span>
+    </div>
+  </div>
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand">
+        <img src="assets/hx-logo.png" alt="HX Network Logo" class="brand-logo" />
+        <span>HX Network</span>
+      </a>
+      <button class="mobile-toggle" id="mobile-toggle" aria-label="Menü öffnen">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+      </button>
+      <nav class="nav-links" id="nav-links">
+        <a href="index.html">Startseite</a>
+        <a href="server.html">Server &amp; Spiele</a>
+        <a href="polarlogix.html" class="active">Polarlogix</a>
+        <a href="guides.html">Guides &amp; Einstieg</a>
+        <a href="regeln.html">Regeln &amp; Team</a>
+        <a href="https://discord.gg/hXSg2Kw3mC" target="_blank" rel="noopener" class="btn btn-discord btn-sm">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994.021-.041.001-.09-.041-.106a13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.028z"/></svg>
+          Discord
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <div class="eyebrow" style="margin-bottom: 14px;">
+          <span class="pulse-dot"></span>
+          <span>Polarlogix • Unternehmens- &amp; Beteiligungsübersicht</span>
+        </div>
+        <h1>Polarlogix Unternehmen</h1>
+        <p>
+          Übersicht aller Gesellschafter, Teammitglieder und deren aktueller Unternehmensbeteiligung sowie Kapitaleinlagen im Spiel <strong>Polarlogix</strong>.
+          Änderungen werden lokal im Browser gespeichert und können jederzeit als JSON exportiert oder importiert werden.
+        </p>
+      </div>
+    </section>
+
+    <section class="section section-tight">
+      <div class="container plx-wide-container">
+        <!-- KPI Summary -->
+        <div class="plx-stats-grid">
+          <div class="plx-stat-card">
+            <div class="plx-stat-label">Mitglieder</div>
+            <div class="plx-stat-value" id="stat-members">0</div>
+            <div class="plx-stat-sub" id="stat-members-sub">0 Aktiv • 0 Inaktiv</div>
+          </div>
+          <div class="plx-stat-card">
+            <div class="plx-stat-label">Gesamtbeteiligung</div>
+            <div class="plx-stat-value" id="stat-share">0 %</div>
+            <div class="plx-stat-sub" id="stat-share-sub">Zielwert: 100 %</div>
+          </div>
+          <div class="plx-stat-card">
+            <div class="plx-stat-label">Gesamtkapital / Einlage</div>
+            <div class="plx-stat-value" id="stat-capital">0 €</div>
+            <div class="plx-stat-sub">Summe aller Einlagen</div>
+          </div>
+          <div class="plx-stat-card">
+            <div class="plx-stat-label">Größter Anteil</div>
+            <div class="plx-stat-value" id="stat-top-share">–</div>
+            <div class="plx-stat-sub" id="stat-top-name">Keine Einträge</div>
+          </div>
+        </div>
+
+        <!-- Toolbar -->
+        <div class="plx-toolbar">
+          <div class="plx-toolbar-left">
+            <input type="search" id="plx-search" class="plx-search" placeholder="Mitglied oder Rolle suchen…" aria-label="Mitglied oder Rolle suchen" />
+            <div class="filter-bar" style="margin-bottom: 0;">
+              <button type="button" class="filter-btn active" data-status-filter="all">Alle</button>
+              <button type="button" class="filter-btn" data-status-filter="Aktiv">Aktiv</button>
+              <button type="button" class="filter-btn" data-status-filter="Inaktiv">Inaktiv</button>
+            </div>
+          </div>
+          <div class="plx-toolbar-right">
+            <button type="button" class="btn btn-secondary btn-sm" id="btn-export-json">JSON Export</button>
+            <button type="button" class="btn btn-primary btn-sm admin-only" id="btn-add-member" hidden>+ Mitglied hinzufügen</button>
+            <button type="button" class="btn btn-secondary btn-sm admin-only" id="btn-copy-code" hidden title="DEFAULT_MEMBERS für polarlogix.js kopieren">Code kopieren</button>
+            <button type="button" class="btn btn-secondary btn-sm admin-only" id="btn-import-json" hidden>JSON Import</button>
+            <button type="button" class="btn btn-secondary btn-sm admin-only" id="btn-reset-data" hidden title="Beispieldaten wiederherstellen">Zurücksetzen</button>
+            <input type="file" id="plx-import-file" accept=".json,application/json" hidden />
+          </div>
+        </div>
+
+        <!-- Table Card -->
+        <div class="card">
+          <div class="plx-table-wrap">
+            <table class="cmd-table plx-table">
+              <thead>
+                <tr>
+                  <th class="sortable" data-sort="name">Firma / Mitglied <span class="plx-sort-ind"></span></th>
+                  <th class="sortable" data-sort="role">Rang <span class="plx-sort-ind"></span></th>
+                  <th class="sortable" data-sort="level">Stufe <span class="plx-sort-ind"></span></th>
+                  <th class="sortable" data-sort="joined">Dabei seit <span class="plx-sort-ind"></span></th>
+                  <th class="sortable" data-sort="taxRate">Abgabe <span class="plx-sort-ind"></span></th>
+                  <th class="sortable" data-sort="status">Status <span class="plx-sort-ind"></span></th>
+                  <th class="sortable" data-sort="share">Beteiligung (%) <span class="plx-sort-ind"></span></th>
+                  <th class="sortable" data-sort="capital">Kassenbuch-Einlage <span class="plx-sort-ind"></span></th>
+                  <th class="admin-only" hidden>Aktionen</th>
+                </tr>
+              </thead>
+              <tbody id="plx-table-body"></tbody>
+              <tfoot>
+                <tr>
+                  <td colspan="6">Gesamt (gefilterte Ansicht)</td>
+                  <td id="foot-share">0 %</td>
+                  <td id="foot-capital">0 €</td>
+                  <td class="admin-only" hidden></td>
+                </tr>
+              </tfoot>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Add/Edit Modal -->
+  <div class="plx-modal-backdrop" id="plx-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="plx-modal-title">
+    <div class="plx-modal">
+      <div class="plx-modal-header">
+        <h3 id="plx-modal-title">Mitglied hinzufügen</h3>
+        <button type="button" class="plx-icon-btn" id="btn-close-modal" aria-label="Schließen">✕</button>
+      </div>
+      <form id="plx-member-form" class="plx-form-grid">
+        <input type="hidden" id="field-id" />
+        <div class="plx-field">
+          <label for="field-name">Firma / Mitglied *</label>
+          <input type="text" id="field-name" required placeholder="z. B. Wolfsblut Cargo" />
+        </div>
+        <div class="plx-form-row-2">
+          <div class="plx-field">
+            <label for="field-role">Rang *</label>
+            <input type="text" id="field-role" list="role-suggestions" required placeholder="z. B. Gründer, Mitglied" />
+            <datalist id="role-suggestions">
+              <option value="Gründer"></option>
+              <option value="Co-CEO"></option>
+              <option value="Mitglied"></option>
+              <option value="Disposition"></option>
+              <option value="Logistik"></option>
+              <option value="Fahrer"></option>
+            </datalist>
+          </div>
+          <div class="plx-field">
+            <label for="field-level">Stufe *</label>
+            <input type="number" id="field-level" step="1" min="1" required placeholder="18" />
+          </div>
+        </div>
+        <div class="plx-form-row-2">
+          <div class="plx-field">
+            <label for="field-status">Status *</label>
+            <select id="field-status">
+              <option value="Aktiv">Aktiv</option>
+              <option value="Inaktiv">Inaktiv</option>
+            </select>
+          </div>
+          <div class="plx-field">
+            <label for="field-joined">Dabei seit *</label>
+            <input type="date" id="field-joined" required />
+          </div>
+        </div>
+        <div class="plx-form-row-2">
+          <div class="plx-field">
+            <label for="field-taxRate">Abgabe (% vom Gewinn) *</label>
+            <input type="number" id="field-taxRate" step="0.5" min="0" max="100" required placeholder="10" />
+          </div>
+          <div class="plx-field">
+            <label for="field-capital">Kassenbuch-Einlage (€) *</label>
+            <input type="number" id="field-capital" step="0.01" min="0" required placeholder="0.00" />
+          </div>
+        </div>
+        <div class="plx-modal-actions">
+          <button type="button" class="btn btn-secondary btn-sm" id="btn-cancel-modal">Abbrechen</button>
+          <button type="submit" class="btn btn-primary btn-sm">Speichern</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Deposit Modal (Admin) -->
+  <div class="plx-modal-backdrop" id="plx-deposit-backdrop" role="dialog" aria-modal="true" aria-labelledby="plx-deposit-title">
+    <div class="plx-modal" style="max-width: 420px;">
+      <div class="plx-modal-header">
+        <h3 id="plx-deposit-title">Neue Einzahlung buchen</h3>
+        <button type="button" class="plx-icon-btn" id="btn-close-deposit" aria-label="Schließen">✕</button>
+      </div>
+      <form id="plx-deposit-form" class="plx-form-grid">
+        <input type="hidden" id="deposit-member-id" />
+        <p style="color: var(--text-muted); font-size: 0.9rem;">
+          Firma: <strong id="deposit-member-name" style="color: var(--text);"></strong><br />
+          Aktuelle Einlage: <strong id="deposit-current-capital" style="color: var(--text);"></strong>
+        </p>
+        <div class="plx-field">
+          <label for="deposit-amount">Tages-Einzahlung vom Kassenbuch (€) *</label>
+          <input type="text" id="deposit-amount" inputmode="decimal" required placeholder="z. B. 4520,75" />
+        </div>
+        <div class="plx-modal-actions">
+          <button type="button" class="btn btn-secondary btn-sm" id="btn-cancel-deposit">Abbrechen</button>
+          <button type="submit" class="btn btn-primary btn-sm">+ Einzahlung addieren</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <a href="index.html" class="brand" style="margin-bottom: 12px;">
+            <img src="assets/hx-logo.png" alt="HX Network Logo" class="brand-logo" />
+            <span>HX Network</span>
+          </a>
+          <p>Multi-Gaming Community für gemeinsame Abende, eigene Dedicated Game-Server und entspanntes Zusammensielen.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Navigation</h4>
+          <ul>
+            <li><a href="index.html">Startseite</a></li>
+            <li><a href="server.html">Server &amp; Spiele</a></li>
+            <li><a href="polarlogix.html">Polarlogix</a></li>
+            <li><a href="guides.html">Guides &amp; Einstieg</a></li>
+            <li><a href="regeln.html">Regeln &amp; Team</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Community</h4>
+          <ul>
+            <li><a href="https://discord.gg/hXSg2Kw3mC" target="_blank" rel="noopener">Discord Server</a></li>
+            <li><a href="regeln.html#impressum">Kontakt &amp; Impressum</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 HX Network Gaming Community</span>
+        <span>Polarlogix Unternehmensverwaltung</span>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="script.js?v=2"></script>
+  <script src="polarlogix.js?v=1"></script>
+</body>
+</html>
