@@ -1,10 +1,9 @@
-// Polarlogix Unternehmens-, Kassenbuch- & Beteiligungsverwaltung
+// Polarlogix Unternehmens-, Kassenbuch- & Beteiligungsübersicht
 
 (() => {
-  const STORAGE_KEY = 'hx_polarlogix_members_v5';
   const INACTIVE_AFTER_DAYS = 2; // Inaktiv, wenn seit >= 2 Tagen keine neue Einzahlung/Erhöhung erfolgt ist
 
-  const DEFAULT_MEMBERS = [
+  const MEMBERS = [
     {
       id: 'm1',
       name: 'Wolfsblut Cargo',
@@ -148,26 +147,11 @@
     }
   ];
 
-  const ADMIN_HASH = 'e5d6a69472e1bfc3c9114a9bc67d9f58c1a88a44d61baf6b1005f2add9008dc0';
-  let isAdmin = false;
-
-  let members = loadMembers();
   let statusFilter = 'all';
   let searchQuery = '';
   let sortKey = 'capital';
   let sortDir = 'desc';
   let kbFilterMemberId = 'all';
-
-  function applyAdminState() {
-    document.querySelectorAll('.admin-only').forEach((el) => {
-      el.hidden = !isAdmin;
-    });
-    document.querySelectorAll('.non-admin-only').forEach((el) => {
-      el.hidden = isAdmin;
-    });
-  }
-
-  applyAdminState();
 
   const tbody = document.getElementById('plx-table-body');
   const kbBody = document.getElementById('plx-kb-body');
@@ -175,32 +159,7 @@
   const searchInput = document.getElementById('plx-search');
   const filterBtns = document.querySelectorAll('[data-status-filter]');
   const sortHeaders = document.querySelectorAll('.plx-table th.sortable');
-
-  const modalBackdrop = document.getElementById('plx-modal-backdrop');
-  const modalTitle = document.getElementById('plx-modal-title');
-  const memberForm = document.getElementById('plx-member-form');
   const memberKbBackdrop = document.getElementById('plx-member-kb-backdrop');
-  const depositBackdrop = document.getElementById('plx-deposit-backdrop');
-  const depositForm = document.getElementById('plx-deposit-form');
-  const adminBackdrop = document.getElementById('plx-admin-backdrop');
-  const adminForm = document.getElementById('plx-admin-form');
-  const adminError = document.getElementById('admin-login-error');
-  const importInput = document.getElementById('plx-import-file');
-
-  function loadMembers() {
-    try {
-      const raw = localStorage.getItem(STORAGE_KEY);
-      if (!raw) return structuredClone(DEFAULT_MEMBERS);
-      const parsed = JSON.parse(raw);
-      return Array.isArray(parsed) ? parsed : structuredClone(DEFAULT_MEMBERS);
-    } catch {
-      return structuredClone(DEFAULT_MEMBERS);
-    }
-  }
-
-  function saveMembers() {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(members));
-  }
 
   function notify(msg) {
     if (typeof window.showToast === 'function') {
@@ -237,14 +196,6 @@
     return y && m && d ? `${d}.${m}.${y}` : iso;
   }
 
-  function todayIso() {
-    const now = new Date();
-    const y = now.getFullYear();
-    const m = String(now.getMonth() + 1).padStart(2, '0');
-    const d = String(now.getDate()).padStart(2, '0');
-    return `${y}-${m}-${d}`;
-  }
-
   function daysSince(iso) {
     if (!iso) return 999;
     const [y, m, d] = iso.split('-').map(Number);
@@ -262,8 +213,8 @@
   }
 
   function getWithShares() {
-    const totalCapital = members.reduce((sum, m) => sum + Number(m.capital || 0), 0);
-    return members.map((m) => ({
+    const totalCapital = MEMBERS.reduce((sum, m) => sum + Number(m.capital || 0), 0);
+    return MEMBERS.map((m) => ({
       ...m,
       status: computeStatus(m),
       share: totalCapital > 0 ? (Number(m.capital || 0) / totalCapital) * 100 : 0
@@ -340,7 +291,7 @@
   function renderKassenbuch() {
     const prevVal = kbFilterSelect.value || 'all';
     kbFilterSelect.innerHTML = '<option value="all">Alle Firmen anzeigen</option>' +
-      members.map((m) => `<option value="${escapeHtml(m.id)}">${escapeHtml(m.name)}</option>`).join('');
+      MEMBERS.map((m) => `<option value="${escapeHtml(m.id)}">${escapeHtml(m.name)}</option>`).join('');
     if ([...kbFilterSelect.options].some((o) => o.value === prevVal)) {
       kbFilterSelect.value = prevVal;
     } else {
@@ -348,7 +299,7 @@
     }
 
     const entries = [];
-    members.forEach((m) => {
+    MEMBERS.forEach((m) => {
       if (kbFilterMemberId !== 'all' && m.id !== kbFilterMemberId) return;
       (m.deposits || []).forEach((d) => {
         entries.push({ memberId: m.id, name: m.name, date: d.date, note: d.note, amount: Number(d.amount || 0) });
@@ -383,8 +334,7 @@
 
     const rows = getFilteredAndSorted();
     if (rows.length === 0) {
-      const cols = isAdmin ? 9 : 8;
-      tbody.innerHTML = `<tr><td colspan="${cols}" class="plx-empty">Keine passenden Mitglieder gefunden.</td></tr>`;
+      tbody.innerHTML = '<tr><td colspan="8" class="plx-empty">Keine passenden Mitglieder gefunden.</td></tr>';
       document.getElementById('foot-share').textContent = '0 %';
       document.getElementById('foot-capital').textContent = '0 €';
       return;
@@ -404,16 +354,6 @@
         ? `Letzte Einzahlung: ${formatDate(m.lastDeposit)}`
         : 'Noch keine Einzahlung';
 
-      const actionsCell = isAdmin
-        ? `<td>
-            <div class="plx-actions-cell">
-              <button type="button" class="plx-icon-btn" data-deposit="${escapeHtml(m.id)}">+ Einzahlung</button>
-              <button type="button" class="plx-icon-btn" data-edit="${escapeHtml(m.id)}">Bearbeiten</button>
-              <button type="button" class="plx-icon-btn danger" data-delete="${escapeHtml(m.id)}">Entfernen</button>
-            </div>
-          </td>`
-        : '';
-
       return `
         <tr class="plx-row-clickable" data-open-kb="${escapeHtml(m.id)}" title="Klicken für Kassenbuch von ${escapeHtml(m.name)}">
           <td class="plx-member-name"><span class="plx-member-link">${escapeHtml(m.name)}</span></td>
@@ -429,7 +369,6 @@
             </div>
           </td>
           <td>${formatCurrency(capital)}</td>
-          ${actionsCell}
         </tr>
       `;
     }).join('');
@@ -469,109 +408,6 @@
     memberKbBackdrop.classList.remove('open');
   }
 
-  function openModal(member = null) {
-    if (member) {
-      modalTitle.textContent = 'Mitglied bearbeiten';
-      document.getElementById('field-id').value = member.id;
-      document.getElementById('field-name').value = member.name;
-      document.getElementById('field-role').value = member.role;
-      document.getElementById('field-level').value = member.level || 1;
-      document.getElementById('field-lastDeposit').value = member.lastDeposit || member.joined || todayIso();
-      document.getElementById('field-taxRate').value = member.taxRate ?? 10;
-      document.getElementById('field-capital').value = member.capital;
-      document.getElementById('field-joined').value = member.joined;
-    } else {
-      modalTitle.textContent = 'Mitglied hinzufügen';
-      memberForm.reset();
-      document.getElementById('field-id').value = '';
-      document.getElementById('field-level').value = 1;
-      document.getElementById('field-taxRate').value = 5;
-      document.getElementById('field-lastDeposit').value = todayIso();
-      document.getElementById('field-joined').value = todayIso();
-    }
-    modalBackdrop.classList.add('open');
-    document.getElementById('field-name').focus();
-  }
-
-  function closeModal() {
-    modalBackdrop.classList.remove('open');
-  }
-
-  function openDepositModal(member) {
-    document.getElementById('deposit-member-id').value = member.id;
-    document.getElementById('deposit-member-name').textContent = member.name;
-    document.getElementById('deposit-current-capital').textContent = formatCurrency(member.capital);
-    document.getElementById('deposit-amount').value = '';
-    const today = todayIso();
-    document.getElementById('deposit-date').value = today;
-    document.getElementById('deposit-note').value = `${Number(member.taxRate || 0)} % vom Gewinn`;
-    depositBackdrop.classList.add('open');
-    document.getElementById('deposit-amount').focus();
-  }
-
-  function closeDepositModal() {
-    depositBackdrop.classList.remove('open');
-  }
-
-  async function sha256Hex(text) {
-    const data = new TextEncoder().encode(text);
-    const buf = await crypto.subtle.digest('SHA-256', data);
-    return Array.from(new Uint8Array(buf)).map((b) => b.toString(16).padStart(2, '0')).join('');
-  }
-
-  function openAdminModal() {
-    adminError.style.display = 'none';
-    document.getElementById('admin-password').value = '';
-    adminBackdrop.classList.add('open');
-    document.getElementById('admin-password').focus();
-  }
-
-  function closeAdminModal() {
-    adminBackdrop.classList.remove('open');
-  }
-
-  document.getElementById('btn-toolbar-admin').addEventListener('click', openAdminModal);
-  document.getElementById('btn-open-admin-login').addEventListener('click', () => {
-    if (isAdmin) {
-      notify('Admin-Modus ist bereits aktiv');
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-      return;
-    }
-    openAdminModal();
-  });
-  document.getElementById('btn-close-admin').addEventListener('click', closeAdminModal);
-  document.getElementById('btn-cancel-admin').addEventListener('click', closeAdminModal);
-  adminBackdrop.addEventListener('click', (e) => {
-    if (e.target === adminBackdrop) closeAdminModal();
-  });
-
-  adminForm.addEventListener('submit', async (e) => {
-    e.preventDefault();
-    const pw = document.getElementById('admin-password').value;
-    const hash = await sha256Hex(pw);
-    if (hash === ADMIN_HASH) {
-      isAdmin = true;
-      applyAdminState();
-      renderTable();
-      closeAdminModal();
-      notify('Admin-Modus freigeschaltet');
-    } else {
-      adminError.style.display = 'block';
-    }
-  });
-
-  document.getElementById('btn-admin-logout').addEventListener('click', () => {
-    isAdmin = false;
-    applyAdminState();
-    renderTable();
-    notify('Admin-Modus beendet');
-  });
-
-  if (new URLSearchParams(window.location.search).get('admin') === '1' && !isAdmin) {
-    openAdminModal();
-  }
-
-  // Event Listeners
   searchInput.addEventListener('input', (e) => {
     searchQuery = e.target.value;
     renderTable();
@@ -605,31 +441,6 @@
   });
 
   tbody.addEventListener('click', (e) => {
-    const depositId = e.target.dataset.deposit;
-    const editId = e.target.dataset.edit;
-    const deleteId = e.target.dataset.delete;
-
-    if (isAdmin && depositId) {
-      const found = members.find((m) => m.id === depositId);
-      if (found) openDepositModal(found);
-      return;
-    }
-    if (isAdmin && editId) {
-      const found = members.find((m) => m.id === editId);
-      if (found) openModal(found);
-      return;
-    }
-    if (isAdmin && deleteId) {
-      const found = members.find((m) => m.id === deleteId);
-      if (found && confirm(`Mitglied "${found.name}" wirklich entfernen?`)) {
-        members = members.filter((m) => m.id !== deleteId);
-        saveMembers();
-        renderTable();
-        notify('Mitglied entfernt');
-      }
-      return;
-    }
-
     const row = e.target.closest('tr[data-open-kb]');
     if (row) {
       openMemberKassenbuch(row.dataset.openKb);
@@ -641,107 +452,8 @@
     if (e.target === memberKbBackdrop) closeMemberKassenbuch();
   });
 
-  document.getElementById('btn-close-deposit').addEventListener('click', closeDepositModal);
-  document.getElementById('btn-cancel-deposit').addEventListener('click', closeDepositModal);
-  depositBackdrop.addEventListener('click', (e) => {
-    if (e.target === depositBackdrop) closeDepositModal();
-  });
-
-  depositForm.addEventListener('submit', (e) => {
-    e.preventDefault();
-    const id = document.getElementById('deposit-member-id').value;
-    let raw = document.getElementById('deposit-amount').value.trim().replace(/\s+/g, '').replace('€', '');
-    if (raw.includes(',') && raw.includes('.')) {
-      raw = raw.replace(/\./g, '').replace(',', '.');
-    } else if (raw.includes(',')) {
-      raw = raw.replace(',', '.');
-    }
-    const amount = Number(raw);
-    if (!Number.isFinite(amount) || amount <= 0) {
-      alert('Bitte einen gültigen positiven Betrag eingeben.');
-      return;
-    }
-    const date = document.getElementById('deposit-date').value || todayIso();
-    const note = document.getElementById('deposit-note').value.trim() || 'Kassenbuch-Einzahlung';
-
-    members = members.map((m) => {
-      if (m.id !== id) return m;
-      const deposits = [{ date, note, amount: Math.round(amount * 100) / 100 }, ...(m.deposits || [])];
-      const latest = deposits.reduce((max, d) => (d.date > max ? d.date : max), date);
-      return {
-        ...m,
-        lastDeposit: latest,
-        capital: Math.round((Number(m.capital || 0) + amount) * 100) / 100,
-        deposits
-      };
-    });
-
-    saveMembers();
-    renderTable();
-    closeDepositModal();
-    notify(`+${formatCurrency(amount)} verbucht`);
-  });
-
-  document.getElementById('btn-copy-code').addEventListener('click', async () => {
-    const code = `  const DEFAULT_MEMBERS = ${JSON.stringify(members, null, 2)};`;
-    try {
-      await navigator.clipboard.writeText(code);
-      notify('DEFAULT_MEMBERS kopiert!');
-    } catch {
-      prompt('Code kopieren:', code);
-    }
-  });
-
-  document.getElementById('btn-add-member').addEventListener('click', () => openModal());
-  document.getElementById('btn-close-modal').addEventListener('click', closeModal);
-  document.getElementById('btn-cancel-modal').addEventListener('click', closeModal);
-  modalBackdrop.addEventListener('click', (e) => {
-    if (e.target === modalBackdrop) closeModal();
-  });
-
-  memberForm.addEventListener('submit', (e) => {
-    e.preventDefault();
-    const id = document.getElementById('field-id').value;
-    const existing = id ? members.find((m) => m.id === id) : null;
-    const newCapital = Number(document.getElementById('field-capital').value) || 0;
-    let lastDeposit = document.getElementById('field-lastDeposit').value;
-    const deposits = existing ? [...(existing.deposits || [])] : [];
-
-    if (existing && newCapital > Number(existing.capital || 0)) {
-      const diff = Math.round((newCapital - Number(existing.capital || 0)) * 100) / 100;
-      lastDeposit = todayIso();
-      deposits.unshift({ date: lastDeposit, note: 'Manuelle Einlage-Anpassung', amount: diff });
-    } else if (!existing && newCapital > 0) {
-      deposits.push({ date: lastDeposit || todayIso(), note: 'Starteinlage', amount: newCapital });
-    }
-
-    const entry = {
-      id: id || 'm_' + Date.now(),
-      name: document.getElementById('field-name').value.trim(),
-      role: document.getElementById('field-role').value.trim(),
-      level: Number(document.getElementById('field-level').value) || 1,
-      lastDeposit,
-      taxRate: Number(document.getElementById('field-taxRate').value) || 0,
-      capital: newCapital,
-      joined: document.getElementById('field-joined').value,
-      deposits
-    };
-
-    if (id) {
-      members = members.map((m) => (m.id === id ? entry : m));
-      notify('Mitglied aktualisiert');
-    } else {
-      members.push(entry);
-      notify('Mitglied hinzugefügt');
-    }
-
-    saveMembers();
-    renderTable();
-    closeModal();
-  });
-
   document.getElementById('btn-export-json').addEventListener('click', () => {
-    const blob = new Blob([JSON.stringify(members, null, 2)], { type: 'application/json' });
+    const blob = new Blob([JSON.stringify(getWithShares(), null, 2)], { type: 'application/json' });
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
@@ -749,48 +461,6 @@
     a.click();
     URL.revokeObjectURL(url);
     notify('JSON exportiert');
-  });
-
-  document.getElementById('btn-import-json').addEventListener('click', () => importInput.click());
-
-  importInput.addEventListener('change', (e) => {
-    const file = e.target.files?.[0];
-    if (!file) return;
-    const reader = new FileReader();
-    reader.onload = () => {
-      try {
-        const parsed = JSON.parse(String(reader.result));
-        if (!Array.isArray(parsed)) throw new Error('Ungültiges Format');
-        members = parsed.map((item, idx) => ({
-          id: item.id || `imp_${Date.now()}_${idx}`,
-          name: String(item.name || 'Unbekannt'),
-          role: String(item.role || 'Mitglied'),
-          level: Number(item.level || 1),
-          joined: String(item.joined || ''),
-          lastDeposit: String(item.lastDeposit || item.joined || ''),
-          taxRate: Number(item.taxRate || 0),
-          capital: Number(item.capital || 0),
-          deposits: Array.isArray(item.deposits) ? item.deposits : []
-        }));
-        saveMembers();
-        renderTable();
-        notify('JSON importiert');
-      } catch {
-        alert('Fehler beim Import: Bitte eine gültige JSON-Datei auswählen.');
-      } finally {
-        importInput.value = '';
-      }
-    };
-    reader.readAsText(file);
-  });
-
-  document.getElementById('btn-reset-data').addEventListener('click', () => {
-    if (confirm('Möchtest du die Tabelle wirklich auf die Beispieldaten zurücksetzen?')) {
-      members = structuredClone(DEFAULT_MEMBERS);
-      saveMembers();
-      renderTable();
-      notify('Daten zurückgesetzt');
-    }
   });
 
   renderTable();

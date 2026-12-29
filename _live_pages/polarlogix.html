@@ -7,11 +7,6 @@
   <link rel="icon" type="image/png" href="assets/hx-logo.png" />
   <link rel="stylesheet" href="styles.css?v=6" />
   <style>
-    .admin-only[hidden],
-    .non-admin-only[hidden] {
-      display: none !important;
-    }
-
     .plx-wide-container {
       max-width: 1360px;
     }
@@ -436,13 +431,6 @@
           </div>
           <div class="plx-toolbar-right">
             <button type="button" class="btn btn-secondary btn-sm" id="btn-export-json">JSON Export</button>
-            <button type="button" class="btn btn-secondary btn-sm non-admin-only" id="btn-toolbar-admin">Admin</button>
-            <button type="button" class="btn btn-primary btn-sm admin-only" id="btn-add-member" hidden>+ Mitglied hinzufügen</button>
-            <button type="button" class="btn btn-secondary btn-sm admin-only" id="btn-copy-code" hidden title="DEFAULT_MEMBERS für polarlogix.js kopieren">Code kopieren</button>
-            <button type="button" class="btn btn-secondary btn-sm admin-only" id="btn-import-json" hidden>JSON Import</button>
-            <button type="button" class="btn btn-secondary btn-sm admin-only" id="btn-reset-data" hidden title="Beispieldaten wiederherstellen">Zurücksetzen</button>
-            <button type="button" class="btn btn-secondary btn-sm admin-only" id="btn-admin-logout" hidden>Abmelden</button>
-            <input type="file" id="plx-import-file" accept=".json,application/json" hidden />
           </div>
         </div>
 
@@ -460,7 +448,6 @@
                   <th class="sortable" data-sort="status">Status <span class="plx-sort-ind"></span></th>
                   <th class="sortable" data-sort="share">Beteiligung (%) <span class="plx-sort-ind"></span></th>
                   <th class="sortable" data-sort="capital">Kassenbuch-Einlage <span class="plx-sort-ind"></span></th>
-                  <th class="admin-only" hidden>Aktionen</th>
                 </tr>
               </thead>
               <tbody id="plx-table-body"></tbody>
@@ -469,7 +456,6 @@
                   <td colspan="6">Gesamt (gefilterte Ansicht)</td>
                   <td id="foot-share">0 %</td>
                   <td id="foot-capital">0 €</td>
-                  <td class="admin-only" hidden></td>
                 </tr>
               </tfoot>
             </table>
@@ -509,65 +495,6 @@
     </section>
   </main>
 
-  <!-- Add/Edit Modal -->
-  <div class="plx-modal-backdrop" id="plx-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="plx-modal-title">
-    <div class="plx-modal">
-      <div class="plx-modal-header">
-        <h3 id="plx-modal-title">Mitglied hinzufügen</h3>
-        <button type="button" class="plx-icon-btn" id="btn-close-modal" aria-label="Schließen">✕</button>
-      </div>
-      <form id="plx-member-form" class="plx-form-grid">
-        <input type="hidden" id="field-id" />
-        <div class="plx-field">
-          <label for="field-name">Firma / Mitglied *</label>
-          <input type="text" id="field-name" required placeholder="z. B. Wolfsblut Cargo" />
-        </div>
-        <div class="plx-form-row-2">
-          <div class="plx-field">
-            <label for="field-role">Rang *</label>
-            <input type="text" id="field-role" list="role-suggestions" required placeholder="z. B. Gründer, Mitglied" />
-            <datalist id="role-suggestions">
-              <option value="Gründer"></option>
-              <option value="Co-CEO"></option>
-              <option value="Mitglied"></option>
-              <option value="Disposition"></option>
-              <option value="Logistik"></option>
-              <option value="Fahrer"></option>
-            </datalist>
-          </div>
-          <div class="plx-field">
-            <label for="field-level">Stufe *</label>
-            <input type="number" id="field-level" step="1" min="1" required placeholder="18" />
-          </div>
-        </div>
-        <div class="plx-form-row-2">
-          <div class="plx-field">
-            <label for="field-joined">Dabei seit *</label>
-            <input type="date" id="field-joined" required />
-          </div>
-          <div class="plx-field">
-            <label for="field-lastDeposit">Letzte Einzahlung *</label>
-            <input type="date" id="field-lastDeposit" required />
-          </div>
-        </div>
-        <div class="plx-form-row-2">
-          <div class="plx-field">
-            <label for="field-taxRate">Abgabe (% vom Gewinn) *</label>
-            <input type="number" id="field-taxRate" step="0.5" min="0" max="100" required placeholder="10" />
-          </div>
-          <div class="plx-field">
-            <label for="field-capital">Kassenbuch-Einlage (€) *</label>
-            <input type="number" id="field-capital" step="0.01" min="0" required placeholder="0.00" />
-          </div>
-        </div>
-        <div class="plx-modal-actions">
-          <button type="button" class="btn btn-secondary btn-sm" id="btn-cancel-modal">Abbrechen</button>
-          <button type="submit" class="btn btn-primary btn-sm">Speichern</button>
-        </div>
-      </form>
-    </div>
-  </div>
-
   <!-- Member Kassenbuch Modal -->
   <div class="plx-modal-backdrop" id="plx-member-kb-backdrop" role="dialog" aria-modal="true" aria-labelledby="plx-member-kb-title">
     <div class="plx-modal" style="max-width: 680px;">
@@ -596,62 +523,6 @@
           </tfoot>
         </table>
       </div>
-    </div>
-  </div>
-
-  <!-- Deposit Modal (Admin) -->
-  <div class="plx-modal-backdrop" id="plx-deposit-backdrop" role="dialog" aria-modal="true" aria-labelledby="plx-deposit-title">
-    <div class="plx-modal" style="max-width: 420px;">
-      <div class="plx-modal-header">
-        <h3 id="plx-deposit-title">Neue Einzahlung buchen</h3>
-        <button type="button" class="plx-icon-btn" id="btn-close-deposit" aria-label="Schließen">✕</button>
-      </div>
-      <form id="plx-deposit-form" class="plx-form-grid">
-        <input type="hidden" id="deposit-member-id" />
-        <p style="color: var(--text-muted); font-size: 0.9rem;">
-          Firma: <strong id="deposit-member-name" style="color: var(--text);"></strong><br />
-          Aktuelle Einlage: <strong id="deposit-current-capital" style="color: var(--text);"></strong>
-        </p>
-        <div class="plx-field">
-          <label for="deposit-amount">Tages-Einzahlung vom Kassenbuch (€) *</label>
-          <input type="text" id="deposit-amount" inputmode="decimal" required placeholder="z. B. 4520,75" />
-        </div>
-        <div class="plx-form-row-2">
-          <div class="plx-field">
-            <label for="deposit-date">Gebucht am *</label>
-            <input type="date" id="deposit-date" required />
-          </div>
-          <div class="plx-field">
-            <label for="deposit-note">Beschreibung</label>
-            <input type="text" id="deposit-note" placeholder="z. B. 10 % vom Gewinn" />
-          </div>
-        </div>
-        <div class="plx-modal-actions">
-          <button type="button" class="btn btn-secondary btn-sm" id="btn-cancel-deposit">Abbrechen</button>
-          <button type="submit" class="btn btn-primary btn-sm">+ Einzahlung addieren</button>
-        </div>
-      </form>
-    </div>
-  </div>
-
-  <!-- Admin Login Modal -->
-  <div class="plx-modal-backdrop" id="plx-admin-backdrop" role="dialog" aria-modal="true" aria-labelledby="plx-admin-title">
-    <div class="plx-modal" style="max-width: 400px;">
-      <div class="plx-modal-header">
-        <h3 id="plx-admin-title">Admin-Anmeldung</h3>
-        <button type="button" class="plx-icon-btn" id="btn-close-admin" aria-label="Schließen">✕</button>
-      </div>
-      <form id="plx-admin-form" class="plx-form-grid">
-        <div class="plx-field">
-          <label for="admin-password">Admin-Passwort</label>
-          <input type="password" id="admin-password" required autocomplete="current-password" placeholder="Passwort eingeben…" />
-        </div>
-        <p id="admin-login-error" style="color: #f87171; font-size: 0.85rem; display: none;">Falsches Passwort.</p>
-        <div class="plx-modal-actions">
-          <button type="button" class="btn btn-secondary btn-sm" id="btn-cancel-admin">Abbrechen</button>
-          <button type="submit" class="btn btn-primary btn-sm">Freischalten</button>
-        </div>
-      </form>
     </div>
   </div>
 
@@ -685,16 +556,13 @@
       </div>
       <div class="footer-bottom">
         <span>© 2026 HX Network Gaming Community</span>
-        <span>
-          Polarlogix Unternehmensverwaltung •
-          <button type="button" id="btn-open-admin-login" style="background: none; border: none; color: var(--text-dim); cursor: pointer; font: inherit; text-decoration: underline;">Admin</button>
-        </span>
+        <span>Polarlogix Unternehmensverwaltung</span>
       </div>
     </div>
   </footer>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
   <script src="script.js?v=2"></script>
-  <script src="polarlogix.js?v=3"></script>
+  <script src="polarlogix.js?v=4"></script>
 </body>
 </html>
