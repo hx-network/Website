@@ -1,0 +1,354 @@
+// Polarlogix Unternehmens- & Beteiligungsverwaltung
+
+(() => {
+  const STORAGE_KEY = 'hx_polarlogix_members_v1';
+
+  const DEFAULT_MEMBERS = [
+    { id: 'm1', name: 'WolfsblutHX', role: 'CEO', joined: '2026-10-01', status: 'Aktiv', share: 40, capital: 40000 },
+    { id: 'm2', name: 'NordicDriver', role: 'Co-CEO & Disposition', joined: '2026-10-05', status: 'Aktiv', share: 25, capital: 25000 },
+    { id: 'm3', name: 'FrostLine', role: 'Logistik', joined: '2026-10-18', status: 'Aktiv', share: 20, capital: 20000 },
+    { id: 'm4', name: 'IceCargo', role: 'Fahrer', joined: '2026-11-02', status: 'Aktiv', share: 10, capital: 10000 },
+    { id: 'm5', name: 'SnowRunner99', role: 'Fahrer', joined: '2026-11-15', status: 'Inaktiv', share: 5, capital: 5000 }
+  ];
+
+  let members = loadMembers();
+  let statusFilter = 'all';
+  let searchQuery = '';
+  let sortKey = 'share';
+  let sortDir = 'desc';
+
+  const tbody = document.getElementById('plx-table-body');
+  const searchInput = document.getElementById('plx-search');
+  const filterBtns = document.querySelectorAll('[data-status-filter]');
+  const sortHeaders = document.querySelectorAll('.plx-table th.sortable');
+
+  const modalBackdrop = document.getElementById('plx-modal-backdrop');
+  const modalTitle = document.getElementById('plx-modal-title');
+  const memberForm = document.getElementById('plx-member-form');
+  const importInput = document.getElementById('plx-import-file');
+
+  function loadMembers() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (!raw) return structuredClone(DEFAULT_MEMBERS);
+      const parsed = JSON.parse(raw);
+      return Array.isArray(parsed) ? parsed : structuredClone(DEFAULT_MEMBERS);
+    } catch {
+      return structuredClone(DEFAULT_MEMBERS);
+    }
+  }
+
+  function saveMembers() {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(members));
+  }
+
+  function notify(msg) {
+    if (typeof window.showToast === 'function') {
+      window.showToast(msg);
+      return;
+    }
+    const toast = document.getElementById('toast');
+    if (!toast) return;
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(notify._t);
+    notify._t = setTimeout(() => toast.classList.remove('show'), 2400);
+  }
+
+  function escapeHtml(str) {
+    return String(str)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+  }
+
+  function formatPercent(val) {
+    return Number(val).toLocaleString('de-DE', { minimumFractionDigits: 0, maximumFractionDigits: 2 }) + ' %';
+  }
+
+  function formatCurrency(val) {
+    return Number(val).toLocaleString('de-DE', { maximumFractionDigits: 0 }) + ' €';
+  }
+
+  function formatDate(iso) {
+    if (!iso) return '–';
+    const [y, m, d] = iso.split('-');
+    return y && m && d ? `${d}.${m}.${y}` : iso;
+  }
+
+  function updateStats() {
+    const activeCount = members.filter((m) => m.status === 'Aktiv').length;
+    const inactiveCount = members.length - activeCount;
+    const totalShare = members.reduce((sum, m) => sum + Number(m.share || 0), 0);
+    const totalCapital = members.reduce((sum, m) => sum + Number(m.capital || 0), 0);
+    const topMember = members.reduce((best, m) => (!best || Number(m.share) > Number(best.share) ? m : best), null);
+
+    document.getElementById('stat-members').textContent = String(members.length);
+    document.getElementById('stat-members-sub').textContent = `${activeCount} Aktiv • ${inactiveCount} Inaktiv`;
+    document.getElementById('stat-share').textContent = formatPercent(totalShare);
+    document.getElementById('stat-capital').textContent = formatCurrency(totalCapital);
+
+    const shareSub = document.getElementById('stat-share-sub');
+    shareSub.classList.remove('is-ok', 'is-warn', 'is-err');
+    const rounded = Math.round(totalShare * 100) / 100;
+    if (rounded === 100) {
+      shareSub.textContent = 'Vollständig verteilt (100 %)';
+      shareSub.classList.add('is-ok');
+    } else if (rounded < 100) {
+      shareSub.textContent = `Noch ${formatPercent(100 - rounded)} frei`;
+      shareSub.classList.add('is-warn');
+    } else {
+      shareSub.textContent = `Überzeichnet (+${formatPercent(rounded - 100)})`;
+      shareSub.classList.add('is-err');
+    }
+
+    if (topMember) {
+      document.getElementById('stat-top-share').textContent = formatPercent(topMember.share);
+      document.getElementById('stat-top-name').textContent = `${topMember.name} (${topMember.role})`;
+    } else {
+      document.getElementById('stat-top-share').textContent = '–';
+      document.getElementById('stat-top-name').textContent = 'Keine Einträge';
+    }
+  }
+
+  function getFilteredAndSorted() {
+    const q = searchQuery.trim().toLowerCase();
+    const list = members.filter((m) => {
+      if (statusFilter !== 'all' && m.status !== statusFilter) return false;
+      if (!q) return true;
+      return m.name.toLowerCase().includes(q) || m.role.toLowerCase().includes(q);
+    });
+
+    list.sort((a, b) => {
+      let va = a[sortKey];
+      let vb = b[sortKey];
+      if (sortKey === 'share' || sortKey === 'capital') {
+        va = Number(va || 0);
+        vb = Number(vb || 0);
+        return sortDir === 'asc' ? va - vb : vb - va;
+      }
+      va = String(va || '').toLowerCase();
+      vb = String(vb || '').toLowerCase();
+      if (va < vb) return sortDir === 'asc' ? -1 : 1;
+      if (va > vb) return sortDir === 'asc' ? 1 : -1;
+      return 0;
+    });
+
+    return list;
+  }
+
+  function updateSortIndicators() {
+    sortHeaders.forEach((th) => {
+      const ind = th.querySelector('.plx-sort-ind');
+      if (!ind) return;
+      ind.textContent = th.dataset.sort === sortKey ? (sortDir === 'asc' ? '▲' : '▼') : '';
+    });
+  }
+
+  function renderTable() {
+    updateStats();
+    updateSortIndicators();
+
+    const rows = getFilteredAndSorted();
+    if (rows.length === 0) {
+      tbody.innerHTML = '<tr><td colspan="7" class="plx-empty">Keine passenden Mitglieder gefunden.</td></tr>';
+      document.getElementById('foot-share').textContent = '0 %';
+      document.getElementById('foot-capital').textContent = '0 €';
+      return;
+    }
+
+    let viewShare = 0;
+    let viewCapital = 0;
+
+    tbody.innerHTML = rows.map((m) => {
+      const share = Number(m.share || 0);
+      const capital = Number(m.capital || 0);
+      viewShare += share;
+      viewCapital += capital;
+      const barWidth = Math.max(0, Math.min(100, share));
+      const statusCls = m.status === 'Aktiv' ? 'plx-status-active' : 'plx-status-inactive';
+
+      return `
+        <tr>
+          <td class="plx-member-name">${escapeHtml(m.name)}</td>
+          <td>${escapeHtml(m.role)}</td>
+          <td>${formatDate(m.joined)}</td>
+          <td><span class="plx-status-badge ${statusCls}">${escapeHtml(m.status)}</span></td>
+          <td class="plx-share-cell">
+            <div class="plx-share-row">
+              <span>${formatPercent(share)}</span>
+              <div class="plx-share-bar"><div class="plx-share-fill" style="width: ${barWidth}%"></div></div>
+            </div>
+          </td>
+          <td>${formatCurrency(capital)}</td>
+          <td>
+            <div class="plx-actions-cell">
+              <button type="button" class="plx-icon-btn" data-edit="${escapeHtml(m.id)}">Bearbeiten</button>
+              <button type="button" class="plx-icon-btn danger" data-delete="${escapeHtml(m.id)}">Entfernen</button>
+            </div>
+          </td>
+        </tr>
+      `;
+    }).join('');
+
+    document.getElementById('foot-share').textContent = formatPercent(viewShare);
+    document.getElementById('foot-capital').textContent = formatCurrency(viewCapital);
+  }
+
+  function openModal(member = null) {
+    if (member) {
+      modalTitle.textContent = 'Mitglied bearbeiten';
+      document.getElementById('field-id').value = member.id;
+      document.getElementById('field-name').value = member.name;
+      document.getElementById('field-role').value = member.role;
+      document.getElementById('field-status').value = member.status;
+      document.getElementById('field-share').value = member.share;
+      document.getElementById('field-capital').value = member.capital;
+      document.getElementById('field-joined').value = member.joined;
+    } else {
+      modalTitle.textContent = 'Mitglied hinzufügen';
+      memberForm.reset();
+      document.getElementById('field-id').value = '';
+      document.getElementById('field-status').value = 'Aktiv';
+      document.getElementById('field-joined').value = new Date().toISOString().slice(0, 10);
+    }
+    modalBackdrop.classList.add('open');
+    document.getElementById('field-name').focus();
+  }
+
+  function closeModal() {
+    modalBackdrop.classList.remove('open');
+  }
+
+  // Event Listeners
+  searchInput.addEventListener('input', (e) => {
+    searchQuery = e.target.value;
+    renderTable();
+  });
+
+  filterBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      filterBtns.forEach((b) => b.classList.remove('active'));
+      btn.classList.add('active');
+      statusFilter = btn.dataset.statusFilter;
+      renderTable();
+    });
+  });
+
+  sortHeaders.forEach((th) => {
+    th.addEventListener('click', () => {
+      const key = th.dataset.sort;
+      if (sortKey === key) {
+        sortDir = sortDir === 'asc' ? 'desc' : 'asc';
+      } else {
+        sortKey = key;
+        sortDir = key === 'share' || key === 'capital' ? 'desc' : 'asc';
+      }
+      renderTable();
+    });
+  });
+
+  tbody.addEventListener('click', (e) => {
+    const editId = e.target.dataset.edit;
+    const deleteId = e.target.dataset.delete;
+    if (editId) {
+      const found = members.find((m) => m.id === editId);
+      if (found) openModal(found);
+    } else if (deleteId) {
+      const found = members.find((m) => m.id === deleteId);
+      if (found && confirm(`Mitglied "${found.name}" wirklich entfernen?`)) {
+        members = members.filter((m) => m.id !== deleteId);
+        saveMembers();
+        renderTable();
+        notify('Mitglied entfernt');
+      }
+    }
+  });
+
+  document.getElementById('btn-add-member').addEventListener('click', () => openModal());
+  document.getElementById('btn-close-modal').addEventListener('click', closeModal);
+  document.getElementById('btn-cancel-modal').addEventListener('click', closeModal);
+  modalBackdrop.addEventListener('click', (e) => {
+    if (e.target === modalBackdrop) closeModal();
+  });
+
+  memberForm.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const id = document.getElementById('field-id').value;
+    const entry = {
+      id: id || 'm_' + Date.now(),
+      name: document.getElementById('field-name').value.trim(),
+      role: document.getElementById('field-role').value.trim(),
+      status: document.getElementById('field-status').value,
+      share: Number(document.getElementById('field-share').value) || 0,
+      capital: Number(document.getElementById('field-capital').value) || 0,
+      joined: document.getElementById('field-joined').value
+    };
+
+    if (id) {
+      members = members.map((m) => (m.id === id ? entry : m));
+      notify('Mitglied aktualisiert');
+    } else {
+      members.push(entry);
+      notify('Mitglied hinzugefügt');
+    }
+
+    saveMembers();
+    renderTable();
+    closeModal();
+  });
+
+  document.getElementById('btn-export-json').addEventListener('click', () => {
+    const blob = new Blob([JSON.stringify(members, null, 2)], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'polarlogix-mitglieder.json';
+    a.click();
+    URL.revokeObjectURL(url);
+    notify('JSON exportiert');
+  });
+
+  document.getElementById('btn-import-json').addEventListener('click', () => importInput.click());
+
+  importInput.addEventListener('change', (e) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      try {
+        const parsed = JSON.parse(String(reader.result));
+        if (!Array.isArray(parsed)) throw new Error('Ungültiges Format');
+        members = parsed.map((item, idx) => ({
+          id: item.id || `imp_${Date.now()}_${idx}`,
+          name: String(item.name || 'Unbekannt'),
+          role: String(item.role || 'Mitglied'),
+          joined: String(item.joined || ''),
+          status: item.status === 'Inaktiv' ? 'Inaktiv' : 'Aktiv',
+          share: Number(item.share || 0),
+          capital: Number(item.capital || 0)
+        }));
+        saveMembers();
+        renderTable();
+        notify('JSON importiert');
+      } catch {
+        alert('Fehler beim Import: Bitte eine gültige JSON-Datei auswählen.');
+      } finally {
+        importInput.value = '';
+      }
+    };
+    reader.readAsText(file);
+  });
+
+  document.getElementById('btn-reset-data').addEventListener('click', () => {
+    if (confirm('Möchtest du die Tabelle wirklich auf die Beispieldaten zurücksetzen?')) {
+      members = structuredClone(DEFAULT_MEMBERS);
+      saveMembers();
+      renderTable();
+      notify('Beispieldaten wiederhergestellt');
+    }
+  });
+
+  renderTable();
+})();
