@@ -1,10 +1,38 @@
 // Polarlogix Unternehmens-, Kassenbuch- & Beteiligungsübersicht
 
 (() => {
-  const LAST_UPDATED = '30.12.2026, 00:06 Uhr';
+  const LAST_UPDATED = '30.12.2026, 00:52 Uhr';
   const INACTIVE_AFTER_DAYS = 2; // Inaktiv, wenn seit >= 2 Tagen keine neue Einzahlung/Erhöhung erfolgt ist
 
   const EXPENSES = [
+    {
+      date: '2026-12-30',
+      memberId: 'm1',
+      name: 'Wolfsblut Cargo',
+      note: '27 t Zement Baumaterial für Fertigteilwerk 1: 32,00 € je Einheit, der Basispreis',
+      amount: -864.00
+    },
+    {
+      date: '2026-12-30',
+      memberId: 'm1',
+      name: 'Wolfsblut Cargo',
+      note: '10 t Zement Baumaterial für Fertigteilwerk 1: 32,00 € je Einheit, der Basispreis',
+      amount: -320.00
+    },
+    {
+      date: '2026-12-30',
+      memberId: 'm1',
+      name: 'Wolfsblut Cargo',
+      note: '10 t Zement Baumaterial für Fertigteilwerk 1: 32,00 € je Einheit, der Basispreis',
+      amount: -320.00
+    },
+    {
+      date: '2026-12-30',
+      memberId: 'm1',
+      name: 'Wolfsblut Cargo',
+      note: '10 t Zement Baumaterial für Fertigteilwerk 1: 32,00 € je Einheit, der Basispreis',
+      amount: -320.00
+    },
     {
       date: '2026-12-30',
       memberId: 'm1',
