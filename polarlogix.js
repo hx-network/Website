@@ -1,6 +1,7 @@
 // Polarlogix Unternehmens-, Kassenbuch- & Beteiligungsübersicht
 
 (() => {
+  const LAST_UPDATED = '29.12.2026, 23:33 Uhr';
   const INACTIVE_AFTER_DAYS = 2; // Inaktiv, wenn seit >= 2 Tagen keine neue Einzahlung/Erhöhung erfolgt ist
 
   const MEMBERS = [
@@ -462,6 +463,9 @@
     URL.revokeObjectURL(url);
     notify('JSON exportiert');
   });
+
+  const lastUpdatedEl = document.getElementById('plx-last-updated');
+  if (lastUpdatedEl) lastUpdatedEl.textContent = LAST_UPDATED;
 
   renderTable();
 })();

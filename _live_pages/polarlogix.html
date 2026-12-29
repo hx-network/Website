@@ -7,6 +7,24 @@
   <link rel="icon" type="image/png" href="assets/hx-logo.png" />
   <link rel="stylesheet" href="styles.css?v=6" />
   <style>
+    .plx-info-notice {
+      margin-top: 16px;
+      display: inline-flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 14px;
+      border-radius: var(--radius-sm);
+      background: rgba(245, 158, 11, 0.08);
+      border: 1px solid rgba(245, 158, 11, 0.25);
+      color: var(--text-muted);
+      font-size: 0.86rem;
+    }
+
+    .plx-info-notice strong {
+      color: #fbbf24;
+    }
+
     .plx-wide-container {
       max-width: 1360px;
     }
@@ -387,9 +405,13 @@
         </div>
         <h1>Polarlogix Unternehmen</h1>
         <p>
-          Übersicht aller Gesellschafter, Teammitglieder und deren aktueller Unternehmensbeteiligung sowie Kapitaleinlagen im Spiel <strong>Polarlogix</strong>.
-          Änderungen werden lokal im Browser gespeichert und können jederzeit als JSON exportiert oder importiert werden.
+          Übersicht aller Gesellschafter, Teammitglieder und deren aktueller Unternehmensbeteiligung sowie Kassenbuch-Einlagen im Spiel <strong>Polarlogix</strong>.
         </p>
+        <div class="plx-info-notice" role="note">
+          <span><strong>Letzte Aktualisierung:</strong> <span id="plx-last-updated">–</span></span>
+          <span>•</span>
+          <span>Hinweis: Die Daten werden manuell gepflegt und entsprechen möglicherweise nicht dem aktuellen Live-Stand im Spiel.</span>
+        </div>
       </div>
     </section>
 
@@ -563,6 +585,6 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
   <script src="script.js?v=2"></script>
-  <script src="polarlogix.js?v=4"></script>
+  <script src="polarlogix.js?v=5"></script>
 </body>
 </html>
