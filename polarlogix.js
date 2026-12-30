@@ -1,7 +1,7 @@
 // Polarlogix Unternehmens-, Kassenbuch- & Beteiligungsübersicht
 
 (() => {
-  const LAST_UPDATED = '30.12.2026, 21:30 Uhr';
+  const LAST_UPDATED = '31.12.2026, 00:51 Uhr';
   const INACTIVE_AFTER_DAYS = 2; // Inaktiv, wenn seit >= 2 Tagen keine neue Einzahlung/Erhöhung erfolgt ist
 
   const EXPENSES = [
@@ -178,10 +178,11 @@
       role: 'Gründer',
       level: 18,
       joined: '2026-12-13',
-      lastDeposit: '2026-12-30',
+      lastDeposit: '2026-12-31',
       taxRate: 10,
-      capital: 124029.96,
+      capital: 140405.13,
       deposits: [
+        { date: '2026-12-31', note: '10 % vom Gewinn am 30.12.2026', amount: 16375.17 },
         { date: '2026-12-30', note: '10 % vom Gewinn am 29.12.2026', amount: 16392.04 },
         { date: '2026-12-29', note: '10 % vom Gewinn am 28.12.2026', amount: 15856.42 },
         { date: '2026-12-28', note: '10 % vom Gewinn am 27.12.2026', amount: 9768.37 },
@@ -204,10 +205,11 @@
       role: 'Mitglied',
       level: 18,
       joined: '2026-12-19',
-      lastDeposit: '2026-12-30',
+      lastDeposit: '2026-12-31',
       taxRate: 10,
-      capital: 112544.86,
+      capital: 127736.55,
       deposits: [
+        { date: '2026-12-31', note: '10 % vom Gewinn am 30.12.2026', amount: 15191.69 },
         { date: '2026-12-30', note: '10 % vom Gewinn am 29.12.2026', amount: 23862.46 },
         { date: '2026-12-29', note: '10 % vom Gewinn am 28.12.2026', amount: 20347.65 },
         { date: '2026-12-28', note: '10 % vom Gewinn am 27.12.2026', amount: 13664.32 },
@@ -226,10 +228,11 @@
       role: 'Mitglied',
       level: 13,
       joined: '2026-12-19',
-      lastDeposit: '2026-12-30',
+      lastDeposit: '2026-12-31',
       taxRate: 10,
-      capital: 23793.46,
+      capital: 26774.30,
       deposits: [
+        { date: '2026-12-31', note: '10 % vom Gewinn am 30.12.2026', amount: 2980.84 },
         { date: '2026-12-30', note: '10 % vom Gewinn am 29.12.2026', amount: 2635.25 },
         { date: '2026-12-29', note: '10 % vom Gewinn am 28.12.2026', amount: 4478.07 },
         { date: '2026-12-28', note: '10 % vom Gewinn am 27.12.2026', amount: 2201.40 },
@@ -248,10 +251,11 @@
       role: 'Mitglied',
       level: 12,
       joined: '2026-12-25',
-      lastDeposit: '2026-12-30',
+      lastDeposit: '2026-12-31',
       taxRate: 3,
-      capital: 3556.49,
+      capital: 4837.43,
       deposits: [
+        { date: '2026-12-31', note: '3 % vom Gewinn am 30.12.2026', amount: 1280.94 },
         { date: '2026-12-30', note: '3 % vom Gewinn am 29.12.2026', amount: 851.75 },
         { date: '2026-12-29', note: '3 % vom Gewinn am 28.12.2026', amount: 540.56 },
         { date: '2026-12-28', note: '3 % vom Gewinn am 27.12.2026', amount: 1068.05 },
@@ -264,10 +268,11 @@
       role: 'Mitglied',
       level: 8,
       joined: '2026-12-27',
-      lastDeposit: '2026-12-30',
+      lastDeposit: '2026-12-31',
       taxRate: 5,
-      capital: 868.08,
+      capital: 1091.14,
       deposits: [
+        { date: '2026-12-31', note: '5 % vom Gewinn am 30.12.2026', amount: 223.06 },
         { date: '2026-12-30', note: '5 % vom Gewinn am 29.12.2026', amount: 505.40 },
         { date: '2026-12-29', note: '5 % vom Gewinn am 28.12.2026', amount: 362.68 }
       ]
@@ -293,10 +298,11 @@
       role: 'Mitglied',
       level: 10,
       joined: '2026-12-26',
-      lastDeposit: '2026-12-30',
+      lastDeposit: '2026-12-31',
       taxRate: 1,
-      capital: 379.16,
+      capital: 499.22,
       deposits: [
+        { date: '2026-12-31', note: '1 % vom Gewinn am 30.12.2026', amount: 120.06 },
         { date: '2026-12-30', note: '1 % vom Gewinn am 29.12.2026', amount: 87.02 },
         { date: '2026-12-29', note: '1 % vom Gewinn am 28.12.2026', amount: 125.05 },
         { date: '2026-12-28', note: '1 % vom Gewinn am 27.12.2026', amount: 167.09 }
@@ -308,10 +314,11 @@
       role: 'Mitglied',
       level: 7,
       joined: '2026-12-22',
-      lastDeposit: '2026-12-30',
+      lastDeposit: '2026-12-31',
       taxRate: 2,
-      capital: 249.95,
+      capital: 311.39,
       deposits: [
+        { date: '2026-12-31', note: '2 % vom Gewinn am 30.12.2026', amount: 61.44 },
         { date: '2026-12-30', note: '2 % vom Gewinn am 29.12.2026', amount: 34.30 },
         { date: '2026-12-29', note: '2 % vom Gewinn am 28.12.2026', amount: 18.69 },
         { date: '2026-12-28', note: '2 % vom Gewinn am 27.12.2026', amount: 10.18 },
