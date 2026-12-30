@@ -1,7 +1,7 @@
 // Polarlogix Unternehmens-, Kassenbuch- & Beteiligungsübersicht
 
 (() => {
-  const LAST_UPDATED = '31.12.2026, 00:51 Uhr';
+  const LAST_UPDATED = '31.12.2026, 00:53 Uhr';
   const INACTIVE_AFTER_DAYS = 2; // Inaktiv, wenn seit >= 2 Tagen keine neue Einzahlung/Erhöhung erfolgt ist
 
   const EXPENSES = [
@@ -249,7 +249,7 @@
       id: 'm4',
       name: 'Dortmund eSports e. V.',
       role: 'Mitglied',
-      level: 12,
+      level: 13,
       joined: '2026-12-25',
       lastDeposit: '2026-12-31',
       taxRate: 3,
@@ -266,7 +266,7 @@
       id: 'm5',
       name: 'HuRRiCaNe Solution',
       role: 'Mitglied',
-      level: 8,
+      level: 9,
       joined: '2026-12-27',
       lastDeposit: '2026-12-31',
       taxRate: 5,
@@ -312,7 +312,7 @@
       id: 'm8',
       name: 'MagicLogistik',
       role: 'Mitglied',
-      level: 7,
+      level: 8,
       joined: '2026-12-22',
       lastDeposit: '2026-12-31',
       taxRate: 2,
