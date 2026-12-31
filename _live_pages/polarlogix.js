@@ -1,7 +1,7 @@
 // Polarlogix Unternehmens-, Kassenbuch- & Beteiligungsübersicht
 
 (() => {
-  const LAST_UPDATED = '31.12.2026, 22:58 Uhr';
+  const LAST_UPDATED = '31.12.2026, 23:04 Uhr';
   const INACTIVE_AFTER_DAYS = 2; // Inaktiv, wenn seit >= 2 Tagen keine neue Einzahlung/Erhöhung erfolgt ist
 
   const EXPENSES = [
@@ -182,7 +182,7 @@
       id: 'm2',
       name: 'DC Henker',
       role: 'Mitglied',
-      level: 18,
+      level: 19,
       joined: '2026-12-19',
       lastDeposit: '2026-12-31',
       taxRate: 10,
@@ -205,7 +205,7 @@
       id: 'm3',
       name: 'Trans Industries',
       role: 'Mitglied',
-      level: 13,
+      level: 14,
       joined: '2026-12-19',
       lastDeposit: '2026-12-31',
       taxRate: 10,
@@ -275,7 +275,7 @@
       id: 'm7',
       name: 'Chaos Transporte',
       role: 'Mitglied',
-      level: 10,
+      level: 11,
       joined: '2026-12-26',
       lastDeposit: '2026-12-31',
       taxRate: 1,
@@ -305,6 +305,17 @@
         { date: '2026-12-25', note: '2 % vom Gewinn am 24.12.2026', amount: 12.65 },
         { date: '2026-12-24', note: '2 % vom Gewinn am 23.12.2026', amount: 57.73 }
       ]
+    },
+    {
+      id: 'm9',
+      name: 'Wittig Export',
+      role: 'Mitglied',
+      level: 9,
+      joined: '2026-12-31',
+      lastDeposit: '2026-12-31',
+      taxRate: 0,
+      capital: 0,
+      deposits: []
     }
   ];
 
@@ -380,7 +391,9 @@
   }
 
   function computeStatus(member) {
-    if (Number(member.capital || 0) <= 0) return 'Inaktiv';
+    if (Number(member.capital || 0) <= 0) {
+      return daysSince(member.joined) < INACTIVE_AFTER_DAYS ? 'Aktiv' : 'Inaktiv';
+    }
     const diff = daysSince(member.lastDeposit || member.joined);
     return diff >= INACTIVE_AFTER_DAYS ? 'Inaktiv' : 'Aktiv';
   }
