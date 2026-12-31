@@ -195,6 +195,115 @@
       overflow-y: visible;
     }
 
+    .plx-insights-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+      gap: 20px;
+      margin-top: 28px;
+    }
+
+    .plx-chart-list {
+      display: grid;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .plx-chart-row {
+      display: grid;
+      grid-template-columns: 78px 1fr 110px;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.84rem;
+    }
+
+    .plx-chart-date {
+      color: var(--text-muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .plx-chart-bars {
+      display: grid;
+      gap: 4px;
+    }
+
+    .plx-bar-track {
+      height: 7px;
+      background: rgba(255, 255, 255, 0.06);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .plx-bar-in {
+      height: 100%;
+      background: #10b981;
+      border-radius: 999px;
+    }
+
+    .plx-bar-out {
+      height: 100%;
+      background: #f87171;
+      border-radius: 999px;
+    }
+
+    .plx-chart-vals {
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+      font-size: 0.8rem;
+      line-height: 1.25;
+    }
+
+    .plx-proj-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .plx-proj-box {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 12px 14px;
+    }
+
+    .plx-proj-box-label {
+      font-size: 0.76rem;
+      color: var(--text-dim);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .plx-proj-box-val {
+      font-family: 'Space Grotesk', system-ui, sans-serif;
+      font-size: 1.15rem;
+      font-weight: 700;
+      margin-top: 3px;
+    }
+
+    .plx-proj-list {
+      margin-top: 14px;
+      display: grid;
+      gap: 8px;
+      font-size: 0.86rem;
+    }
+
+    .plx-proj-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .plx-kb-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 12px;
+      font-size: 0.84rem;
+      color: var(--text-muted);
+    }
+
     .plx-status-badge {
       display: inline-flex;
       align-items: center;
@@ -501,16 +610,49 @@
           </div>
         </div>
 
+        <!-- Insights: Tagesverlauf & Projekt-Auswertung -->
+        <div class="plx-insights-grid">
+          <div class="card">
+            <div class="plx-section-head" style="margin-bottom: 6px;">
+              <div>
+                <h2 style="font-size: 1.25rem; margin-bottom: 4px;">Tagesverlauf (Einnahmen vs. Ausgaben)</h2>
+                <p style="font-size: 0.84rem; color: var(--text-muted);">
+                  <span style="color: #34d399;">● Einzahlungen</span> &nbsp;•&nbsp; <span style="color: #f87171;">● Ausgaben</span>
+                </p>
+              </div>
+            </div>
+            <div class="plx-chart-list" id="plx-daily-chart"></div>
+          </div>
+
+          <div class="card">
+            <div class="plx-section-head" style="margin-bottom: 6px;">
+              <div>
+                <h2 style="font-size: 1.25rem; margin-bottom: 4px;">Projekt: Fertigteilwerk 1</h2>
+                <p style="font-size: 0.84rem; color: var(--text-muted);" id="plx-proj-sub">
+                  Auswertung aller Bau- &amp; Materialkosten
+                </p>
+              </div>
+            </div>
+            <div class="plx-proj-grid" id="plx-proj-materials"></div>
+            <div class="plx-proj-list" id="plx-proj-firms"></div>
+          </div>
+        </div>
+
         <!-- Speditions-Kassenbuch -->
         <div class="card" style="margin-top: 28px;">
           <div class="plx-section-head">
             <div>
               <h2 style="font-size: 1.35rem; margin-bottom: 4px;">Speditions-Kassenbuch</h2>
               <p style="font-size: 0.88rem; color: var(--text-muted);">
-                Alle täglichen 0-Uhr-Einzahlungen der gesamten Spedition (<span id="kb-count">0</span> Buchungen • Summe: <strong id="kb-total" style="color: var(--text);">0,00 €</strong>).
+                Alle täglichen 0-Uhr-Einzahlungen &amp; Projekt-Ausgaben (<span id="kb-count">0</span> Buchungen • Summe: <strong id="kb-total" style="color: var(--text);">0,00 €</strong>).
               </p>
             </div>
             <div style="display: flex; flex-wrap: wrap; gap: 10px;">
+              <select id="kb-type-filter" class="plx-select" aria-label="Kassenbuch nach Typ filtern">
+                <option value="all">Alle Buchungen</option>
+                <option value="in">Nur Einzahlungen (+)</option>
+                <option value="out">Nur Ausgaben (-)</option>
+              </select>
               <select id="kb-date-filter" class="plx-select" aria-label="Kassenbuch nach Tag filtern">
                 <option value="all">Alle Tage anzeigen</option>
               </select>
@@ -531,6 +673,10 @@
               </thead>
               <tbody id="plx-kb-body"></tbody>
             </table>
+          </div>
+          <div class="plx-kb-footer" id="plx-kb-footer" hidden>
+            <span id="plx-kb-showing"></span>
+            <button type="button" class="btn btn-secondary btn-sm" id="btn-kb-show-all">Alle anzeigen</button>
           </div>
         </div>
       </div>
@@ -606,6 +752,6 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
   <script src="script.js?v=2"></script>
-  <script src="polarlogix.js?v=8"></script>
+  <script src="polarlogix.js?v=9"></script>
 </body>
 </html>

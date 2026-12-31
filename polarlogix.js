@@ -1,7 +1,7 @@
 // Polarlogix Unternehmens-, Kassenbuch- & Beteiligungsübersicht
 
 (() => {
-  const LAST_UPDATED = '31.12.2026, 01:44 Uhr';
+  const LAST_UPDATED = '31.12.2026, 22:58 Uhr';
   const INACTIVE_AFTER_DAYS = 2; // Inaktiv, wenn seit >= 2 Tagen keine neue Einzahlung/Erhöhung erfolgt ist
 
   const EXPENSES = [
@@ -314,6 +314,8 @@
   let sortDir = 'desc';
   let kbFilterMemberId = 'all';
   let kbFilterDate = 'all';
+  let kbFilterType = 'all';
+  let kbShowAll = false;
   let kbSortKey = 'date';
   let kbSortDir = 'desc';
 
@@ -322,6 +324,10 @@
   const kbWrap = document.getElementById('plx-kb-wrap');
   const kbFilterSelect = document.getElementById('kb-member-filter');
   const kbDateSelect = document.getElementById('kb-date-filter');
+  const kbTypeSelect = document.getElementById('kb-type-filter');
+  const kbFooter = document.getElementById('plx-kb-footer');
+  const kbShowing = document.getElementById('plx-kb-showing');
+  const kbShowAllBtn = document.getElementById('btn-kb-show-all');
   const kbSortHeaders = document.querySelectorAll('#plx-kb-table th.sortable');
   const searchInput = document.getElementById('plx-search');
   const filterBtns = document.querySelectorAll('[data-status-filter]');
@@ -461,9 +467,105 @@
     });
   }
 
+  function renderDailyChart() {
+    const container = document.getElementById('plx-daily-chart');
+    if (!container) return;
+
+    const byDate = {};
+    MEMBERS.forEach((m) => {
+      (m.deposits || []).forEach((d) => {
+        if (!byDate[d.date]) byDate[d.date] = { inSum: 0, outSum: 0 };
+        byDate[d.date].inSum += Number(d.amount || 0);
+      });
+    });
+    EXPENSES.forEach((ex) => {
+      if (!byDate[ex.date]) byDate[ex.date] = { inSum: 0, outSum: 0 };
+      byDate[ex.date].outSum += Math.abs(Number(ex.amount || 0));
+    });
+
+    const days = Object.keys(byDate).sort((a, b) => (a < b ? 1 : a > b ? -1 : 0));
+    const maxVal = Math.max(1, ...days.map((d) => Math.max(byDate[d].inSum, byDate[d].outSum)));
+
+    container.innerHTML = days.map((d) => {
+      const { inSum, outSum } = byDate[d];
+      const inW = inSum > 0 ? Math.max(2, (inSum / maxVal) * 100) : 0;
+      const outW = outSum > 0 ? Math.max(2, (outSum / maxVal) * 100) : 0;
+      return `
+        <div class="plx-chart-row" title="${formatDate(d)}: +${formatCurrency(inSum)} / -${formatCurrency(outSum)}">
+          <span class="plx-chart-date">${formatDate(d)}</span>
+          <div class="plx-chart-bars">
+            <div class="plx-bar-track"><div class="plx-bar-in" style="width: ${inW}%"></div></div>
+            ${outSum > 0 ? `<div class="plx-bar-track"><div class="plx-bar-out" style="width: ${outW}%"></div></div>` : ''}
+          </div>
+          <div class="plx-chart-vals">
+            <div style="color: #34d399;">+${formatCurrency(inSum)}</div>
+            ${outSum > 0 ? `<div style="color: #f87171;">-${formatCurrency(outSum)}</div>` : ''}
+          </div>
+        </div>
+      `;
+    }).join('');
+  }
+
+  function renderProjectStats() {
+    const matEl = document.getElementById('plx-proj-materials');
+    const firmsEl = document.getElementById('plx-proj-firms');
+    const subEl = document.getElementById('plx-proj-sub');
+    if (!matEl || !firmsEl) return;
+
+    const mats = { Beton: { tons: 0, sum: 0 }, Zement: { tons: 0, sum: 0 }, Kies: { tons: 0, sum: 0 }, Schnittholz: { tons: 0, sum: 0 } };
+    const firms = {};
+    let buildingSum = 0;
+    let totalAll = 0;
+    let deliveryCount = 0;
+
+    EXPENSES.forEach((ex) => {
+      const absAmt = Math.abs(Number(ex.amount || 0));
+      totalAll += absAmt;
+      const note = ex.note || '';
+      if (note.startsWith('Gebäude für Fertigteilwerk 1')) {
+        buildingSum += absAmt;
+        return;
+      }
+      deliveryCount += 1;
+      const m = note.match(/^(\d+)\s*t\s+(Beton|Zement|Kies|Schnittholz)/i);
+      if (m) {
+        const tons = Number(m[1]);
+        const key = m[2][0].toUpperCase() + m[2].slice(1).toLowerCase();
+        if (mats[key]) {
+          mats[key].tons += tons;
+          mats[key].sum += absAmt;
+        }
+      }
+      if (!firms[ex.name]) firms[ex.name] = { count: 0, sum: 0 };
+      firms[ex.name].count += 1;
+      firms[ex.name].sum += absAmt;
+    });
+
+    if (subEl) {
+      subEl.textContent = `Gesamtkosten: ${formatCurrency(totalAll)} (${formatCurrency(buildingSum)} Gebäude • ${deliveryCount} Lieferungen)`;
+    }
+
+    matEl.innerHTML = Object.entries(mats).map(([name, data]) => `
+      <div class="plx-proj-box">
+        <div class="plx-proj-box-label">${escapeHtml(name)} (${data.tons} t)</div>
+        <div class="plx-proj-box-val">${formatCurrency(data.sum)}</div>
+      </div>
+    `).join('');
+
+    firmsEl.innerHTML = Object.entries(firms)
+      .sort((a, b) => b[1].sum - a[1].sum)
+      .map(([name, data]) => `
+        <div class="plx-proj-item">
+          <span><strong>${escapeHtml(name)}</strong> <span style="color: var(--text-muted);">(${data.count} Lieferungen)</span></span>
+          <span style="font-variant-numeric: tabular-nums;">${formatCurrency(data.sum)}</span>
+        </div>
+      `).join('');
+  }
+
   function renderKassenbuch() {
+    const isFiltered = kbFilterDate !== 'all' || kbFilterMemberId !== 'all' || kbFilterType !== 'all';
     if (kbWrap) {
-      kbWrap.classList.toggle('is-expanded', kbFilterDate !== 'all' || kbFilterMemberId !== 'all');
+      kbWrap.classList.toggle('is-expanded', isFiltered || kbShowAll);
     }
 
     const prevMember = kbFilterSelect.value || 'all';
@@ -496,18 +598,22 @@
     });
 
     const entries = [];
-    MEMBERS.forEach((m) => {
-      if (kbFilterMemberId !== 'all' && m.id !== kbFilterMemberId) return;
-      (m.deposits || []).forEach((d) => {
-        if (kbFilterDate !== 'all' && d.date !== kbFilterDate) return;
-        entries.push({ memberId: m.id, name: m.name, date: d.date, note: d.note, amount: Number(d.amount || 0) });
+    if (kbFilterType !== 'out') {
+      MEMBERS.forEach((m) => {
+        if (kbFilterMemberId !== 'all' && m.id !== kbFilterMemberId) return;
+        (m.deposits || []).forEach((d) => {
+          if (kbFilterDate !== 'all' && d.date !== kbFilterDate) return;
+          entries.push({ memberId: m.id, name: m.name, date: d.date, note: d.note, amount: Number(d.amount || 0) });
+        });
       });
-    });
-    EXPENSES.forEach((ex) => {
-      if (kbFilterMemberId !== 'all' && ex.memberId !== kbFilterMemberId) return;
-      if (kbFilterDate !== 'all' && ex.date !== kbFilterDate) return;
-      entries.push({ memberId: ex.memberId, name: ex.name, date: ex.date, note: ex.note, amount: Number(ex.amount || 0) });
-    });
+    }
+    if (kbFilterType !== 'in') {
+      EXPENSES.forEach((ex) => {
+        if (kbFilterMemberId !== 'all' && ex.memberId !== kbFilterMemberId) return;
+        if (kbFilterDate !== 'all' && ex.date !== kbFilterDate) return;
+        entries.push({ memberId: ex.memberId, name: ex.name, date: ex.date, note: ex.note, amount: Number(ex.amount || 0) });
+      });
+    }
 
     entries.sort((a, b) => {
       if (kbSortKey === 'amount') {
@@ -531,10 +637,24 @@
 
     if (entries.length === 0) {
       kbBody.innerHTML = '<tr><td colspan="4" class="plx-empty">Keine Kassenbuch-Buchungen vorhanden.</td></tr>';
+      if (kbFooter) kbFooter.hidden = true;
       return;
     }
 
-    kbBody.innerHTML = entries.map((e) => {
+    const limit = (!isFiltered && !kbShowAll) ? 30 : entries.length;
+    const visible = entries.slice(0, limit);
+
+    if (kbFooter && kbShowing && kbShowAllBtn) {
+      if (!isFiltered && entries.length > 30) {
+        kbFooter.hidden = false;
+        kbShowing.textContent = `Zeige ${visible.length} von ${entries.length} Buchungen`;
+        kbShowAllBtn.textContent = kbShowAll ? 'Nur letzte 30 anzeigen' : `Alle ${entries.length} Buchungen anzeigen`;
+      } else {
+        kbFooter.hidden = true;
+      }
+    }
+
+    kbBody.innerHTML = visible.map((e) => {
       const cls = e.amount < 0 ? 'plx-amount-neg' : 'plx-amount-pos';
       const prefix = e.amount >= 0 ? '+' : '';
       return `
@@ -551,6 +671,8 @@
   function renderTable() {
     updateStats();
     updateSortIndicators();
+    renderDailyChart();
+    renderProjectStats();
     renderKassenbuch();
 
     const rows = getFilteredAndSorted();
@@ -643,6 +765,20 @@
     kbFilterDate = e.target.value;
     renderKassenbuch();
   });
+
+  if (kbTypeSelect) {
+    kbTypeSelect.addEventListener('change', (e) => {
+      kbFilterType = e.target.value;
+      renderKassenbuch();
+    });
+  }
+
+  if (kbShowAllBtn) {
+    kbShowAllBtn.addEventListener('click', () => {
+      kbShowAll = !kbShowAll;
+      renderKassenbuch();
+    });
+  }
 
   kbSortHeaders.forEach((th) => {
     th.addEventListener('click', () => {
