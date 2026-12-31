@@ -1,10 +1,12 @@
 // Polarlogix Unternehmens-, Kassenbuch- & Beteiligungsübersicht
 
 (() => {
-  const LAST_UPDATED = '31.12.2026, 00:53 Uhr';
+  const LAST_UPDATED = '31.12.2026, 01:34 Uhr';
   const INACTIVE_AFTER_DAYS = 2; // Inaktiv, wenn seit >= 2 Tagen keine neue Einzahlung/Erhöhung erfolgt ist
 
   const EXPENSES = [
+    { date: '2026-12-31', memberId: 'm2', name: 'DC Henker', note: '10 t Kies Baumaterial für Fertigteilwerk 1: 12,00 € je Einheit, der Basispreis', amount: -120.00 },
+    { date: '2026-12-31', memberId: 'm2', name: 'DC Henker', note: '10 t Kies Baumaterial für Fertigteilwerk 1: 12,00 € je Einheit, der Basispreis', amount: -120.00 },
     { date: '2026-12-30', memberId: 'm1', name: 'Wolfsblut Cargo', note: '27 t Beton Baumaterial für Fertigteilwerk 1: 25,00 € je Einheit, der Basispreis', amount: -675.00 },
     { date: '2026-12-30', memberId: 'm1', name: 'Wolfsblut Cargo', note: '27 t Zement Baumaterial für Fertigteilwerk 1: 32,00 € je Einheit, der Basispreis', amount: -864.00 },
     { date: '2026-12-30', memberId: 'm1', name: 'Wolfsblut Cargo', note: '27 t Zement Baumaterial für Fertigteilwerk 1: 32,00 € je Einheit, der Basispreis', amount: -864.00 },
