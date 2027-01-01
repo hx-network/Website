@@ -1,7 +1,7 @@
 // Polarlogix Unternehmens-, Kassenbuch- & Beteiligungsübersicht
 
 (() => {
-  const LAST_UPDATED = '31.12.2026, 23:04 Uhr';
+  const LAST_UPDATED = '01.01.2027, 19:41 Uhr';
   const INACTIVE_AFTER_DAYS = 2; // Inaktiv, wenn seit >= 2 Tagen keine neue Einzahlung/Erhöhung erfolgt ist
 
   const EXPENSES = [
@@ -155,12 +155,13 @@
       id: 'm1',
       name: 'Wolfsblut Cargo',
       role: 'Gründer',
-      level: 18,
+      level: 19,
       joined: '2026-12-13',
-      lastDeposit: '2026-12-31',
+      lastDeposit: '2027-01-01',
       taxRate: 10,
-      capital: 140405.13,
+      capital: 159740.84,
       deposits: [
+        { date: '2027-01-01', note: '10 % vom Gewinn am 31.12.2026', amount: 19335.71 },
         { date: '2026-12-31', note: '10 % vom Gewinn am 30.12.2026', amount: 16375.17 },
         { date: '2026-12-30', note: '10 % vom Gewinn am 29.12.2026', amount: 16392.04 },
         { date: '2026-12-29', note: '10 % vom Gewinn am 28.12.2026', amount: 15856.42 },
@@ -184,10 +185,11 @@
       role: 'Mitglied',
       level: 19,
       joined: '2026-12-19',
-      lastDeposit: '2026-12-31',
+      lastDeposit: '2027-01-01',
       taxRate: 10,
-      capital: 127736.55,
+      capital: 139847.51,
       deposits: [
+        { date: '2027-01-01', note: '10 % vom Gewinn am 31.12.2026', amount: 12110.96 },
         { date: '2026-12-31', note: '10 % vom Gewinn am 30.12.2026', amount: 15191.69 },
         { date: '2026-12-30', note: '10 % vom Gewinn am 29.12.2026', amount: 23862.46 },
         { date: '2026-12-29', note: '10 % vom Gewinn am 28.12.2026', amount: 20347.65 },
@@ -207,10 +209,11 @@
       role: 'Mitglied',
       level: 14,
       joined: '2026-12-19',
-      lastDeposit: '2026-12-31',
+      lastDeposit: '2027-01-01',
       taxRate: 10,
-      capital: 26774.30,
+      capital: 30664.34,
       deposits: [
+        { date: '2027-01-01', note: '10 % vom Gewinn am 31.12.2026', amount: 3890.04 },
         { date: '2026-12-31', note: '10 % vom Gewinn am 30.12.2026', amount: 2980.84 },
         { date: '2026-12-30', note: '10 % vom Gewinn am 29.12.2026', amount: 2635.25 },
         { date: '2026-12-29', note: '10 % vom Gewinn am 28.12.2026', amount: 4478.07 },
@@ -228,12 +231,13 @@
       id: 'm4',
       name: 'Dortmund eSports e. V.',
       role: 'Mitglied',
-      level: 13,
+      level: 14,
       joined: '2026-12-25',
-      lastDeposit: '2026-12-31',
+      lastDeposit: '2027-01-01',
       taxRate: 3,
-      capital: 4837.43,
+      capital: 6347.41,
       deposits: [
+        { date: '2027-01-01', note: '3 % vom Gewinn am 31.12.2026', amount: 1509.98 },
         { date: '2026-12-31', note: '3 % vom Gewinn am 30.12.2026', amount: 1280.94 },
         { date: '2026-12-30', note: '3 % vom Gewinn am 29.12.2026', amount: 851.75 },
         { date: '2026-12-29', note: '3 % vom Gewinn am 28.12.2026', amount: 540.56 },
@@ -247,10 +251,11 @@
       role: 'Mitglied',
       level: 9,
       joined: '2026-12-27',
-      lastDeposit: '2026-12-31',
+      lastDeposit: '2027-01-01',
       taxRate: 5,
-      capital: 1091.14,
+      capital: 1246.20,
       deposits: [
+        { date: '2027-01-01', note: '5 % vom Gewinn am 31.12.2026', amount: 155.06 },
         { date: '2026-12-31', note: '5 % vom Gewinn am 30.12.2026', amount: 223.06 },
         { date: '2026-12-30', note: '5 % vom Gewinn am 29.12.2026', amount: 505.40 },
         { date: '2026-12-29', note: '5 % vom Gewinn am 28.12.2026', amount: 362.68 }
@@ -277,10 +282,11 @@
       role: 'Mitglied',
       level: 11,
       joined: '2026-12-26',
-      lastDeposit: '2026-12-31',
+      lastDeposit: '2027-01-01',
       taxRate: 1,
-      capital: 499.22,
+      capital: 754.26,
       deposits: [
+        { date: '2027-01-01', note: '1 % vom Gewinn am 31.12.2026', amount: 255.04 },
         { date: '2026-12-31', note: '1 % vom Gewinn am 30.12.2026', amount: 120.06 },
         { date: '2026-12-30', note: '1 % vom Gewinn am 29.12.2026', amount: 87.02 },
         { date: '2026-12-29', note: '1 % vom Gewinn am 28.12.2026', amount: 125.05 },
@@ -310,7 +316,7 @@
       id: 'm9',
       name: 'Wittig Export',
       role: 'Mitglied',
-      level: 9,
+      level: 11,
       joined: '2026-12-31',
       lastDeposit: '2026-12-31',
       taxRate: 0,
