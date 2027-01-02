@@ -1,7 +1,7 @@
 // Polarlogix Unternehmens-, Kassenbuch- & Beteiligungsübersicht
 
 (() => {
-  const LAST_UPDATED = '01.01.2027, 19:41 Uhr';
+  const LAST_UPDATED = '02.01.2027, 02:49 Uhr';
   const INACTIVE_AFTER_DAYS = 2; // Inaktiv, wenn seit >= 2 Tagen keine neue Einzahlung/Erhöhung erfolgt ist
 
   const EXPENSES = [
@@ -157,10 +157,11 @@
       role: 'Gründer',
       level: 19,
       joined: '2026-12-13',
-      lastDeposit: '2027-01-01',
+      lastDeposit: '2027-01-02',
       taxRate: 10,
-      capital: 159740.84,
+      capital: 172721.58,
       deposits: [
+        { date: '2027-01-02', note: '10 % vom Gewinn am 01.01.2027', amount: 12980.74 },
         { date: '2027-01-01', note: '10 % vom Gewinn am 31.12.2026', amount: 19335.71 },
         { date: '2026-12-31', note: '10 % vom Gewinn am 30.12.2026', amount: 16375.17 },
         { date: '2026-12-30', note: '10 % vom Gewinn am 29.12.2026', amount: 16392.04 },
@@ -185,10 +186,11 @@
       role: 'Mitglied',
       level: 19,
       joined: '2026-12-19',
-      lastDeposit: '2027-01-01',
+      lastDeposit: '2027-01-02',
       taxRate: 10,
-      capital: 139847.51,
+      capital: 169293.16,
       deposits: [
+        { date: '2027-01-02', note: '10 % vom Gewinn am 01.01.2027', amount: 29445.65 },
         { date: '2027-01-01', note: '10 % vom Gewinn am 31.12.2026', amount: 12110.96 },
         { date: '2026-12-31', note: '10 % vom Gewinn am 30.12.2026', amount: 15191.69 },
         { date: '2026-12-30', note: '10 % vom Gewinn am 29.12.2026', amount: 23862.46 },
@@ -209,10 +211,11 @@
       role: 'Mitglied',
       level: 14,
       joined: '2026-12-19',
-      lastDeposit: '2027-01-01',
+      lastDeposit: '2027-01-02',
       taxRate: 10,
-      capital: 30664.34,
+      capital: 33895.04,
       deposits: [
+        { date: '2027-01-02', note: '10 % vom Gewinn am 01.01.2027', amount: 3230.70 },
         { date: '2027-01-01', note: '10 % vom Gewinn am 31.12.2026', amount: 3890.04 },
         { date: '2026-12-31', note: '10 % vom Gewinn am 30.12.2026', amount: 2980.84 },
         { date: '2026-12-30', note: '10 % vom Gewinn am 29.12.2026', amount: 2635.25 },
@@ -233,10 +236,11 @@
       role: 'Mitglied',
       level: 14,
       joined: '2026-12-25',
-      lastDeposit: '2027-01-01',
+      lastDeposit: '2027-01-02',
       taxRate: 3,
-      capital: 6347.41,
+      capital: 7125.79,
       deposits: [
+        { date: '2027-01-02', note: '3 % vom Gewinn am 01.01.2027', amount: 778.38 },
         { date: '2027-01-01', note: '3 % vom Gewinn am 31.12.2026', amount: 1509.98 },
         { date: '2026-12-31', note: '3 % vom Gewinn am 30.12.2026', amount: 1280.94 },
         { date: '2026-12-30', note: '3 % vom Gewinn am 29.12.2026', amount: 851.75 },
@@ -251,10 +255,11 @@
       role: 'Mitglied',
       level: 9,
       joined: '2026-12-27',
-      lastDeposit: '2027-01-01',
-      taxRate: 5,
-      capital: 1246.20,
+      lastDeposit: '2027-01-02',
+      taxRate: 10,
+      capital: 1751.61,
       deposits: [
+        { date: '2027-01-02', note: '10 % vom Gewinn am 01.01.2027', amount: 505.41 },
         { date: '2027-01-01', note: '5 % vom Gewinn am 31.12.2026', amount: 155.06 },
         { date: '2026-12-31', note: '5 % vom Gewinn am 30.12.2026', amount: 223.06 },
         { date: '2026-12-30', note: '5 % vom Gewinn am 29.12.2026', amount: 505.40 },
@@ -280,12 +285,13 @@
       id: 'm7',
       name: 'Chaos Transporte',
       role: 'Mitglied',
-      level: 11,
+      level: 12,
       joined: '2026-12-26',
-      lastDeposit: '2027-01-01',
+      lastDeposit: '2027-01-02',
       taxRate: 1,
-      capital: 754.26,
+      capital: 1108.25,
       deposits: [
+        { date: '2027-01-02', note: '1 % vom Gewinn am 01.01.2027', amount: 353.99 },
         { date: '2027-01-01', note: '1 % vom Gewinn am 31.12.2026', amount: 255.04 },
         { date: '2026-12-31', note: '1 % vom Gewinn am 30.12.2026', amount: 120.06 },
         { date: '2026-12-30', note: '1 % vom Gewinn am 29.12.2026', amount: 87.02 },
@@ -299,10 +305,11 @@
       role: 'Mitglied',
       level: 8,
       joined: '2026-12-22',
-      lastDeposit: '2026-12-31',
+      lastDeposit: '2027-01-02',
       taxRate: 2,
-      capital: 311.39,
+      capital: 358.73,
       deposits: [
+        { date: '2027-01-02', note: '2 % vom Gewinn am 01.01.2027', amount: 47.34 },
         { date: '2026-12-31', note: '2 % vom Gewinn am 30.12.2026', amount: 61.44 },
         { date: '2026-12-30', note: '2 % vom Gewinn am 29.12.2026', amount: 34.30 },
         { date: '2026-12-29', note: '2 % vom Gewinn am 28.12.2026', amount: 18.69 },
@@ -316,12 +323,14 @@
       id: 'm9',
       name: 'Wittig Export',
       role: 'Mitglied',
-      level: 11,
+      level: 12,
       joined: '2026-12-31',
-      lastDeposit: '2026-12-31',
-      taxRate: 0,
-      capital: 0,
-      deposits: []
+      lastDeposit: '2027-01-02',
+      taxRate: 3,
+      capital: 2333.87,
+      deposits: [
+        { date: '2027-01-02', note: '3 % vom Gewinn am 01.01.2027', amount: 2333.87 }
+      ]
     }
   ];
 
